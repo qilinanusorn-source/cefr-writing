@@ -1,0 +1,23 @@
+# dependencies (ติดตั้งใหม่ได้ด้วย npm install)
+node_modules/
+
+# build output ของ Next.js
+.next/
+out/
+build/
+
+# รหัสลับ/การตั้งค่าในเครื่อง — ห้ามขึ้น GitHub
+.env
+.env.local
+.env*.local
+
+# Vercel / TypeScript
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# อื่น ๆ
+.DS_Store
+Thumbs.db
+*.log
+*.zip
