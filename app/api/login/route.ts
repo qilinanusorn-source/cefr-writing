@@ -24,8 +24,11 @@ export async function POST(req: Request) {
       : NextResponse.json({ error: msg }, { status });
 
   const expected = appPassword();
-  if (!expected) return fail('ระบบยังไม่ได้ตั้งรหัสผ่าน (APP_PASSWORD) — แจ้งผู้ดูแล', 503);
-  if (!name) return fail('กรุณาใส่ชื่อ', 400);
+  if (!expected) {
+    console.error('APP_PASSWORD is not set');
+    return fail('ระบบยังไม่พร้อมใช้งาน กรุณาลองใหม่ภายหลัง', 503);
+  }
+  if (!name) return fail('กรุณาใส่ชื่อผู้ใช้', 400);
 
   const ipKey = `ip:${clientIp(req)}`;
   const userKey = `user:${name}`;
@@ -61,8 +64,8 @@ export async function POST(req: Request) {
     res.cookies.set(NAME_COOKIE, encodeURIComponent(name), { ...cookieOptions, httpOnly: false, secure: https });
     return res;
   } catch (e) {
-    if (e instanceof ConfigError) return fail('ระบบยังไม่ได้ตั้ง SESSION_SECRET — แจ้งผู้ดูแล', 500);
-    console.error('login error', e);
-    return fail('ฐานข้อมูลยังไม่พร้อม (ผู้ดูแลต้องรัน npm run db:init)', 500);
+    // รายละเอียดจริงดูได้ที่ Vercel → Logs (เช่น ยังไม่ตั้ง SESSION_SECRET หรือยังไม่รัน npm run db:init)
+    console.error('login error', e instanceof ConfigError ? e.message : e);
+    return fail('ระบบยังไม่พร้อมใช้งาน กรุณาลองใหม่ภายหลัง', 500);
   }
 }

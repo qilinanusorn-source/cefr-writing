@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
+// ข้อความกลาง ๆ ที่คนนอกเห็นได้ (แท็บเบราว์เซอร์, ตัวอย่างลิงก์ตอนแชร์) — ไม่บอกว่าเป็นเว็บอะไร
 export const metadata: Metadata = {
-  title: 'ฝึกเขียน CEFR · ครูนุ',
-  description: 'ฝึกเขียนเรียงความ CEFR จากง่ายไปยาก พร้อมคำแนะนำคำศัพท์',
+  title: 'Personal Note',
+  description: 'สมุดบันทึกส่วนตัว',
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+  referrer: 'no-referrer',
 };
 
 export const viewport: Viewport = {
