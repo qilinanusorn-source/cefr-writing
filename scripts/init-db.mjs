@@ -16,6 +16,17 @@ const conn = await mysql.createConnection({
 });
 
 const statements = [
+  `CREATE TABLE IF NOT EXISTS users (
+    name VARCHAR(100) PRIMARY KEY,
+    pin_hash VARCHAR(200) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  )`,
+  `CREATE TABLE IF NOT EXISTS login_guard (
+    k VARCHAR(200) PRIMARY KEY,
+    fails INT NOT NULL DEFAULT 0,
+    first_at TIMESTAMP NULL,
+    locked_until TIMESTAMP NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS essays (
     id BIGINT AUTO_RANDOM PRIMARY KEY,
     user_name VARCHAR(100) NOT NULL,

@@ -5,7 +5,7 @@
 
 ## ฟีเจอร์
 
-- 🔐 เข้าสู่ระบบด้วยชื่อ + รหัสผ่าน **`krunu`** (เปลี่ยนได้ที่ `APP_PASSWORD` · หน้าเว็บไม่แสดงรหัสผ่าน)
+- 🔐 เข้าสู่ระบบ: ชื่อ + รหัสผ่านกลาง (`APP_PASSWORD`) + **PIN ส่วนตัว 6 หลัก** (ตั้งครั้งแรกที่ใช้ชื่อนั้น)
 - 🧩 **เดาคำตามไวยากรณ์** (`lib/grammar.ts` กฎในเครื่อง): ดูชนิดคำก่อนหน้า (ประธาน → กริยา → กรรม, a/the → adj/noun, can/should/to → V1, is/am/are → V-ing, has/have → V3, บุพบท → noun/V-ing, enjoy/like → V-ing) · ความสอดคล้องประธาน-กริยา (He/She/It → เติม s) · tense จากบริบท (yesterday, last year, ago, when I was…, ประโยคก่อนหน้าเป็นอดีต → V2 รวมกริยาอปกติ) · แสดงคำใบ้ไวยากรณ์ใต้ช่องเขียน และเรียง/ดัดรูปคำในป๊อปอัปให้ถูก (go → goes/went/going/gone)
 - 👻 **ตัวจาง (ghost text)** เดาคำถัดไปจากคำด้านหน้า (เทียบกับตัวอย่างคำตอบ → คำแนะนำ → Datamuse `lc=`) แสดงจาง ๆ ให้พิมพ์ตามเอง · กด Tab รับทีละคำ · ปิด/เปิดได้
 - 🇹🇭 คำแนะนำทุกคำมี**คำแปลไทย** · **คลิกคำที่พิมพ์ไปแล้ว** → ขึ้นคำแปลไทยของคำนั้นทันที (+ ปุ่มฟังเสียง / รายละเอียด)
@@ -53,6 +53,22 @@
 - เรียก server จริงแค่: ล็อกอิน · ความคืบหน้าหน้าแรก (1 ครั้ง) · ส่งเรียงความ · บันทึก/ดูคลังคำ
 - หัวข้อการเขียนอ่านจาก `data/prompts.json` (ไม่ได้เก็บใน TiDB)
 
+## ความปลอดภัย
+| ป้องกัน | วิธี |
+|---|---|
+| ปลอมคุกกี้ล็อกอิน | เซ็นด้วย HMAC จาก `SESSION_SECRET` (≥ 32 ตัวอักษร, **ไม่มีค่าสำรองในโค้ด** — ไม่ตั้ง = ล็อกอินไม่ได้) |
+| เดารหัสผ่าน | ผิด 5 ครั้ง/15 นาที → ล็อก IP นั้น 15 นาที (ตาราง `login_guard`) · เทียบรหัสแบบเวลาคงที่ |
+| สวมรอยชื่อคนอื่น | PIN 6 หลักต่อชื่อ เก็บแบบ scrypt + salt (ตาราง `users`) · PIN ผิด 5 ครั้ง → ล็อกชื่อนั้น 15 นาที |
+| ใช้ API เป็นตัวกลางฟรี | `/api/suggest`, `/api/next`, `/api/define` ต้องล็อกอิน |
+| SQL injection / XSS | ใช้ parameterized query ทุกจุด · React escape ข้อความอัตโนมัติ |
+| รหัสหลุดจาก GitHub | รหัสผ่านทั้งหมดอยู่ใน Environment Variables · `.gitignore` กัน `.env.local` · **ควรตั้ง repo เป็น Private** |
+
+**ลืม PIN?** ผู้ดูแลลบใน TiDB SQL Editor แล้วให้ผู้ใช้ล็อกอินใหม่เพื่อตั้ง PIN ใหม่ (ประวัติเรียงความยังอยู่):
+```sql
+DELETE FROM users WHERE name = 'ครูนิด';
+```
+**ปลดล็อกทันที:** `DELETE FROM login_guard;`
+
 ## ติดตั้ง
 
 ### 1. สร้างฐานข้อมูล TiDB Cloud
@@ -64,17 +80,17 @@
 ```bash
 npm install
 cp .env.example .env.local     # แล้วใส่ DATABASE_URL และ SESSION_SECRET
-npm run db:init                # สร้างตาราง essays / saved_words / vocab_cache
+npm run db:init                # สร้างตาราง users / login_guard / essays / saved_words / vocab_cache
 npm run dev                    # เปิด http://localhost:3000
 ```
 ทดลองบนมือถือในวง Wi-Fi เดียวกัน: `npm run dev -- -H 0.0.0.0` แล้วเปิด `http://<IP เครื่อง>:3000`
 
 ### 3. Deploy ขึ้น Vercel
 1. push โค้ดขึ้น GitHub → Import ใน Vercel
-2. ใส่ Environment Variables: `DATABASE_URL`, `SESSION_SECRET`, `APP_PASSWORD` (ถ้าต้องการเปลี่ยน), `MYMEMORY_EMAIL` (ไม่บังคับ)
+2. ใส่ Environment Variables (จำเป็น): `DATABASE_URL`, `SESSION_SECRET` (≥ 32 ตัวอักษร), `APP_PASSWORD` · ไม่บังคับ: `MYMEMORY_EMAIL`
 3. Deploy
 
-> ถ้าไม่ได้ตั้ง `DATABASE_URL` แอปยังเปิดใช้ได้ (ใช้หัวข้อจากไฟล์) แต่จะไม่บันทึกประวัติและคลังคำ
+> ถ้าไม่ได้ตั้ง `DATABASE_URL` แอปยังเปิดใช้ได้ แต่จะไม่บันทึกประวัติ/คลังคำ และ**ไม่มีระบบ PIN** (ใช้ทดสอบในเครื่องเท่านั้น)
 
 ## เพิ่ม/แก้หัวข้อและคลังคำ
 - ตัวอย่างคำตอบ: `data/models.json` (หัวข้อที่ไม่มีตัวอย่างจะใช้แม่แบบกลางแทน)

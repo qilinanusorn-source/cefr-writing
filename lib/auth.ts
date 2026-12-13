@@ -4,12 +4,23 @@ export const NAME_COOKIE = 'krunu_name';
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const enc = new TextEncoder();
 
+export class ConfigError extends Error {}
+
+/**
+ * กุญแจเซ็นคุกกี้: บน production ต้องตั้ง SESSION_SECRET (≥ 32 ตัวอักษร) เท่านั้น
+ * ไม่มีค่าสำรองในโค้ด → ถึงโค้ดจะหลุดก็ปลอมคุกกี้ไม่ได้
+ */
 function secret() {
-  return process.env.SESSION_SECRET || 'dev-only-secret-change-me';
+  const s = process.env.SESSION_SECRET ?? '';
+  if (s.length >= 32) return s;
+  if (process.env.NODE_ENV !== 'production') return s || 'dev-only-local-secret-not-for-production';
+  throw new ConfigError('SESSION_SECRET ต้องตั้งค่าและยาวอย่างน้อย 32 ตัวอักษร');
 }
 
-export function appPassword() {
-  return process.env.APP_PASSWORD || 'krunu';
+/** รหัสผ่านกลาง: อ่านจาก APP_PASSWORD เท่านั้น (ไม่มีค่าเริ่มต้นในโค้ด) */
+export function appPassword(): string | null {
+  const p = process.env.APP_PASSWORD?.trim();
+  return p ? p : null;
 }
 
 function toB64url(bytes: Uint8Array) {
@@ -23,29 +34,52 @@ function fromB64url(s: string) {
   return Uint8Array.from(b, (c) => c.charCodeAt(0));
 }
 
-async function sign(data: string) {
+async function hmac(data: string) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret()), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(data));
-  return toB64url(new Uint8Array(sig));
+  return new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
+}
+
+/** เทียบแบบใช้เวลาคงที่ กันการเดาจากเวลาตอบกลับ */
+function sameBytes(a: Uint8Array, b: Uint8Array) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+/** เทียบข้อความลับแบบเวลาคงที่ (ผ่าน HMAC ทั้งสองฝั่ง จึงไม่รั่วความยาว) */
+export async function safeEqual(a: string, b: string) {
+  return sameBytes(await hmac(`cmp:${a}`), await hmac(`cmp:${b}`));
 }
 
 export async function createToken(name: string) {
   const payload = toB64url(enc.encode(JSON.stringify({ n: name, t: Date.now() })));
-  return `${payload}.${await sign(payload)}`;
+  return `${payload}.${toB64url(await hmac(payload))}`;
 }
 
 export async function verifyToken(token?: string | null): Promise<string | null> {
   if (!token) return null;
   const [payload, sig] = token.split('.');
   if (!payload || !sig) return null;
-  if ((await sign(payload)) !== sig) return null;
+  let given: Uint8Array;
+  try {
+    given = fromB64url(sig);
+  } catch {
+    return null;
+  }
+  if (!sameBytes(await hmac(payload), given)) return null;
   try {
     const obj = JSON.parse(new TextDecoder().decode(fromB64url(payload))) as { n: string; t: number };
-    if (Date.now() - obj.t > MAX_AGE_MS) return null;
+    if (typeof obj.n !== 'string' || Date.now() - obj.t > MAX_AGE_MS) return null;
     return obj.n;
   } catch {
     return null;
   }
+}
+
+/** ชื่อผู้ใช้มาตรฐาน: ตัดช่องว่างซ้ำ/หัวท้าย, NFC */
+export function normalizeName(raw: string) {
+  return raw.normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 60);
 }
 
 export const cookieOptions = {

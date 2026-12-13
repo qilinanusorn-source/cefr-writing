@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
+import { currentUser } from '@/lib/session';
 import { asJson, exec, hasDb, query } from '@/lib/db';
 import { buildDetail, type WordDetail } from '@/lib/wordsource';
 
 // เส้นทางสำรอง: ปกติเบราว์เซอร์ดึงความหมายเองและจำไว้ในเครื่อง
 export async function GET(req: Request) {
+  // ต้องล็อกอินก่อน — กันคนนอกใช้เป็นตัวกลางฟรีจนโควตา Vercel หมด
+  if (!(await currentUser())) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   const raw = new URL(req.url).searchParams.get('w')?.trim() ?? '';
   if (!/^[A-Za-z][A-Za-z' -]{0,40}$/.test(raw)) return NextResponse.json({ error: 'คำไม่ถูกต้อง' }, { status: 400 });
   const word = raw.toLowerCase();
