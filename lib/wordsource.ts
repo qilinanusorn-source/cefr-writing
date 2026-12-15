@@ -82,7 +82,7 @@ export async function buildDetail(raw: string, opts: { mymemoryEmail?: string; s
           throw e;
         }),
     getJson<{ responseData?: { translatedText?: string } }>(
-      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|th${email}`,
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|th${email || (process.env.NEXT_PUBLIC_MYMEMORY_EMAIL ? `&de=${encodeURIComponent(process.env.NEXT_PUBLIC_MYMEMORY_EMAIL)}` : '')}`,
       signal,
     ),
     getJson<DmWord[]>(`${DM}?ml=${encodeURIComponent(word)}&max=10`, signal),

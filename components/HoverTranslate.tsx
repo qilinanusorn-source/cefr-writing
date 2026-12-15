@@ -14,6 +14,9 @@ import { speak } from './Speak';
 
 export const HOVER_KEY = 'hover-tr';
 export const HOVER_EVT = 'hover-tr-change';
+const AUTO_KEY = 'hover-tr-sentence';
+/** คอม: ต้องชี้ค้างนานเท่านี้ก่อนแปลทั้งประโยค (กันเปลืองโควตา MyMemory ตอนแค่เลื่อนเมาส์ผ่าน) */
+const SENTENCE_DWELL_MS = 600;
 
 // ไม่แปลในช่องพิมพ์/ปุ่ม/เมนู (ช่องเขียนเรียงความมีระบบคลิกแปลของตัวเองอยู่แล้ว)
 const EXCLUDE = 'textarea, input, select, button, [contenteditable="true"], .no-tr, .tr-tip, .topbar, .suggest, .sheet-foot';
@@ -102,10 +105,15 @@ export default function HoverTranslate() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastTouch = useRef(0);
+  const sentenceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [auto, setAuto] = useState(true);
+  const autoRef = useRef(true);
+  autoRef.current = auto;
 
   useEffect(() => {
     try {
       setOn(localStorage.getItem(HOVER_KEY) !== 'off');
+      setAuto(localStorage.getItem(AUTO_KEY) !== 'off');
     } catch {}
     const onChange = (e: Event) => {
       setOn((e as CustomEvent<boolean>).detail);
@@ -124,6 +132,16 @@ export default function HoverTranslate() {
     const done = (patch: Partial<Tip>) => {
       if (keyRef.current === key) setTip((t) => (t ? { ...t, ...patch, loading: false } : t));
     };
+    if (sentenceTimer.current) clearTimeout(sentenceTimer.current);
+    if (!phrase && autoRef.current && w.sentence.split(' ').length > 2) {
+      sentenceTimer.current = setTimeout(() => {
+        if (keyRef.current !== key) return;
+        setTip((t) => (t ? { ...t, sLoading: true } : t));
+        translate(w.sentence)
+          .then((sTh) => keyRef.current === key && setTip((t) => (t ? { ...t, sTh, sLoading: false } : t)))
+          .catch(() => keyRef.current === key && setTip((t) => (t ? { ...t, sTh: 'แปลประโยคไม่ได้ (ลองใหม่อีกครั้ง)', sLoading: false } : t)));
+      }, touch ? 0 : SENTENCE_DWELL_MS);
+    }
     if (phrase) {
       translate(w.word).then((th) => done({ th })).catch(() => done({ th: 'แปลไม่ได้ (ลองใหม่อีกครั้ง)' }));
       return;
@@ -137,6 +155,7 @@ export default function HoverTranslate() {
   }, []);
 
   const hide = useCallback(() => {
+    if (sentenceTimer.current) clearTimeout(sentenceTimer.current);
     keyRef.current = '';
     setTip(null);
   }, []);
@@ -263,11 +282,26 @@ export default function HoverTranslate() {
               <div className="muted" style={{ fontSize: 12 }}>ทั้งประโยค:</div>
               <div>{tip.sTh}</div>
             </>
+          ) : tip.sLoading ? (
+            <div className="muted" style={{ fontSize: 13 }}>กำลังแปลทั้งประโยค…</div>
           ) : (
-            <button className="tr-link" onClick={translateSentence} disabled={tip.sLoading}>
-              {tip.sLoading ? 'กำลังแปลประโยค…' : 'แปลทั้งประโยค →'}
-            </button>
+            <button className="tr-link" onClick={translateSentence}>แปลทั้งประโยค →</button>
           )}
+          <label className="tr-auto">
+            <input
+              type="checkbox"
+              checked={auto}
+              onChange={() => {
+                const v = !auto;
+                setAuto(v);
+                try {
+                  localStorage.setItem(AUTO_KEY, v ? 'on' : 'off');
+                } catch {}
+                if (v && !tip.sTh) translateSentence();
+              }}
+            />{' '}
+            แปลประโยคอัตโนมัติ
+          </label>
         </div>
       )}
       <div className="tr-src">{tip.senses ? 'LEXiTRON (NECTEC)' : 'MyMemory (แปลอัตโนมัติ)'}</div>

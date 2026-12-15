@@ -94,7 +94,7 @@ export async function translate(text: string, signal?: AbortSignal): Promise<str
     return cached;
   }
   const t = await viaDirect(
-    () => translateText(q, { signal }),
+    () => translateText(q, { signal, mymemoryEmail: process.env.NEXT_PUBLIC_MYMEMORY_EMAIL }),
     async () => {
       const r = await fetch(`/api/translate?q=${encodeURIComponent(q)}`, { signal });
       const j = (await r.json()) as { th?: string };
