@@ -1,0 +1,282 @@
+[
+ {
+  "id": "sp-afternoon",
+  "cat": "ชีวิตประจำวัน",
+  "q": "What are you going to do this afternoon?",
+  "th": "บ่ายนี้คุณจะทำอะไร",
+  "answer": "In my opinion, the best way to spend this afternoon is to go for a walk in the park. The main reason is that I've been sitting at my desk all morning, so I really need some fresh air. For example, last week a short walk helped me clear my head and finish my work faster. I strongly believe that a walk is the perfect plan, because it keeps me healthy and relaxed.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-free-time",
+  "cat": "ชีวิตประจำวัน",
+  "q": "What activities do you do in your free time?",
+  "th": "คุณทำกิจกรรมอะไรในเวลาว่าง",
+  "answer": "In my opinion, the best thing to do in my free time is cooking. The main reason is that it helps me relax after a long, busy day. For example, every Sunday I try a new recipe from YouTube, and last week I made a really good green curry for my family. I strongly believe that cooking is my favorite free-time activity, because it's fun, creative, and brings my family together.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-education-success",
+  "cat": "การศึกษา",
+  "q": "Do you think education is important for success?",
+  "th": "คุณคิดว่าการศึกษาสำคัญต่อความสำเร็จไหม",
+  "answer": "In my opinion, education is really important for success. The main reason is that it gives people the knowledge and skills they need to get a good job. For example, my cousin studied hard at university, and now she works as an engineer at a big company. I strongly believe that education opens the door to success, because it gives us more choices and better opportunities in life.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-online-classroom",
+  "cat": "การศึกษา",
+  "q": "Do you prefer studying online or in a classroom?",
+  "th": "คุณชอบเรียนออนไลน์หรือเรียนในห้องเรียน",
+  "answer": "In my opinion, studying in a classroom is better than studying online. The main reason is that I can talk to my teacher and classmates face to face. For example, when I don't understand something in class, I can just raise my hand and ask right away. I strongly believe that classroom learning works best for me, because it keeps me focused and connected with other people.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-older-adults",
+  "cat": "การศึกษา",
+  "q": "Should older adults continue learning new things?",
+  "th": "ผู้สูงอายุควรเรียนรู้สิ่งใหม่ต่อไปไหม",
+  "answer": "In my opinion, older adults should definitely keep learning new things. The main reason is that learning keeps the brain active and healthy. For example, my grandmother started taking an online English class at the age of sixty-five, and now she feels more confident and happy. I strongly believe that it's never too late to learn, because new skills help older people stay sharp, social, and independent.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-favorite-game",
+  "cat": "ความชอบ",
+  "q": "What is your favorite game, and why?",
+  "th": "เกมโปรดของคุณคืออะไร เพราะอะไร",
+  "answer": "In my opinion, my favorite game is chess. The main reason is that it makes me think carefully and plan ahead. For example, when I play with my brother on weekends, we sometimes spend an hour on just one game, and I always learn a new strategy. I strongly believe that chess is the best game for me, because it's fun and it trains my brain at the same time.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-role-model",
+  "cat": "บุคคล",
+  "q": "Who is your role model, and why?",
+  "th": "ใครคือบุคคลต้นแบบของคุณ เพราะอะไร",
+  "answer": "In my opinion, my role model is my mother. The main reason is that she's hardworking, kind, and never gives up. For example, she worked full-time and still found time to help me with my homework every night when I was a kid. I strongly believe that my mother is the best role model for me, because she taught me how to be patient, responsible, and strong.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-museum",
+  "cat": "สถานที่",
+  "q": "Do you like visiting museums? Why or why not?",
+  "th": "คุณชอบไปพิพิธภัณฑ์ไหม เพราะอะไร",
+  "answer": "In my opinion, visiting museums is a great way to spend a day. The main reason is that I can learn about history and culture in a fun way. For example, when I visited the National Museum in Bangkok, I saw old royal objects and learned a lot about Thai history. I strongly believe that museums are worth visiting, because they make learning interesting and memorable.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-lost-item",
+  "cat": "ทางเลือก",
+  "q": "If you lost something, would you prefer to look for it by yourself or ask someone else to help you find it?",
+  "th": "ถ้าของหาย คุณจะหาเองหรือขอให้คนอื่นช่วยหา",
+  "answer": "In my opinion, it's better to ask someone else to help me find something I lost. The main reason is that two people can search faster than one. For example, when I lost my car keys last month, my sister helped me look, and she found them under the sofa in just five minutes. I strongly believe that asking for help is smarter, because it saves time and stress.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-school-early-late",
+  "cat": "ทางเลือก",
+  "q": "Would you prefer to start and finish school early or start and finish school late?",
+  "th": "คุณอยากให้โรงเรียนเริ่มและเลิกเช้า หรือเริ่มและเลิกสาย",
+  "answer": "In my opinion, starting and finishing school early is the better choice. The main reason is that students have more free time in the afternoon. For example, when my school finished at two o'clock, I could play sports, do my homework, and still have dinner with my family. I strongly believe that an early schedule is better, because it gives students a healthier balance between study and life.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-weekend-home-out",
+  "cat": "ทางเลือก",
+  "q": "Would you prefer to stay at home or go out on weekends?",
+  "th": "วันหยุดสุดสัปดาห์ คุณอยากอยู่บ้านหรือออกไปข้างนอก",
+  "answer": "In my opinion, staying at home on weekends is the best way to recharge. The main reason is that I'm usually tired after a busy week at work. For example, last Saturday I stayed home, watched a movie, and cooked a nice meal, and I felt full of energy on Monday. I strongly believe that staying home is better for me, because it helps me rest and relax.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-long-break",
+  "cat": "ทางเลือก",
+  "q": "Do you prefer one long break or several short breaks during the day?",
+  "th": "คุณชอบพักยาวครั้งเดียวหรือพักสั้น ๆ หลายครั้งระหว่างวัน",
+  "answer": "In my opinion, several short breaks are better than one long break. The main reason is that short breaks help me stay focused all day. For example, when I study, I take a five-minute break every hour to stretch and drink some water, and I feel much less tired. I strongly believe that short breaks are more effective, because they keep my mind fresh and my energy steady.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-paper-digital",
+  "cat": "การเรียน",
+  "q": "Do you prefer paper-based learning or digital learning?",
+  "th": "คุณชอบการเรียนด้วยกระดาษหรือการเรียนแบบดิจิทัล",
+  "answer": "In my opinion, digital learning is more useful than paper-based learning. The main reason is that I can find information quickly and study anywhere. For example, I use a learning app on my phone to practice English vocabulary while I'm waiting for the bus every morning. I strongly believe that digital learning is the better choice, because it's really convenient, flexible, and makes studying more interesting.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-crafts-sports",
+  "cat": "ทางเลือก",
+  "q": "In the afternoon, would you rather do handicrafts or play sports?",
+  "th": "ช่วงบ่าย คุณอยากทำงานฝีมือหรือเล่นกีฬา",
+  "answer": "In my opinion, playing sports is a better way to spend the afternoon than doing handicrafts. The main reason is that exercise keeps my body healthy and full of energy. For example, I play badminton with my friends twice a week, and I always feel happier and less stressed afterward. I strongly believe that sports are the better choice, because they're good for both my body and my mind.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-place-to-live",
+  "cat": "สถานที่",
+  "q": "What place would you recommend to someone who is looking for a place to live?",
+  "th": "คุณจะแนะนำที่ไหนให้คนที่กำลังหาที่อยู่อาศัย",
+  "answer": "In my opinion, I'd recommend Chiang Mai to anyone looking for a place to live. The main reason is that it's peaceful but still has everything you need. For example, my friend moved there last year, and she loves the fresh air, the friendly people, and the cheap, delicious food. I strongly believe that Chiang Mai is a great place to live, because it offers a comfortable and balanced lifestyle.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-trees-flowers",
+  "cat": "ทางเลือก",
+  "q": "Would you prefer to spend time in a place with trees or a place with flowers?",
+  "th": "คุณอยากใช้เวลาในที่ที่มีต้นไม้หรือที่ที่มีดอกไม้",
+  "answer": "In my opinion, a place with trees is better than a place with flowers. The main reason is that trees give shade and make the air feel cool and fresh. For example, on hot days I like to read a book under the big trees in the park near my house. I strongly believe that a place with trees is the best choice, because it's relaxing, shady, and good for my health.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-inspirational",
+  "cat": "บุคคล",
+  "q": "Tell me about a person who inspires you.",
+  "th": "เล่าถึงบุคคลที่เป็นแรงบันดาลใจให้คุณ",
+  "answer": "In my opinion, the person who inspires me most is my high school English teacher. The main reason is that she always believed in her students, even when we made mistakes. For example, she stayed after class to help me prepare for a speech contest, and I won second place. I strongly believe that she's my greatest inspiration, because she showed me that hard work and kindness really matter.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-gift-meaningful",
+  "cat": "ทางเลือก",
+  "q": "Would you rather give someone a meaningful gift or an expensive gift?",
+  "th": "คุณจะให้ของขวัญที่มีความหมายหรือของขวัญราคาแพง",
+  "answer": "In my opinion, a meaningful gift is much better than an expensive one. The main reason is that it shows you really care about the person. For example, for my best friend's birthday, I made a photo album of our trips together, and she cried because she was so happy. I strongly believe that meaningful gifts are more special, because feelings are more valuable than money.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-book-sport",
+  "cat": "ทางเลือก",
+  "q": "Do you prefer reading books or playing sports?",
+  "th": "คุณชอบอ่านหนังสือหรือเล่นกีฬามากกว่ากัน",
+  "answer": "In my opinion, reading books is more enjoyable for me than playing sports. The main reason is that books help me relax and learn new things at the same time. For example, before bed I usually read a short story, and it helps me forget my stress and sleep better. I strongly believe that reading is the better choice for me, because it's calming and it opens my mind.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-history-class",
+  "cat": "การศึกษา",
+  "q": "How can history classes be made more interesting?",
+  "th": "จะทำให้วิชาประวัติศาสตร์น่าสนใจขึ้นได้อย่างไร",
+  "answer": "In my opinion, the best way to make history classes more interesting is to use videos and field trips. The main reason is that students remember things better when they can see them. For example, my class once visited the old city of Ayutthaya, and everyone was excited to see the real temples we had studied. I strongly believe that real experiences make history come alive for students.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-notes",
+  "cat": "การเรียน",
+  "q": "Do you prefer taking notes on paper or online in class?",
+  "th": "ในห้องเรียน คุณชอบจดโน้ตในกระดาษหรือแบบออนไลน์",
+  "answer": "In my opinion, taking notes on paper is better than taking notes online. The main reason is that writing by hand helps me remember information more easily. For example, before my last exam, I reviewed my handwritten notes, and I could still picture the important points in my head. I strongly believe that paper notes work best for me, because they help me focus and remember more.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-place-closed",
+  "cat": "สถานการณ์",
+  "q": "If the place you wanted to visit was closed, what would you do?",
+  "th": "ถ้าสถานที่ที่คุณอยากไปปิด คุณจะทำอย่างไร",
+  "answer": "In my opinion, the best thing to do is to find another interesting place nearby. The main reason is that I don't want to waste my day. For example, once the museum I wanted to visit was closed, so I went to a small café and a night market next to it, and I had a great time. I strongly believe that staying flexible is important, because plans don't always work out.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-budget-sports-arts",
+  "cat": "การศึกษา",
+  "q": "If a school had extra money, should it spend it on sports or the arts?",
+  "th": "ถ้าโรงเรียนมีงบเพิ่ม ควรสนับสนุนด้านกีฬาหรือศิลปะ",
+  "answer": "In my opinion, a school should spend extra money on the arts. The main reason is that art, music, and drama help students become more creative and confident. For example, after my school bought new musical instruments, many shy students joined the band and started performing on stage. I strongly believe that supporting the arts is a smart choice, because creativity is important for every student's future.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-outing-friends",
+  "cat": "ชีวิตประจำวัน",
+  "q": "What do you like to do when you go out with friends?",
+  "th": "คุณชอบทำอะไรเวลาออกไปข้างนอกกับเพื่อน",
+  "answer": "In my opinion, the best thing to do with friends is to try new restaurants. The main reason is that eating together gives us time to talk and catch up. For example, last month my friends and I found a small Japanese restaurant, and we spent three hours laughing and sharing stories. I strongly believe that eating out is the perfect activity with friends, because it's relaxing and fun.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-holidays",
+  "cat": "ทางเลือก",
+  "q": "Would you prefer long holidays or short holidays?",
+  "th": "คุณชอบวันหยุดยาวหรือวันหยุดสั้น ๆ",
+  "answer": "In my opinion, long holidays are better than short holidays. The main reason is that I have enough time to really rest and travel. For example, during a ten-day holiday last year, I visited my family in the countryside and also took a trip to the beach. I strongly believe that long holidays are the better choice, because they help me recharge completely before going back to work.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-money-school",
+  "cat": "การศึกษา",
+  "q": "Should schools teach students how to manage money?",
+  "th": "โรงเรียนควรสอนการบริหารจัดการเงินไหม",
+  "answer": "In my opinion, schools should definitely teach students how to manage money. The main reason is that everyone needs this skill in real life. For example, if teenagers learn how to make a budget and save a little each month, they won't get into debt when they start working. I strongly believe that money management should be taught in school, because it prepares students for an independent future.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-extracurricular",
+  "cat": "การศึกษา",
+  "q": "What extracurricular activity would you recommend to students?",
+  "th": "คุณจะแนะนำกิจกรรมนอกหลักสูตรอะไรให้นักเรียน",
+  "answer": "In my opinion, I'd recommend joining a volunteer club. The main reason is that it teaches students to help others and work as a team. For example, when I was in high school, our club cleaned a local beach every month, and I made lots of new friends. I strongly believe that volunteering is the best extracurricular activity, because it builds both good character and useful skills.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-screen-book",
+  "cat": "การเรียน",
+  "q": "Do you prefer reading on a screen or reading a printed book?",
+  "th": "คุณชอบอ่านบนหน้าจอหรืออ่านหนังสือเล่ม",
+  "answer": "In my opinion, reading a printed book is better than reading on a screen. The main reason is that paper is easier on my eyes. For example, when I read on my phone for a long time, my eyes get tired, but I can read a printed novel for hours without any problem. I strongly believe that printed books are the better choice, because they're more comfortable and help me concentrate.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-solo-group",
+  "cat": "ทางเลือก",
+  "q": "Do you prefer doing activities alone or in a group?",
+  "th": "คุณชอบทำกิจกรรมคนเดียวหรือเป็นกลุ่ม",
+  "answer": "In my opinion, doing activities in a group is more enjoyable than doing them alone. The main reason is that I can share ideas and have fun with other people. For example, when my friends and I joined a cooking class together, we laughed a lot and learned from each other's mistakes. I strongly believe that group activities are better, because they make every experience more fun and memorable.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-take-out",
+  "cat": "ชีวิตประจำวัน",
+  "q": "What is one thing you always take with you when you go out?",
+  "th": "สิ่งหนึ่งที่คุณพกติดตัวเสมอเวลาออกไปข้างนอกคืออะไร",
+  "answer": "In my opinion, the one thing I always need to take with me is my phone. The main reason is that I use it for almost everything, like paying, finding directions, and contacting people. For example, last week I got lost in a new area, but I used the map app and found my way in minutes. I strongly believe that my phone is essential, because it keeps me connected and safe.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-picture-wall",
+  "cat": "ความชอบ",
+  "q": "If you could hang one picture on your wall, what would it be?",
+  "th": "ถ้าติดรูปบนผนังได้หนึ่งรูป คุณจะเลือกรูปอะไร",
+  "answer": "In my opinion, the best picture to hang on my wall is a photo of my family. The main reason is that it makes me feel happy and loved every time I see it. For example, I have a photo from our trip to the beach, and it always reminds me of that wonderful day. I strongly believe that a family photo is perfect, because it brings me comfort and good memories.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-bag-feature",
+  "cat": "ความชอบ",
+  "q": "If you bought a new bag, what feature would you want it to have?",
+  "th": "ถ้าซื้อกระเป๋าใบใหม่ คุณอยากให้มีคุณสมบัติอะไร",
+  "answer": "In my opinion, the most important feature for a new bag is being waterproof. The main reason is that it rains a lot in Thailand, and I often carry my laptop and documents. For example, last rainy season my old bag got wet, and some of my important papers were ruined. I strongly believe that a waterproof bag is the best choice, because it protects my things in any weather.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-shopping-trips",
+  "cat": "ทางเลือก",
+  "q": "Do you prefer to do all your shopping in one trip or in several shorter trips?",
+  "th": "คุณชอบซื้อของครั้งเดียวให้ครบหรือไปหลายครั้งครั้งละน้อย ๆ",
+  "answer": "In my opinion, doing all my shopping in one trip is the better way. The main reason is that it saves time and money on transportation. For example, every Saturday morning I make a shopping list and buy everything for the week at the supermarket in about an hour. I strongly believe that one big trip is smarter, because it keeps me organized and gives me more free time.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-share-meal",
+  "cat": "ทางเลือก",
+  "q": "When you share a meal with a friend, would you rather choose a dish you love or one your friend has never tried?",
+  "th": "เวลากินข้าวกับเพื่อน คุณจะเลือกอาหารที่คุณชอบหรืออาหารที่เพื่อนไม่เคยลอง",
+  "answer": "In my opinion, I'd rather choose a dish my friend has never tried. The main reason is that sharing new food is a fun way to create special memories. For example, when my friend from Japan visited me, I ordered som tam for her, and she loved it so much that she learned how to make it. I strongly believe that trying new dishes together makes the meal more exciting and memorable.",
+  "round": "12-13 ธ.ค. 69"
+ },
+ {
+  "id": "sp-pe",
+  "cat": "การศึกษา",
+  "q": "Should physical education be a part of the school curriculum?",
+  "th": "วิชาพลศึกษาควรเป็นส่วนหนึ่งของหลักสูตรไหม",
+  "answer": "In my opinion, physical education should definitely be part of the school curriculum. The main reason is that students need regular exercise to stay healthy. For example, at my school, PE classes helped many students who never exercised at home become more active and confident. I strongly believe that PE is essential in school, because it builds healthy habits that students can keep for the rest of their lives.",
+  "round": "12-13 ธ.ค. 69"
+ }
+]

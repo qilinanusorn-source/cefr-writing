@@ -1,25 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import HoverTranslate, { HoverToggle } from './HoverTranslate';
 
-export function useUserName() {
-  const [name, setName] = useState('');
-  useEffect(() => {
-    const m = document.cookie.match(/(?:^|;\s*)krunu_name=([^;]*)/);
-    if (m) {
-      try {
-        setName(decodeURIComponent(decodeURIComponent(m[1])));
-      } catch {
-        setName(m[1]);
-      }
-    }
-  }, []);
-  return name;
-}
-
-export default function TopBar({ back }: { back?: boolean }) {
-  const user = useUserName();
+export default function TopBar({ back, backLabel = 'เมนู' }: { back?: string; backLabel?: string }) {
   async function logout() {
     await fetch('/api/logout', { method: 'POST' });
     window.location.href = '/login';
@@ -28,14 +12,16 @@ export default function TopBar({ back }: { back?: boolean }) {
     <header className="topbar">
       <div className="topbar-inner">
         {back ? (
-          <Link href="/" className="chip-link" prefetch={false} aria-label="กลับหน้าหลัก">← หัวข้อ</Link>
+          <Link href={back} className="chip-link" prefetch={false} aria-label="ย้อนกลับ">← {backLabel}</Link>
         ) : (
-          <Link href="/" className="brand" prefetch={false}>ฝึกเขียน CEFR<small>ครูนุ</small></Link>
+          <Link href="/" className="brand" prefetch={false}>ฝึก CEFR<small>ครูนุ</small></Link>
         )}
         <span className="spacer" />
-        <Link href="/me" className="chip-link" prefetch={false}>👤 {user || 'ของฉัน'}</Link>
+        <HoverToggle />
+        <Link href="/me" className="chip-link" prefetch={false}>👤 ของฉัน</Link>
         <button className="chip-link" onClick={logout}>ออก</button>
       </div>
+      <HoverTranslate />
     </header>
   );
 }

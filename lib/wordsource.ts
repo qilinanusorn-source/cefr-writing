@@ -135,3 +135,16 @@ export async function buildDetail(raw: string, opts: { mymemoryEmail?: string; s
   d.found = d.meanings.length > 0 || Boolean(d.exam) || Boolean(d.th);
   return d;
 }
+
+/** แปลข้อความ (คำ/วลี/ประโยค) อังกฤษ → ไทย ด้วย MyMemory (API ภายนอกฟรี) */
+export async function translateText(text: string, opts: { mymemoryEmail?: string; signal?: AbortSignal } = {}): Promise<string> {
+  const q = text.replace(/\s+/g, ' ').trim().slice(0, 500);
+  const email = opts.mymemoryEmail ? `&de=${encodeURIComponent(opts.mymemoryEmail)}` : '';
+  const j = await getJson<{ responseData?: { translatedText?: string }; responseStatus?: number }>(
+    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=en|th${email}`,
+    opts.signal,
+  );
+  const t = j.responseData?.translatedText?.trim();
+  if (!t || /MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t)) throw new Error('translate failed');
+  return t;
+}

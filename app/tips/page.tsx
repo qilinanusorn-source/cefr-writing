@@ -73,7 +73,7 @@ export default function TipsPage() {
   const items = PROMPTS.filter((p) => hasModel(p.id)).map((p) => ({ prompt: p, model: getModel(p.id) }));
   return (
     <>
-      <TopBar back />
+      <TopBar back="/" />
       <main className="wrap">
         <h1>เทคนิคพาร์ทเขียน</h1>
         <p className="muted" style={{ marginTop: 0 }}>สรุปจากรีวิวผู้สอบ Edusynch CEFR รอบ 28 พ.ย. 2569</p>

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "g-tea-coffee",
+  "q": "Would you rather drink coffee or tea in the morning?",
+  "thesis": "I'd rather drink coffee than tea in the morning",
+  "reason": "coffee gives me the energy I need to start my busy day",
+  "example": "I always have a cup of coffee at seven, and it helps me feel awake during my first class",
+  "restate": "coffee is the best morning drink for me",
+  "summary": "it keeps me alert and ready to work"
+ },
+ {
+  "id": "g-movie-home-cinema",
+  "q": "Do you prefer watching movies at home or at the movie theater?",
+  "thesis": "watching movies at home is better than going to the movie theater",
+  "reason": "it's more comfortable and much cheaper",
+  "example": "last weekend I watched a new movie on a streaming app with my family, and we could pause it whenever we wanted",
+  "restate": "watching movies at home is the better choice",
+  "summary": "it's relaxing, cheap, and convenient"
+ },
+ {
+  "id": "g-summer-winter",
+  "q": "Which do you like better, hot weather or cool weather?",
+  "thesis": "cool weather is much better than hot weather",
+  "reason": "I feel more comfortable and energetic when it's cool",
+  "example": "every December the weather in my town gets cooler, and I love going for long walks with my friends in the evening",
+  "restate": "cool weather is my favorite",
+  "summary": "it makes outdoor activities more enjoyable"
+ },
+ {
+  "id": "g-early-late",
+  "q": "Are you an early bird or a night owl?",
+  "thesis": "I'm definitely an early bird",
+  "reason": "I can think more clearly and get more done in the quiet morning hours",
+  "example": "I usually wake up at five thirty, and I finish most of my important work before lunch",
+  "restate": "being an early bird works best for me",
+  "summary": "it helps me stay productive all day"
+ },
+ {
+  "id": "g-pet",
+  "q": "Would you rather have a cat or a dog as a pet?",
+  "thesis": "I'd rather have a dog than a cat",
+  "reason": "dogs are friendly and love to spend time with people",
+  "example": "my neighbor's dog always runs to greet me at the gate, and it makes me smile every single day",
+  "restate": "a dog is the perfect pet for me",
+  "summary": "dogs are loyal, active, and great companions"
+ },
+ {
+  "id": "g-transport",
+  "q": "Do you prefer taking public transportation or driving your own car?",
+  "thesis": "taking public transportation is better than driving my own car",
+  "reason": "it saves money and I don't have to worry about traffic or parking",
+  "example": "when I take the Skytrain in Bangkok, I can read a book instead of sitting in a traffic jam",
+  "restate": "public transportation is the smarter choice",
+  "summary": "it's cheaper, less stressful, and better for the environment"
+ },
+ {
+  "id": "g-birthday",
+  "q": "Would you rather have a big birthday party or a small dinner with close friends?",
+  "thesis": "I'd rather have a small dinner with close friends",
+  "reason": "I can really talk to the people who matter most to me",
+  "example": "last year I had dinner with three close friends, and we talked and laughed for hours",
+  "restate": "a small dinner is the best way to celebrate",
+  "summary": "it's more personal and meaningful"
+ },
+ {
+  "id": "g-learn-alone",
+  "q": "Do you prefer learning a new skill by yourself or with a teacher?",
+  "thesis": "learning a new skill with a teacher is better than learning by myself",
+  "reason": "a teacher can correct my mistakes right away",
+  "example": "when I started learning to swim, my coach fixed my breathing on the first day, and I improved really fast",
+  "restate": "having a teacher is the best way to learn",
+  "summary": "it helps me learn faster and avoid bad habits"
+ },
+ {
+  "id": "g-social-media",
+  "q": "Do you think people spend too much time on social media?",
+  "thesis": "people definitely spend too much time on social media",
+  "reason": "it takes time away from family, sleep, and exercise",
+  "example": "I used to scroll on my phone for two hours every night, and I always felt tired the next morning",
+  "restate": "we should limit our time on social media",
+  "summary": "real life is more important than our screens"
+ },
+ {
+  "id": "g-beach-mountain",
+  "q": "Would you rather go on vacation to the beach or the mountains?",
+  "thesis": "I'd rather go to the mountains than the beach",
+  "reason": "the weather is cooler and the scenery is really peaceful",
+  "example": "last year I went to Doi Inthanon, and watching the sunrise above the clouds was absolutely amazing",
+  "restate": "the mountains are the perfect vacation spot for me",
+  "summary": "they're cool, quiet, and beautiful"
+ },
+ {
+  "id": "g-cook-buy",
+  "q": "Do you prefer cooking your own food or buying food from outside?",
+  "thesis": "cooking my own food is better than buying food from outside",
+  "reason": "I can choose healthy ingredients and save money",
+  "example": "every Sunday I cook chicken and vegetables for the whole week, and it costs much less than eating out every day",
+  "restate": "cooking at home is the better choice",
+  "summary": "it's healthier and cheaper"
+ },
+ {
+  "id": "g-music-study",
+  "q": "Do you like listening to music while you study?",
+  "thesis": "listening to soft music while I study is really helpful",
+  "reason": "it helps me relax and focus at the same time",
+  "example": "when I prepared for my last exam, I listened to quiet piano music, and I could study for hours",
+  "restate": "soft music makes studying easier for me",
+  "summary": "it keeps me calm and concentrated"
+ },
+ {
+  "id": "g-cash-card",
+  "q": "Do you prefer paying with cash or with your phone?",
+  "thesis": "paying with my phone is much better than paying with cash",
+  "reason": "it's fast, easy, and I don't have to carry a lot of money",
+  "example": "at the market yesterday, I just scanned a QR code and paid in two seconds",
+  "restate": "mobile payment is the best option",
+  "summary": "it's quick, safe, and convenient"
+ },
+ {
+  "id": "g-team-sport",
+  "q": "Would you rather play a team sport or an individual sport?",
+  "thesis": "I'd rather play a team sport than an individual sport",
+  "reason": "I enjoy working together and sharing the excitement with others",
+  "example": "when my volleyball team won a local match last year, celebrating together with my teammates was the best feeling",
+  "restate": "team sports are more fun for me",
+  "summary": "they build friendship and teamwork"
+ },
+ {
+  "id": "g-library-cafe",
+  "q": "Would you rather study in a library or in a coffee shop?",
+  "thesis": "studying in a library is better than studying in a coffee shop",
+  "reason": "it's quiet, so I can concentrate much better",
+  "example": "before my exams, I always go to the university library, and I can finish much more work there",
+  "restate": "the library is the best place for studying",
+  "summary": "it's calm and helps me stay focused"
+ },
+ {
+  "id": "g-gift-experience",
+  "q": "Would you rather receive a gift or an experience, like a trip?",
+  "thesis": "I'd rather receive an experience than a gift",
+  "reason": "experiences create memories that last forever",
+  "example": "for my last birthday, my sister took me to a Thai cooking class, and I still remember every moment of how much fun we had together",
+  "restate": "experiences are the best presents",
+  "summary": "memories are more valuable than things"
+ }
+]

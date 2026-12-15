@@ -1,0 +1,370 @@
+[
+ {
+  "id": "morning-night-study",
+  "th": "เรียนตอนเช้าหรือตอนกลางคืน",
+  "q": [
+   "Would you prefer to study in the morning or at night? Explain your choice.",
+   "Some people study best in the morning, while others prefer to study at night. Which do you prefer and why?"
+  ],
+  "intro": "Students have different habits when it comes to studying.",
+  "thesis": "it is better to study in the morning than at night",
+  "r1": [
+   "the mind is usually fresher and more alert in the morning.",
+   "After a good night's sleep, it is easier to concentrate and remember new information.",
+   "I review my notes for thirty minutes before breakfast, and I can recall them easily in class.",
+   "As a result, I need less time to understand difficult topics."
+  ],
+  "r2": [
+   "studying in the morning protects my sleep.",
+   "When I study late at night, I often go to bed too late and feel tired the next day.",
+   "a regular morning routine helps me manage my time more effectively."
+  ],
+  "summary": "it improves concentration and supports a healthy lifestyle",
+  "closing": "A fresh mind is the key to effective learning."
+ },
+ {
+  "id": "city-countryside",
+  "th": "อยู่ในเมืองหรือชนบท",
+  "q": [
+   "Would you rather live in a big city or in the countryside? Why?",
+   "Is it better to live in the city or in the countryside? Give reasons and examples."
+  ],
+  "intro": "People choose where to live for many different reasons.",
+  "thesis": "living in the countryside is better than living in a big city",
+  "r1": [
+   "the countryside offers a healthier environment.",
+   "The air is cleaner, and there is much less noise and traffic than in the city.",
+   "my grandparents live in a small village, and they walk in the rice fields every morning.",
+   "People who live close to nature often feel more relaxed and sleep better at night."
+  ],
+  "r2": [
+   "life in the countryside is less stressful and less expensive.",
+   "Houses and food usually cost less, so people can save more money.",
+   "neighbors tend to know and help one another, which creates a strong community."
+  ],
+  "summary": "it provides a calmer, healthier, and more affordable lifestyle",
+  "closing": "Although cities offer more jobs, peace of mind is priceless."
+ },
+ {
+  "id": "travel-alone-group",
+  "th": "เที่ยวคนเดียวหรือเที่ยวเป็นกลุ่ม",
+  "q": [
+   "Would you prefer to travel alone or with a group of friends? Explain why.",
+   "Some people like to travel alone, while others prefer to travel in a group. Which do you prefer?"
+  ],
+  "intro": "Travel is one of the most enjoyable ways to spend free time.",
+  "thesis": "it is better to travel with a group of friends than to travel alone",
+  "r1": [
+   "traveling with friends is safer.",
+   "If something goes wrong, such as losing a passport or getting sick, there is always someone to help.",
+   "when my friend felt ill during our trip to Chiang Rai, we quickly took her to a clinic together.",
+   "Alone, a small problem can feel much worse."
+  ],
+  "r2": [
+   "sharing the experience makes the trip more memorable.",
+   "We can laugh together, take photos, and talk about what we have seen.",
+   "traveling in a group is often cheaper because we can share hotel rooms and taxis."
+  ],
+  "summary": "it is safer, cheaper, and much more fun",
+  "closing": "Good memories are even better when they are shared."
+ },
+ {
+  "id": "home-office-work",
+  "th": "ทำงานที่บ้านหรือที่ออฟฟิศ",
+  "q": [
+   "Would you prefer to work from home or in an office? Explain your choice.",
+   "Is it better for employees to work from home or at the office?"
+  ],
+  "intro": "Since the pandemic, many companies have allowed their employees to work from home.",
+  "thesis": "working from home is better than working in an office",
+  "r1": [
+   "working from home saves a great deal of time.",
+   "Employees do not need to spend hours in traffic every day.",
+   "my brother used to travel two hours to his office, but now he uses that time to exercise and cook.",
+   "This extra time can be used for family, hobbies, or rest, which improves their quality of life."
+  ],
+  "r2": [
+   "people can often work more productively at home.",
+   "They can organize their own schedule and work in a quiet place without interruptions.",
+   "companies can save money on office space and electricity."
+  ],
+  "summary": "it saves time, increases productivity, and reduces costs",
+  "closing": "However, occasional team meetings are still important."
+ },
+ {
+  "id": "smartphones-class",
+  "th": "ควรให้ใช้สมาร์ตโฟนในห้องเรียนไหม",
+  "q": [
+   "Should students be allowed to use smartphones in class?",
+   "Do you agree or disagree that smartphones should be allowed in classrooms?"
+  ],
+  "intro": "Almost every student today owns a smartphone.",
+  "thesis": "students should be allowed to use smartphones in class with clear rules",
+  "r1": [
+   "smartphones can be powerful learning tools.",
+   "Students can search for information, use dictionaries, and watch educational videos in seconds.",
+   "in my English class, students use a vocabulary app to practice new words during group activities.",
+   "These tools make lessons more interactive and help students find answers on their own."
+  ],
+  "r2": [
+   "learning to use technology responsibly is an important skill.",
+   "If schools simply ban phones, students will not learn how to control their screen time.",
+   "teachers can set rules, such as using phones only for specific tasks."
+  ],
+  "summary": "they support learning and teach responsible technology use",
+  "closing": "The key is guidance, not a complete ban."
+ },
+ {
+  "id": "school-uniforms",
+  "th": "ควรบังคับใส่ชุดนักเรียนไหม",
+  "q": [
+   "Should students be required to wear school uniforms?",
+   "Do you agree or disagree that schools should require uniforms?"
+  ],
+  "intro": "School uniforms are common in many countries, including Thailand.",
+  "thesis": "students should be required to wear school uniforms",
+  "r1": [
+   "uniforms create a sense of equality.",
+   "When everyone wears the same clothes, students do not compare expensive brands or judge one another.",
+   "children from poorer families feel more confident because they look the same as their classmates.",
+   "As a result, students can focus on their studies instead of worrying about their appearance."
+  ],
+  "r2": [
+   "uniforms save time and money for families.",
+   "Parents do not need to buy many fashionable clothes, and students do not waste time choosing outfits.",
+   "uniforms help teachers recognize students quickly, which improves school safety."
+  ],
+  "summary": "they promote equality, save money, and improve safety",
+  "closing": "Schools can still allow casual clothes on special days."
+ },
+ {
+  "id": "cooking-classes",
+  "th": "ควรมีวิชาทำอาหารในโรงเรียนไหม",
+  "q": [
+   "Should schools teach students how to cook?",
+   "Do you think cooking classes should be part of the school curriculum?"
+  ],
+  "intro": "Many young people leave school without knowing how to prepare a simple meal.",
+  "thesis": "schools should teach students how to cook",
+  "r1": [
+   "cooking is an essential life skill.",
+   "Everyone needs to eat, so knowing how to cook helps young people become independent.",
+   "a student who can make simple dishes will not depend on fast food when living alone at university.",
+   "Moreover, preparing their own meals helps them save a considerable amount of money every month."
+  ],
+  "r2": [
+   "cooking classes encourage healthy eating habits.",
+   "Students learn about nutrition and understand the difference between fresh food and processed food.",
+   "cooking can teach mathematics and science through measuring and heating ingredients."
+  ],
+  "summary": "it builds independence and promotes a healthier lifestyle",
+  "closing": "It is a skill that students will use every day."
+ },
+ {
+  "id": "save-or-experiences",
+  "th": "เก็บเงินหรือใช้เงินกับประสบการณ์",
+  "q": [
+   "Is it better to save money for the future or to spend it on experiences such as travel?",
+   "Would you rather save your money or spend it on experiences? Explain why."
+  ],
+  "intro": "People have different opinions about how to use the money they earn.",
+  "thesis": "it is better to save money for the future than to spend it all on experiences",
+  "r1": [
+   "savings provide security in difficult times.",
+   "Unexpected problems, such as illness or losing a job, can happen to anyone.",
+   "when my father lost his job during the pandemic, our family survived because he had saved for years.",
+   "Savings protect families from sudden crises."
+  ],
+  "r2": [
+   "saving allows people to achieve bigger goals.",
+   "With enough money, they can buy a home, start a business, or pay for further education.",
+   "a small amount saved every month can grow significantly over time."
+  ],
+  "summary": "it brings security and helps people reach important goals",
+  "closing": "Of course, a small budget for enjoyable experiences is still healthy."
+ },
+ {
+  "id": "news-online-paper",
+  "th": "อ่านข่าวออนไลน์หรือหนังสือพิมพ์",
+  "q": [
+   "Do you prefer to read the news online or in a printed newspaper?",
+   "Is it better to get news from the internet or from newspapers?"
+  ],
+  "intro": "Today, people can get the news from many different sources.",
+  "thesis": "reading the news online is better than reading a printed newspaper",
+  "r1": [
+   "online news is faster and more up to date.",
+   "Important events are reported within minutes, while newspapers are printed only once a day.",
+   "during the last flood, I followed online updates to find out which roads were closed.",
+   "This speed is especially important during emergencies, when people need accurate information immediately."
+  ],
+  "r2": [
+   "online news is more convenient and environmentally friendly.",
+   "I can read articles on my phone anywhere, and no paper is wasted.",
+   "many news websites include videos and maps that make stories easier to understand."
+  ],
+  "summary": "it is faster, more convenient, and better for the environment",
+  "closing": "However, readers should always check that their sources are reliable."
+ },
+ {
+  "id": "many-few-friends",
+  "th": "มีเพื่อนเยอะหรือเพื่อนสนิทไม่กี่คน",
+  "q": [
+   "Is it better to have many friends or a few close friends?",
+   "Would you prefer to have a large group of friends or a small number of close friends?"
+  ],
+  "intro": "Friendship plays an important role in everyone's life.",
+  "thesis": "it is better to have a few close friends than many friends",
+  "r1": [
+   "close friends offer deeper support.",
+   "They know us well and are willing to help when we face serious problems.",
+   "when I was preparing for a difficult exam, my best friend studied with me every evening for a month.",
+   "Such friends are honest with us and help us become better people, even when the truth is difficult to hear."
+  ],
+  "r2": [
+   "a few close friendships are easier to maintain.",
+   "People have limited time, so they can give more attention to a small group of friends.",
+   "trust grows stronger when we spend quality time with the same people."
+  ],
+  "summary": "close friendships provide real support and lasting trust",
+  "closing": "Quality matters more than quantity in friendship."
+ },
+ {
+  "id": "second-language-early",
+  "th": "ควรเริ่มเรียนภาษาที่สองตั้งแต่ประถมไหม",
+  "q": [
+   "Should children start learning a second language in primary school?",
+   "Is it better for children to learn a foreign language at a young age?"
+  ],
+  "intro": "Learning a foreign language is becoming increasingly important in a global world.",
+  "thesis": "children should start learning a second language in primary school",
+  "r1": [
+   "young children learn languages more naturally.",
+   "Their brains are flexible, so they can copy pronunciation and pick up new words quickly.",
+   "my niece started learning English at six, and now she speaks with very clear pronunciation.",
+   "Older learners often find this much harder."
+  ],
+  "r2": [
+   "an early start gives children more opportunities in the future.",
+   "They have many years to practice before they enter university or the job market.",
+   "learning another language helps children understand and respect different cultures."
+  ],
+  "summary": "it is easier to learn early and it opens doors for the future",
+  "closing": "Language skills are a gift that lasts a lifetime."
+ },
+ {
+  "id": "volunteer-required",
+  "th": "นักเรียนควรต้องทำงานอาสาไหม",
+  "q": [
+   "Should students be required to do volunteer work?",
+   "Do you agree or disagree that volunteer work should be compulsory for high school students?"
+  ],
+  "intro": "Volunteer work can make a real difference in local communities.",
+  "thesis": "students should be required to do some volunteer work",
+  "r1": [
+   "volunteering teaches responsibility and empathy.",
+   "When students help people in need, they understand the problems that others face.",
+   "students who teach younger children to read often become more patient and caring.",
+   "This experience encourages them to become more grateful for what they have and more willing to help their communities in the future. It also shows them that small actions can make a real difference."
+  ],
+  "r2": [
+   "volunteer work helps students develop practical skills.",
+   "They learn teamwork, communication, and time management outside the classroom.",
+   "volunteer experience looks impressive on university applications."
+  ],
+  "summary": "it builds good character and useful skills",
+  "closing": "Even a few hours a month can make a big difference."
+ },
+ {
+  "id": "gym-outdoors",
+  "th": "ออกกำลังกายในยิมหรือกลางแจ้ง",
+  "q": [
+   "Would you rather exercise at a gym or outdoors? Explain why.",
+   "Is it better to exercise indoors at a gym or outside in nature?"
+  ],
+  "intro": "Regular exercise is essential for a healthy life.",
+  "thesis": "exercising outdoors is better than exercising at a gym",
+  "r1": [
+   "outdoor exercise is free and easy to start.",
+   "People do not need an expensive membership to go running or cycling in a park.",
+   "my neighbors meet in the local park every evening for a free aerobics class.",
+   "This makes it easier for people of all ages and incomes to stay active."
+  ],
+  "r2": [
+   "being in nature is good for mental health.",
+   "Fresh air, sunlight, and green spaces help people feel relaxed and happy.",
+   "changing routes and scenery makes exercise less boring than using the same machines every day."
+  ],
+  "summary": "it is free, refreshing, and good for both body and mind",
+  "closing": "A gym is useful on rainy days, but nature is my first choice."
+ },
+ {
+  "id": "free-museums",
+  "th": "พิพิธภัณฑ์ควรเข้าฟรีไหม",
+  "q": [
+   "Should museums be free for everyone?",
+   "Do you agree or disagree that museums should not charge entrance fees?"
+  ],
+  "intro": "Museums protect the history, art, and culture of a country.",
+  "thesis": "museums should be free for everyone",
+  "r1": [
+   "free entry makes education available to all.",
+   "Families with low incomes may not be able to pay for tickets, especially for several children.",
+   "when a museum in my city offered free entry on Sundays, it was full of students and families.",
+   "As a result, many children never have the chance to learn about their country's history and art outside the classroom. Free museums give every young person the same opportunity to explore and be inspired."
+  ],
+  "r2": [
+   "free museums attract more visitors and tourists.",
+   "More visitors bring business to nearby cafes, shops, and restaurants.",
+   "museums can be funded by donations and government support instead of tickets."
+  ],
+  "summary": "it makes culture accessible and benefits the local economy",
+  "closing": "Knowledge should be open to everyone."
+ },
+ {
+  "id": "plan-or-spontaneous",
+  "th": "วางแผนเที่ยวละเอียดหรือเที่ยวแบบไม่วางแผน",
+  "q": [
+   "Is it better to plan a trip carefully or to travel without a fixed plan?",
+   "Would you prefer to plan every detail of a trip or decide things as you go?"
+  ],
+  "intro": "Some travelers plan every detail, while others prefer to be spontaneous.",
+  "thesis": "it is better to plan a trip carefully",
+  "r1": [
+   "planning helps travelers save money.",
+   "Booking hotels and tickets early is usually much cheaper than buying them at the last minute.",
+   "I saved almost half the price of my flight to Japan by booking three months in advance.",
+   "Planning also gives travelers time to compare prices and read reviews before they make a decision."
+  ],
+  "r2": [
+   "a good plan reduces stress during the trip.",
+   "Travelers know where to go and how to get there, so they waste less time.",
+   "they can still leave some free time in the schedule for unexpected discoveries."
+  ],
+  "summary": "it saves money and makes the trip more relaxing",
+  "closing": "A little preparation leads to a much better journey."
+ },
+ {
+  "id": "coding-school",
+  "th": "ควรสอนเขียนโค้ดในโรงเรียนไหม",
+  "q": [
+   "Should all students learn how to code at school?",
+   "Do you think computer programming should be a compulsory subject in schools?"
+  ],
+  "intro": "Technology is changing almost every part of our lives.",
+  "thesis": "all students should learn basic coding at school",
+  "r1": [
+   "coding develops logical thinking and problem-solving skills.",
+   "Students must break a big problem into small steps and test their ideas.",
+   "when students create a simple game, they learn to find and fix their own mistakes.",
+   "These skills are valuable in every subject, from mathematics to writing, and in everyday life."
+  ],
+  "r2": [
+   "coding skills are increasingly useful in many careers.",
+   "Jobs in business, science, and even art now use digital tools and data.",
+   "learning to code helps students understand how the technology they use every day actually works."
+  ],
+  "summary": "it builds thinking skills and prepares students for the future",
+  "closing": "Coding is becoming as important as reading and mathematics."
+ }
+]

@@ -1,34 +1,5 @@
-// ฝั่ง server (Node): PIN ส่วนตัว + จำกัดการเดารหัส
-import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+// ฝั่ง server (Node): จำกัดการเดารหัสผ่าน
 import { exec, hasDb, query } from './db';
-
-// ---------- PIN ----------
-export const PIN_RE = /^\d{6}$/;
-
-export function hashPin(pin: string) {
-  const salt = randomBytes(16);
-  const hash = scryptSync(pin, salt, 32, { N: 16384, r: 8, p: 1 });
-  return `scrypt$${salt.toString('base64')}$${hash.toString('base64')}`;
-}
-
-export function checkPin(pin: string, stored: string) {
-  const [alg, saltB64, hashB64] = stored.split('$');
-  if (alg !== 'scrypt' || !saltB64 || !hashB64) return false;
-  const expected = Buffer.from(hashB64, 'base64');
-  const actual = scryptSync(pin, Buffer.from(saltB64, 'base64'), expected.length, { N: 16384, r: 8, p: 1 });
-  return timingSafeEqual(actual, expected);
-}
-
-export async function getPinHash(name: string): Promise<string | null> {
-  const rows = await query<{ pin_hash: string }>('SELECT pin_hash FROM users WHERE name = ?', [name]);
-  return rows[0]?.pin_hash ?? null;
-}
-
-/** สร้างผู้ใช้ใหม่พร้อม PIN — คืน false ถ้ามีคนตั้งชื่อนี้ไปแล้ว (กันแย่งกันตั้งพร้อมกัน) */
-export async function createUser(name: string, pin: string) {
-  const r = await exec('INSERT IGNORE INTO users (name, pin_hash) VALUES (?, ?)', [name, hashPin(pin)]);
-  return r.affectedRows === 1;
-}
 
 // ---------- จำกัดการลองผิด ----------
 export const MAX_FAILS = 5;

@@ -1,7 +1,7 @@
 'use client';
 // ฝั่งเบราว์เซอร์: เรียก API คลังคำโดยตรง (ไม่ใช้โควตา Vercel) + จำผลไว้ในเครื่อง
 // ถ้าเรียกตรงไม่ได้ (เน็ตองค์กรบล็อก ฯลฯ) จะสลับไปใช้ /api/* ของเราเองอัตโนมัติ
-import { buildDetail, localSuggest, mergeSuggest, nextCandidates as dmNext, remoteSuggest, type Candidate, type Suggestion, type WordDetail } from './wordsource';
+import { buildDetail, translateText, localSuggest, mergeSuggest, nextCandidates as dmNext, remoteSuggest, type Candidate, type Suggestion, type WordDetail } from './wordsource';
 
 export { localSuggest };
 export type { Candidate, Suggestion, WordDetail };
@@ -81,4 +81,28 @@ export async function define(word: string): Promise<WordDetail> {
   mem.set(key, d);
   if (d.found) lsSet(`def:${w}`, d);
   return d;
+}
+
+/** แปลวลี/ประโยค: จำไว้ในเครื่อง 30 วัน · เรียก MyMemory ตรงจากเบราว์เซอร์ (สำรอง: /api/translate) */
+export async function translate(text: string, signal?: AbortSignal): Promise<string> {
+  const q = text.replace(/\s+/g, ' ').trim().slice(0, 500);
+  const key = `tr:${q.toLowerCase()}`;
+  if (mem.has(key)) return mem.get(key) as string;
+  const cached = lsGet<string>(key, 30 * DAY);
+  if (cached) {
+    mem.set(key, cached);
+    return cached;
+  }
+  const t = await viaDirect(
+    () => translateText(q, { signal }),
+    async () => {
+      const r = await fetch(`/api/translate?q=${encodeURIComponent(q)}`, { signal });
+      const j = (await r.json()) as { th?: string };
+      if (!j.th) throw new Error('translate failed');
+      return j.th;
+    },
+  );
+  mem.set(key, t);
+  lsSet(key, t);
+  return t;
 }

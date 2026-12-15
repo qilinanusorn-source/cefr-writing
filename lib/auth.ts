@@ -1,6 +1,8 @@
 // ใช้ Web Crypto เพื่อให้ทำงานได้ทั้งใน middleware (edge) และ route handler (node)
 export const COOKIE = 'krunu_session';
 export const NAME_COOKIE = 'krunu_name';
+/** ผู้ใช้เดียวของระบบ (ล็อกอินด้วยรหัสผ่านอย่างเดียว) — ประวัติ/คลังคำทั้งหมดอยู่ใต้ชื่อนี้ */
+export const OWNER = (process.env.OWNER_NAME || 'me').slice(0, 60);
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const enc = new TextEncoder();
 

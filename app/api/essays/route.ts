@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { analyze } from '@/lib/analyze';
 import { asJson, exec, hasDb, query } from '@/lib/db';
 import { getPrompt } from '@/lib/prompts';
+import { GEN_WRITING } from '@/lib/generate';
 import { currentUser } from '@/lib/session';
 
 export async function POST(req: Request) {
@@ -10,7 +11,9 @@ export async function POST(req: Request) {
 
   const body = (await req.json().catch(() => ({}))) as { promptId?: string; content?: string; durationSec?: number };
   const content = (body.content ?? '').slice(0, 20000);
-  const prompt = body.promptId ? getPrompt(body.promptId) : null;
+  // หัวข้อจากแนวข้อสอบ หรือโจทย์สุ่ม (gen-xxx) ที่ประเมินแบบระดับ B2
+  const gen = body.promptId?.startsWith('gen-') && GEN_WRITING.some((t) => `gen-${t.id}` === body.promptId);
+  const prompt = body.promptId ? (getPrompt(body.promptId) ?? (gen ? { id: body.promptId, level: 3 } : null)) : null;
   if (!prompt) return NextResponse.json({ error: 'ไม่พบหัวข้อ' }, { status: 400 });
   if (content.trim().length < 5) return NextResponse.json({ error: 'ยังไม่ได้เขียนอะไรเลย' }, { status: 400 });
 
