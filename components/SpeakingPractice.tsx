@@ -3,7 +3,19 @@
 import { useEffect, useRef, useState } from 'react';
 import SpeakButton, { stopSpeaking } from './Speak';
 
-export type SpeakItem = { id: string; q: string; th?: string; answer: string; cat?: string };
+export type SpeakItem = {
+  id: string;
+  q: string;
+  th?: string;
+  answer: string;
+  cat?: string;
+  /** 'prep' = ตัวอย่างจากชีทเตรียมสอบ (โครง 5 ขั้น) · ไม่ใส่ = สูตรครู 4 ขั้น */
+  style?: 'prep';
+  opener?: string;
+  answerTh?: string;
+  keys?: string[];
+  vocab?: { en: string; th: string }[];
+};
 
 const THINK = 15;
 const ANSWER = 45;
@@ -14,12 +26,24 @@ const STEPS = [
   { k: 'I strongly believe that…', th: 'สรุป เน้นย้ำคำตอบแรก + ใจความสั้น ๆ' },
 ];
 const MARKS = ['In my opinion,', 'The main reason is that', 'For example,', 'I strongly believe that'];
+const PREP_MARKS = [
+  "If I had to choose,", 'Personally,', 'The main reason is that', 'First,', 'Moreover,', 'It also', 'For example,',
+  'However,', 'Although', 'Overall,', 'I think', 'I believe', 'I prefer', 'My favorite',
+];
+const PREP_STEPS = [
+  { k: 'Choice', th: 'เลือก / บอกจุดยืน ด้วยประโยคเปิดที่ตรงแบบคำถาม' },
+  { k: 'Reason', th: 'The main reason is that… / It helps… / It allows…' },
+  { k: 'Example', th: 'For example,… ยกตัวอย่างสั้น ๆ 1 อย่าง' },
+  { k: 'Extra benefit / contrast', th: 'It also… / However,… / Although… (ใส่ถ้ายังมีเวลา)' },
+  { k: 'Conclusion', th: 'Overall, I think/believe… สรุปย้ำคำตอบ' },
+];
 
 type Phase = 'idle' | 'think' | 'answer' | 'done';
 
 const countWords = (t: string) => (t.match(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g) ?? []).length;
 
-function Highlight({ text }: { text: string }) {
+function Highlight({ text, marks = MARKS }: { text: string; marks?: string[] }) {
+  const MARKS = marks;
   const re = new RegExp(`(${MARKS.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
   return (
     <>
@@ -159,7 +183,14 @@ export default function SpeakingPractice({ item }: { item: SpeakItem }) {
   const total = phase === 'think' ? THINK : ANSWER;
   const pct = phase === 'think' || phase === 'answer' ? Math.max(0, left / total) : 0;
   const myWords = countWords(transcript);
-  const checks = [
+  const prep = item.style === 'prep';
+  const checks = prep ? [
+    { ok: /\b(if i had to choose|personally|i prefer|i think|i believe|in my opinion|my favorite|if i could)\b/i.test(transcript), label: 'บอกจุดยืนชัดเจน (Choice)' },
+    { ok: /\b(because|the main reason|reason is|it helps|it allows)\b/i.test(transcript), label: 'มีเหตุผล (Reason)' },
+    { ok: /\b(for example|for instance|such as)\b/i.test(transcript), label: 'มีตัวอย่าง (Example)' },
+    { ok: /\b(it also|however|although|moreover|another)\b/i.test(transcript), label: 'มีประโยชน์เพิ่ม/มุมกลับ' },
+    { ok: /\b(overall|in conclusion|to sum up)\b/i.test(transcript), label: 'สรุปด้วย Overall' },
+  ] : [
     { ok: /\bin my opinion\b/i.test(transcript), label: 'ขึ้นต้น In my opinion' },
     { ok: /\b(because|the main reason|reason is)\b/i.test(transcript), label: 'มีเหตุผล' },
     { ok: /\b(for example|for instance|such as)\b/i.test(transcript), label: 'มีตัวอย่าง' },
@@ -236,8 +267,11 @@ export default function SpeakingPractice({ item }: { item: SpeakItem }) {
 
       {/* สูตรครู */}
       <details className="card outline" open={phase === 'think' || phase === 'idle'}>
-        <summary>🧩 สูตรตอบของครู (4 ขั้น)</summary>
-        {STEPS.map((s, i) => (
+        <summary>{prep ? '🧩 โครงตอบ 5 ขั้น (≈ 45 วินาที)' : '🧩 สูตรตอบของครู (4 ขั้น)'}</summary>
+        {prep && item.opener && (
+          <p style={{ margin: '6px 0 4px' }}>ประโยคเปิดที่ตรงแบบนี้: <b>{item.opener}</b></p>
+        )}
+        {(prep ? PREP_STEPS : STEPS).map((s, i) => (
           <div key={s.k} className="outline-step">
             <b>{i + 1}. {s.k}</b>
             <p>{s.th}</p>
@@ -248,16 +282,39 @@ export default function SpeakingPractice({ item }: { item: SpeakItem }) {
       {/* บล็อกคำตอบ */}
       <div className="card helper">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 0' }}>
-          <b style={{ flex: 1 }}>💬 คำตอบตัวอย่าง (American English · {countWords(item.answer)} คำ)</b>
+          <b style={{ flex: 1 }}>💬 คำตอบตัวอย่าง ({prep ? '≈ 45 วินาที' : 'American English'} · {countWords(item.answer)} คำ)</b>
           <button className="btn ghost small" onClick={() => setShowAnswer((s) => !s)}>{showAnswer ? 'ซ่อน' : 'ดูคำตอบ'}</button>
         </div>
         {showAnswer ? (
           <>
-            <p className="helper-en answer-text"><Highlight text={item.answer} /></p>
+            <p className="helper-en answer-text"><Highlight text={item.answer} marks={prep ? PREP_MARKS : MARKS} /></p>
             <div className="speak-row" style={{ marginBottom: 12 }}>
               <SpeakButton text={item.answer} label="ฟัง" />
               <SpeakButton text={item.answer} label="ช้า ๆ" slow />
             </div>
+            {item.answerTh && (
+              <details className="answer-th">
+                <summary>คำแปลภาษาไทย</summary>
+                <p>{item.answerTh}</p>
+              </details>
+            )}
+            {!!item.keys?.length && (
+              <div className="key-chain">
+                <span className="muted">คำหลักจำง่าย:</span>
+                {item.keys.map((k, i) => (
+                  <span key={k}>{i > 0 && <i>→</i>}<b>{k}</b></span>
+                ))}
+              </div>
+            )}
+            {!!item.vocab?.length && (
+              <table className="vocab-table">
+                <tbody>
+                  {item.vocab.map((v) => (
+                    <tr key={v.en}><td><SpeakButton text={v.en} label="" title="ฟัง" /> {v.en}</td><td>{v.th}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </>
         ) : (
           <p className="muted" style={{ fontSize: 13, marginTop: 0 }}>ลองพูดเองก่อน แล้วค่อยดูคำตอบ (คำตอบจะเปิดให้อัตโนมัติเมื่อครบเวลา)</p>

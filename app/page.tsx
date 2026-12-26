@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import TopBar from '@/components/TopBar';
+import InstallButton from '@/components/InstallButton';
 import { PROMPTS } from '@/lib/prompts';
 import speaking from '@/data/speaking.json';
 
@@ -25,8 +26,8 @@ export default function Menu() {
             </div>
           </div>
           <div className="menu-actions">
-            <Link className="btn" href="/writing" prefetch={false}>📋 จากแนวข้อสอบ <small>({PROMPTS.length} ข้อ · ใหม่ {wRound})</small></Link>
-            <Link className="btn ghost" href="/writing/generate" prefetch={false}>🎲 สร้างข้อสอบเองจากแนว</Link>
+            <Link className="btn" href="/writing">📋 จากแนวข้อสอบ <small>({PROMPTS.length} ข้อ · ใหม่ {wRound})</small></Link>
+            <Link className="btn ghost" href="/writing/generate">🎲 สร้างข้อสอบเองจากแนว</Link>
           </div>
         </section>
 
@@ -39,13 +40,17 @@ export default function Menu() {
             </div>
           </div>
           <div className="menu-actions">
-            <Link className="btn" href="/speaking" prefetch={false}>📋 จากแนวข้อสอบ <small>({speaking.length} ข้อ)</small></Link>
-            <Link className="btn ghost" href="/speaking/generate" prefetch={false}>🎲 สร้างข้อสอบเองจากแนว</Link>
+            <Link className="btn" href="/speaking">📋 จากแนวข้อสอบ <small>({speaking.length} + ตัวอย่าง 29 ข้อ)</small></Link>
+            <Link className="btn ghost" href="/speaking/generate">🎲 สร้างข้อสอบเองจากแนว</Link>
+            <Link className="btn ghost" href="/speaking/prep">📘 คู่มือ 7 Templates + 29 ตัวอย่าง</Link>
+            <Link className="btn ghost" href="/speaking/chat">🤖 ฝึกคุยกับ AI แบบสด</Link>
           </div>
         </section>
 
+        <InstallButton />
+
         <p style={{ marginTop: 18 }}>
-          <Link href="/tips" prefetch={false} className="btn ghost small" style={{ textDecoration: 'none' }}>📘 เทคนิค + แม่แบบการเขียน</Link>
+          <Link href="/tips" className="btn ghost small" style={{ textDecoration: 'none' }}>📘 เทคนิค + แม่แบบการเขียน</Link>
         </p>
       </main>
     </>

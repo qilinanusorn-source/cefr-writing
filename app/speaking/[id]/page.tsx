@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SpeakingPractice from '@/components/SpeakingPractice';
 import TopBar from '@/components/TopBar';
-import speaking from '@/data/speaking.json';
+import { ALL as speaking } from '@/lib/speaking';
 
 export const dynamicParams = false;
 export function generateStaticParams() {

@@ -31,6 +31,21 @@ export function speak(text: string, opts: { rate?: number; id?: string; onEnd?: 
   return true;
 }
 
+/** ต่อคิวพูด (ไม่ตัดประโยคก่อนหน้า) — ใช้ในโหมดคุยกับ AI ที่ข้อความทยอยมา */
+export function enqueueSpeak(text: string, opts: { rate?: number; onEnd?: () => void } = {}) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
+  const clean = text.trim();
+  if (!clean) return false;
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'en-US';
+  u.rate = opts.rate ?? 0.95;
+  const v = pickVoice();
+  if (v) u.voice = v;
+  u.onend = u.onerror = () => opts.onEnd?.();
+  speechSynthesis.speak(u);
+  return true;
+}
+
 export function stopSpeaking() {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) speechSynthesis.cancel();
 }

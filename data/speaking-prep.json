@@ -1,0 +1,1326 @@
+{
+ "credit": "สรุปจากเอกสาร Speaking Exam Prep — ครูนุ่น วริศรา",
+ "templates": [
+  {
+   "id": "avb",
+   "name": "A vs. B",
+   "th": "ให้เลือกอย่างใดอย่างหนึ่ง",
+   "open": "If I had to choose, I'd prefer..."
+  },
+  {
+   "id": "should",
+   "name": "Should / Shouldn't",
+   "th": "ถามความเห็น ควร / ไม่ควร",
+   "open": "In my opinion, students should..."
+  },
+  {
+   "id": "opinion",
+   "name": "Opinion",
+   "th": "แสดงความคิดเห็น",
+   "open": "Personally, I believe that..."
+  },
+  {
+   "id": "benefits",
+   "name": "Benefits",
+   "th": "ถามประโยชน์",
+   "open": "I think ... is extremely valuable because..."
+  },
+  {
+   "id": "advdis",
+   "name": "Advantages & Disadvantages",
+   "th": "ข้อดีข้อเสีย",
+   "open": "One major advantage is... However,..."
+  },
+  {
+   "id": "problem",
+   "name": "Problem / Solution",
+   "th": "ปัญหาและการแก้ไข",
+   "open": "One practical solution would be..."
+  },
+  {
+   "id": "personal",
+   "name": "Personal / Experience",
+   "th": "เรื่องส่วนตัวและประสบการณ์",
+   "open": "One of my favorite... is... / I remember when..."
+  }
+ ],
+ "structure": [
+  {
+   "en": "Choice",
+   "th": "เลือก / จุดยืน"
+  },
+  {
+   "en": "Reason",
+   "th": "เหตุผล"
+  },
+  {
+   "en": "Example",
+   "th": "ตัวอย่าง"
+  },
+  {
+   "en": "Extra benefit / contrast",
+   "th": "ประโยชน์เพิ่ม / มุมกลับ"
+  },
+  {
+   "en": "Conclusion",
+   "th": "สรุป"
+  }
+ ],
+ "reasons": [
+  {
+   "en": "save time and money",
+   "th": "ประหยัดเวลาและเงิน",
+   "ex": "It can help us save time and money."
+  },
+  {
+   "en": "reduce stress",
+   "th": "ลดความเครียด",
+   "ex": "It helps people reduce stress."
+  },
+  {
+   "en": "improve concentration",
+   "th": "พัฒนาสมาธิ",
+   "ex": "It can improve students' concentration."
+  },
+  {
+   "en": "develop useful skills",
+   "th": "พัฒนาทักษะที่เป็นประโยชน์",
+   "ex": "It helps students develop useful skills."
+  },
+  {
+   "en": "improve communication skills",
+   "th": "พัฒนาทักษะการสื่อสาร",
+   "ex": "It can improve our communication skills."
+  },
+  {
+   "en": "build self-confidence",
+   "th": "สร้างความมั่นใจในตนเอง",
+   "ex": "It helps students build self-confidence."
+  },
+  {
+   "en": "become more independent",
+   "th": "พึ่งพาตนเองได้มากขึ้น",
+   "ex": "It encourages students to become more independent."
+  },
+  {
+   "en": "broaden our perspectives",
+   "th": "เปิดมุมมองให้กว้างขึ้น",
+   "ex": "It allows us to broaden our perspectives."
+  },
+  {
+   "en": "make better decisions",
+   "th": "ตัดสินใจได้ดีขึ้น",
+   "ex": "It helps us make better decisions."
+  },
+  {
+   "en": "gain practical experience",
+   "th": "ได้รับประสบการณ์จริง",
+   "ex": "Students can gain practical experience."
+  },
+  {
+   "en": "create more opportunities",
+   "th": "สร้างโอกาสมากขึ้น",
+   "ex": "It can create more opportunities in the future."
+  },
+  {
+   "en": "improve quality of life",
+   "th": "พัฒนาคุณภาพชีวิต",
+   "ex": "It can improve our quality of life."
+  },
+  {
+   "en": "maintain a healthy balance",
+   "th": "รักษาสมดุลที่ดี",
+   "ex": "It helps us maintain a healthy balance."
+  },
+  {
+   "en": "work more efficiently",
+   "th": "ทำงานอย่างมีประสิทธิภาพ",
+   "ex": "It allows people to work more efficiently."
+  },
+  {
+   "en": "prepare for the future",
+   "th": "เตรียมพร้อมสำหรับอนาคต",
+   "ex": "It helps students prepare for the future."
+  },
+  {
+   "en": "take responsibility",
+   "th": "รับผิดชอบ",
+   "ex": "Students learn to take responsibility for their actions."
+  },
+  {
+   "en": "adapt to different situations",
+   "th": "ปรับตัวเข้ากับสถานการณ์ต่าง ๆ",
+   "ex": "It helps us adapt to different situations."
+  },
+  {
+   "en": "achieve better results",
+   "th": "บรรลุผลลัพธ์ที่ดีขึ้น",
+   "ex": "It enables us to achieve better results."
+  },
+  {
+   "en": "protect the environment",
+   "th": "ปกป้องสิ่งแวดล้อม",
+   "ex": "It is a good way to protect the environment."
+  },
+  {
+   "en": "encourage creativity",
+   "th": "ส่งเสริมความคิดสร้างสรรค์",
+   "ex": "It can encourage creativity and innovation."
+  }
+ ],
+ "openers": [
+  {
+   "en": "The main reason is that it can...",
+   "th": "เหตุผลหลักคือสิ่งนี้สามารถ..."
+  },
+  {
+   "en": "It helps students...",
+   "th": "สิ่งนี้ช่วยให้นักเรียน..."
+  },
+  {
+   "en": "It allows people to...",
+   "th": "สิ่งนี้ช่วยให้ผู้คนสามารถ..."
+  },
+  {
+   "en": "It encourages students to...",
+   "th": "สิ่งนี้ส่งเสริมให้นักเรียน..."
+  },
+  {
+   "en": "Another benefit is that it can...",
+   "th": "ประโยชน์อีกประการหนึ่งคือสิ่งนี้สามารถ..."
+  },
+  {
+   "en": "It is a great way to...",
+   "th": "สิ่งนี้เป็นวิธีที่ดีในการ..."
+  },
+  {
+   "en": "It gives us an opportunity to...",
+   "th": "สิ่งนี้เปิดโอกาสให้เรา..."
+  },
+  {
+   "en": "In the long run, it can...",
+   "th": "ในระยะยาว สิ่งนี้สามารถ..."
+  }
+ ],
+ "pairs": [
+  {
+   "topic": "Group Work",
+   "phrases": [
+    "improve communication skills",
+    "achieve better results"
+   ]
+  },
+  {
+   "topic": "Time Management",
+   "phrases": [
+    "reduce stress",
+    "work more efficiently"
+   ]
+  },
+  {
+   "topic": "Technology",
+   "phrases": [
+    "save time and money",
+    "create more opportunities"
+   ]
+  },
+  {
+   "topic": "Outdoor Learning",
+   "phrases": [
+    "gain practical experience",
+    "encourage creativity"
+   ]
+  },
+  {
+   "topic": "Physical Education",
+   "phrases": [
+    "reduce stress",
+    "improve concentration"
+   ]
+  },
+  {
+   "topic": "Flexible Rules",
+   "phrases": [
+    "become more independent",
+    "take responsibility"
+   ]
+  },
+  {
+   "topic": "Learning Languages",
+   "phrases": [
+    "broaden our perspectives",
+    "create more opportunities"
+   ]
+  },
+  {
+   "topic": "Volunteering",
+   "phrases": [
+    "build self-confidence",
+    "develop useful skills"
+   ]
+  },
+  {
+   "topic": "Fix or Replace",
+   "phrases": [
+    "save money",
+    "protect the environment"
+   ]
+  },
+  {
+   "topic": "Hands-on Projects",
+   "phrases": [
+    "gain practical experience",
+    "develop useful skills"
+   ]
+  },
+  {
+   "topic": "Financial Literacy",
+   "phrases": [
+    "make better decisions",
+    "prepare for the future"
+   ]
+  },
+  {
+   "topic": "Traveling",
+   "phrases": [
+    "broaden our perspectives",
+    "adapt to different situations"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "Learning Styles & Environment",
+   "th": "รูปแบบการเรียนและสภาพแวดล้อม",
+   "topics": [
+    {
+     "t": "Online learning vs. Traditional classroom",
+     "star": 3
+    },
+    {
+     "t": "Virtual classroom vs. Traditional classroom",
+     "star": 3
+    },
+    {
+     "t": "Traditional classroom vs. Outdoor learning",
+     "star": 3
+    },
+    {
+     "t": "Personalized learning schedule vs. Fixed schedule",
+     "star": 0
+    },
+    {
+     "t": "Paper materials vs. Digital materials",
+     "star": 0
+    },
+    {
+     "t": "Technology resources in education",
+     "star": 0
+    },
+    {
+     "t": "Should students bring/use their own devices?",
+     "star": 0
+    }
+   ],
+   "core": [
+    "effective learning",
+    "interaction",
+    "flexibility",
+    "real experience",
+    "environment",
+    "engagement"
+   ],
+   "golden": [
+    "I prefer traditional classrooms because they provide direct interaction and immediate feedback.",
+    "I prefer outdoor learning because students can learn through real experiences."
+   ],
+   "tip": "เปลี่ยนเหตุผลนิดเดียว ใช้ Template เดิมได้เลย"
+  },
+  {
+   "name": "School Time, Breaks & Schedules",
+   "th": "เวลาเรียน / เวลาพัก / ตารางเรียน",
+   "topics": [
+    {
+     "t": "Long break vs. Short break",
+     "star": 3
+    },
+    {
+     "t": "Long summer vacation vs. Short summer vacation",
+     "star": 3
+    },
+    {
+     "t": "Long lunch break vs. Short break",
+     "star": 0
+    },
+    {
+     "t": "Should students have more breaks during the school day?",
+     "star": 3
+    },
+    {
+     "t": "Time management",
+     "star": 3
+    },
+    {
+     "t": "Fixed schedule vs. Flexible schedule",
+     "star": 0
+    },
+    {
+     "t": "Personalized learning schedule",
+     "star": 0
+    }
+   ],
+   "core": [
+    "relax",
+    "recharge",
+    "concentration",
+    "productivity",
+    "manage time"
+   ],
+   "golden": [
+    "The main reason is that students need enough time to relax and recharge. For example, a short break can help them return to class with better concentration."
+   ],
+   "tip": "คำตอบชุดนี้หมุนใช้กันได้เกือบหมด"
+  },
+  {
+   "name": "Subjects & Curriculum",
+   "th": "วิชาเรียนและหลักสูตร",
+   "topics": [
+    {
+     "t": "Philosophy vs. Ethics / Should schools teach ethics?",
+     "star": 3
+    },
+    {
+     "t": "Academic subjects vs. Practical life skills",
+     "star": 3
+    },
+    {
+     "t": "Study many subjects vs. Focus deeply on one subject",
+     "star": 3
+    },
+    {
+     "t": "Art vs. Sports",
+     "star": 3
+    },
+    {
+     "t": "Science vs. Sports / Academic vs. Sports",
+     "star": 0
+    },
+    {
+     "t": "Financial literacy / Managing money",
+     "star": 2
+    },
+    {
+     "t": "Cooking classes",
+     "star": 0
+    },
+    {
+     "t": "Physical Education / Physical activity",
+     "star": 2
+    },
+    {
+     "t": "Learning at an early age",
+     "star": 0
+    },
+    {
+     "t": "Bilingual / Multilingual education",
+     "star": 0
+    }
+   ],
+   "core": [
+    "useful skills",
+    "future",
+    "problem-solving",
+    "independence",
+    "real life"
+   ],
+   "golden": [
+    "Education should prepare students not only for exams but also for real life."
+   ],
+   "tip": "ประโยคนี้ใช้ได้กับ Financial Literacy, Cooking, Life Skills, Technology และ Physical Education"
+  },
+  {
+   "name": "Ways of Learning & Working",
+   "th": "วิธีเรียน / วิธีทำงาน (มักถาม Which do you prefer?)",
+   "topics": [
+    {
+     "t": "Group work vs. Individual work",
+     "star": 3
+    },
+    {
+     "t": "Small class vs. Large class",
+     "star": 3
+    },
+    {
+     "t": "Small university vs. Large university",
+     "star": 3
+    },
+    {
+     "t": "Same teacher vs. New teacher",
+     "star": 2
+    },
+    {
+     "t": "Many subjects vs. One specialized subject",
+     "star": 3
+    },
+    {
+     "t": "Independent learning vs. Teacher-guided learning",
+     "star": 0
+    }
+   ],
+   "core": [
+    "share ideas",
+    "different strengths",
+    "communication",
+    "better results"
+   ],
+   "golden": [
+    "Group: share ideas → different strengths → communication → better results",
+    "Small class / university: individual attention → feedback → interaction → supportive environment"
+   ],
+   "tip": "Small Class + Small University เตรียมบทเดียวกันได้เกือบทั้งหมด"
+  },
+  {
+   "name": "School Rules & Student Freedom",
+   "th": "กฎของโรงเรียนและอิสระของนักเรียน",
+   "topics": [
+    {
+     "t": "Strict rules vs. Flexible rules",
+     "star": 3
+    },
+    {
+     "t": "Should parents choose what their children study?",
+     "star": 2
+    },
+    {
+     "t": "Should students choose their own courses?",
+     "star": 3
+    },
+    {
+     "t": "Should students have homework every day?",
+     "star": 2
+    },
+    {
+     "t": "Should students be allowed to use technology/devices?",
+     "star": 0
+    },
+    {
+     "t": "Teacher control vs. Student independence",
+     "star": 0
+    }
+   ],
+   "core": [
+    "freedom",
+    "independence",
+    "responsibility",
+    "clear expectations",
+    "balance"
+   ],
+   "golden": [
+    "Students should have some freedom, but that freedom should come with responsibility."
+   ],
+   "tip": "ใช้ตอบได้ทั้ง Flexible Rules, Phones, Devices, Course Choice, Parents และ Homework"
+  },
+  {
+   "name": "Technology & Digital Life",
+   "th": "เทคโนโลยีและชีวิตดิจิทัล",
+   "topics": [
+    {
+     "t": "Technology in education",
+     "star": 3
+    },
+    {
+     "t": "Online vs. Traditional learning",
+     "star": 3
+    },
+    {
+     "t": "Paper vs. Digital materials",
+     "star": 2
+    },
+    {
+     "t": "Devices at school",
+     "star": 0
+    },
+    {
+     "t": "Video games — benefits and drawbacks",
+     "star": 2
+    },
+    {
+     "t": "Virtual classroom",
+     "star": 0
+    },
+    {
+     "t": "Technology resources",
+     "star": 0
+    }
+   ],
+   "core": [
+    "access to information",
+    "engaging",
+    "convenient",
+    "distraction",
+    "responsible use"
+   ],
+   "golden": [
+    "Technology can make learning more engaging and give students quick access to information. However, it should be used responsibly because it can also become a distraction."
+   ],
+   "tip": "Template เดียวตอบได้แทบทั้งกลุ่ม"
+  },
+  {
+   "name": "Life Skills & Student Activities",
+   "th": "ทักษะชีวิตและกิจกรรมของนักเรียน",
+   "topics": [
+    {
+     "t": "Volunteering",
+     "star": 3
+    },
+    {
+     "t": "Time management",
+     "star": 3
+    },
+    {
+     "t": "Playing video games",
+     "star": 2
+    },
+    {
+     "t": "Teamwork",
+     "star": 3
+    },
+    {
+     "t": "Extracurricular activities",
+     "star": 0
+    },
+    {
+     "t": "Leadership",
+     "star": 0
+    },
+    {
+     "t": "Problem-solving skills",
+     "star": 0
+    }
+   ],
+   "core": [
+    "communication",
+    "teamwork",
+    "responsibility",
+    "confidence",
+    "useful life skills"
+   ],
+   "golden": [
+    "It helps students develop communication, teamwork, and responsibility while giving them useful real-world experience."
+   ],
+   "tip": "จิตอาสากับ Teamwork แชร์คำตอบกันได้มาก"
+  },
+  {
+   "name": "Society, Ethics & Global Issues",
+   "th": "สังคม / จริยธรรม / ประเด็นกว้าง",
+   "topics": [
+    {
+     "t": "Global issues",
+     "star": 3
+    },
+    {
+     "t": "Philosophy and Ethics",
+     "star": 3
+    },
+    {
+     "t": "Environmental issues",
+     "star": 0
+    },
+    {
+     "t": "Climate change",
+     "star": 0
+    },
+    {
+     "t": "Social responsibility",
+     "star": 0
+    },
+    {
+     "t": "Should schools teach global awareness?",
+     "star": 0
+    }
+   ],
+   "core": [
+    "awareness",
+    "responsibility",
+    "critical thinking",
+    "different perspectives",
+    "future generations"
+   ],
+   "golden": [],
+   "tip": ""
+  },
+  {
+   "name": "Personal & General Topics",
+   "th": "เรื่องส่วนตัวและหัวข้อทั่วไป",
+   "topics": [
+    {
+     "t": "A famous person / influencer",
+     "star": 0
+    },
+    {
+     "t": "Favorite music",
+     "star": 0
+    },
+    {
+     "t": "Favorite hobby / activity",
+     "star": 0
+    },
+    {
+     "t": "A relaxing activity / place",
+     "star": 0
+    },
+    {
+     "t": "Something important to you",
+     "star": 0
+    }
+   ],
+   "core": [
+    "One of my favorite...",
+    "I really like it because...",
+    "For example...",
+    "Overall, I think..."
+   ],
+   "golden": [],
+   "tip": "ใช้ Template Personal: My favorite … is … → because … → It also … → For example … → Overall …"
+  }
+ ],
+ "samples": [
+  {
+   "id": "prep-tech-benefits",
+   "no": 1,
+   "type": "benefits",
+   "title": "Technology in Education",
+   "q": "What are the benefits of using technology in education?",
+   "th": "ข้อดีของการใช้เทคโนโลยีในการศึกษาคืออะไร?",
+   "answer": "I think technology offers several important benefits in education. First, it gives students quick access to information and a wide range of learning resources. For example, they can use educational videos, online platforms, and interactive apps to understand difficult concepts more easily. It also makes learning more flexible and engaging. Overall, technology can make education more accessible, efficient, and effective.",
+   "answerTh": "ฉันคิดว่าเทคโนโลยีมีประโยชน์หลายด้านต่อการศึกษา อย่างแรกคือช่วยให้นักเรียนเข้าถึงข้อมูลและแหล่งเรียนรู้ที่หลากหลายได้อย่างรวดเร็ว เช่น ใช้วิดีโอเพื่อการศึกษา แพลตฟอร์มออนไลน์ และแอปแบบโต้ตอบเพื่อช่วยให้เข้าใจเรื่องยากได้ง่ายขึ้น นอกจากนี้ยังทำให้การเรียนมีความยืดหยุ่นและน่าสนใจมากขึ้น โดยรวมแล้ว เทคโนโลยีช่วยให้การศึกษาเข้าถึงได้ง่าย มีประสิทธิภาพ และเกิดผลดีมากขึ้น",
+   "keys": [
+    "quick access",
+    "learning resources",
+    "interactive",
+    "flexible",
+    "effective"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-time-management",
+   "no": 2,
+   "type": "opinion",
+   "title": "Time Management",
+   "q": "Why is time management important for students?",
+   "th": "ทำไมการบริหารเวลาจึงสำคัญสำหรับนักเรียน?",
+   "answer": "Personally, I think time management is an essential skill for students. The main reason is that it helps them balance schoolwork, activities, and personal time while reducing stress. For example, students can break a large assignment into smaller tasks and complete them step by step. Overall, good time management helps students stay organized, work more efficiently, and maintain a healthy balance in their daily lives.",
+   "answerTh": "โดยส่วนตัว ฉันคิดว่าการบริหารเวลาเป็นทักษะที่สำคัญมากสำหรับนักเรียน เหตุผลหลักคือช่วยให้นักเรียนสามารถจัดสมดุลระหว่างการเรียน กิจกรรมและเวลาส่วนตัว พร้อมทั้งลดความเครียด เช่นนักเรียนสามารถแบ่งงานชิ้นใหญ่เป็นงานย่อย ๆแล้วทำทีละขั้น โดยรวมแล้ว การบริหารเวลาที่ดีช่วยให้นักเรียนจัดการชีวิตเป็นระบบ ทำงานได้มีประสิทธิภาพ และรักษาสมดุลในชีวิตประจำวันได้",
+   "keys": [
+    "balance",
+    "reduce stress",
+    "smaller tasks",
+    "stay organized",
+    "work efficiently"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-homework",
+   "no": 3,
+   "type": "should",
+   "title": "Homework Every Day",
+   "q": "Should students have homework every day?",
+   "th": "นักเรียนควรมีการบ้านทุกวันหรือไม่?",
+   "answer": "Personally, I don't think students should have homework every day because they need time to relax and enjoy other activities. Although homework helps students review what they have learned, too much of it can lead to stress and reduce their motivation. For example, students should have enough time to exercise, spend time with their families, and develop their personal interests. I believe teachers should focus on the quality of homework rather than the quantity. Overall, a balanced approach can improve students' academic performance and well-being.",
+   "answerTh": "โดยส่วนตัว ฉันไม่คิดว่านักเรียนควรมีการบ้านทุกวันเพราะพวกเขาต้องการเวลาพักผ่อนและทำกิจกรรมอื่น ๆ ที่ชื่นชอบ แม้ว่าการบ้านจะช่วยให้นักเรียนทบทวนสิ่งที่เรียนมา แต่การบ้านที่มากเกินไปอาจทำให้เกิดความเครียดและลดแรงจูงใจในการเรียนตัวอย่าง เช่น นักเรียนควรมีเวลาเพียงพอในการออกกำลังกาย ใช้เวลากับครอบครัว และพัฒนาความสนใจส่วนตัว ฉันเชื่อว่าครูควรให้ความสำคัญกับคุณภาพของการบ้านมากกว่าปริมาณ โดยรวมแล้วแนวทางที่สมดุลสามารถช่วยพัฒนาทั้งผลสัมฤทธิ์ทางการเรียนและสุขภาวะของนักเรียนได้",
+   "keys": [],
+   "vocab": [
+    {
+     "en": "lead to stress",
+     "th": "ทำให้เกิดความเครียด"
+    },
+    {
+     "en": "reduce their motivation",
+     "th": "ลดแรงจูงใจ"
+    },
+    {
+     "en": "develop personal interests",
+     "th": "พัฒนาความสนใจส่วนตัว"
+    },
+    {
+     "en": "quality rather than quantity",
+     "th": "คุณภาพมากกว่าปริมาณ"
+    },
+    {
+     "en": "a balanced approach",
+     "th": "แนวทางที่สมดุล"
+    },
+    {
+     "en": "academic performance",
+     "th": "ผลสัมฤทธิ์ทางการเรียน"
+    },
+    {
+     "en": "well-being",
+     "th": "สุขภาวะ"
+    }
+   ]
+  },
+  {
+   "id": "prep-cooking-class",
+   "no": 4,
+   "type": "opinion",
+   "title": "Cooking Class",
+   "q": "Do you think students should take cooking classes at school?",
+   "th": "คุณคิดว่านักเรียนควรเรียนวิชาทำอาหารที่โรงเรียนหรือไม่?",
+   "answer": "Personally, I believe cooking classes should be part of the school curriculum because they teach students essential life skills. First, students can learn how to prepare healthy meals and become more independent. Moreover, cooking encourages creativity, teamwork, and problem-solving skills. For example, when students cook together, they learn how to communicate and share responsibilities. Although academic subjects are important, I think practical skills are equally valuable. Overall, cooking classes can help students develop useful skills that they can apply in their everyday lives.",
+   "answerTh": "โดยส่วนตัว ฉันเชื่อว่าวิชาทำอาหารควรเป็นส่วนหนึ่งของหลักสูตรในโรงเรียน เพราะช่วยสอนทักษะชีวิตที่จำเป็นให้แก่นักเรียน ประการแรก นักเรียนสามารถเรียนรู้วิธีเตรียมอาหารเพื่อสุขภาพและพึ่งพาตนเองได้มากขึ้น นอกจากนี้ การทำอาหารยังส่งเสริมความคิดสร้างสรรค์ การทำงานเป็นทีม และทักษะการแก้ปัญหาตัวอย่าง เช่น เมื่อนักเรียนทำอาหารร่วมกัน พวกเขาจะได้เรียนรู้วิธีสื่อสารและแบ่งปันความรับผิดชอบ แม้ว่าวิชาการจะมีความสำคัญ แต่ฉันคิดว่าทักษะที่สามารถนำไปใช้ได้จริงก็มีคุณค่าไม่แพ้กัน โดยรวมแล้ว วิชาทำอาหารช่วยให้นักเรียนพัฒนาทักษะที่เป็นประโยชน์และสามารถนำไปประยุกต์ใช้ในชีวิตประจำวันได้",
+   "keys": [],
+   "vocab": [
+    {
+     "en": "essential life skills",
+     "th": "ทักษะชีวิตที่จำเป็น"
+    },
+    {
+     "en": "prepare healthy meals",
+     "th": "เตรียมอาหารเพื่อสุขภาพ"
+    },
+    {
+     "en": "become more independent",
+     "th": "พึ่งพาตนเองได้มากขึ้น"
+    },
+    {
+     "en": "encourage creativity",
+     "th": "ส่งเสริมความคิดสร้างสรรค์"
+    },
+    {
+     "en": "share responsibilities",
+     "th": "แบ่งปันความรับผิดชอบ"
+    },
+    {
+     "en": "practical skills",
+     "th": "ทักษะที่นำไปใช้ได้จริง"
+    }
+   ]
+  },
+  {
+   "id": "prep-strict-flexible",
+   "no": 5,
+   "type": "avb",
+   "title": "Strict Rules vs. Flexible Rules",
+   "q": "Do you prefer strict rules or flexible rules? Why?",
+   "th": "คุณชอบกฎที่เข้มงวดหรือกฎที่ยืดหยุ่นมากกว่ากัน? เพราะอะไร?",
+   "answer": "Personally, I prefer flexible rules because they encourage creativity and independence. Although strict rules are important for maintaining discipline, they can sometimes limit people's ability to think for themselves. For example, in schools, students should have the freedom to express their opinions and learn from their mistakes. Flexible rules also help teachers adapt to different students' needs. However, flexibility should come with responsibility. I believe the best approach is to maintain clear expectations while allowing some freedom. Overall, flexible rules create a more positive and supportive learning environment.",
+   "answerTh": "โดยส่วนตัว ฉันชอบกฎระเบียบที่ยืดหยุ่น เพราะช่วยส่งเสริมความคิดสร้างสรรค์และความเป็นอิสระ แม้ว่ากฎที่เข้มงวดจะมีความสำคัญในการรักษาระเบียบวินัย แต่บางครั้งก็อาจจำกัดความสามารถในการคิดด้วยตนเองตัวอย่าง เช่น ในโรงเรียน นักเรียนควรมีอิสระในการแสดงความคิดเห็นและเรียนรู้จากความผิดพลาด กฎที่ยืดหยุ่นยังช่วยให้ครูสามารถปรับการสอนให้เหมาะสมกับความต้องการที่แตกต่างกันของนักเรียนได้ อย่างไรก็ตาม ความยืดหยุ่นควรมาพร้อมกับความรับผิดชอบ ฉันเชื่อว่าแนวทางที่เหมาะสมคือการกำหนดความคาดหวังให้ชัดเจน ขณะเดียวกันก็เปิดโอกาสให้มีอิสระบางส่วน โดยรวมแล้ว กฎที่ยืดหยุ่นช่วยสร้างสภาพแวดล้อมการเรียนรู้ที่เป็นบวกและเกื้อหนุนกัน",
+   "keys": [],
+   "vocab": [
+    {
+     "en": "encourage creativity and independence",
+     "th": "ส่งเสริมความคิดสร้างสรรค์และความเป็นอิสระ"
+    },
+    {
+     "en": "maintain discipline",
+     "th": "รักษาระเบียบวินัย"
+    },
+    {
+     "en": "think for themselves",
+     "th": "คิดด้วยตนเอง"
+    },
+    {
+     "en": "adapt to different students' needs",
+     "th": "ปรับให้เข้ากับความต้องการของนักเรียน"
+    },
+    {
+     "en": "flexibility should come with responsibility",
+     "th": "ความยืดหยุ่นควรมาพร้อมกับความรับผิดชอบ"
+    },
+    {
+     "en": "maintain clear expectations",
+     "th": "กำหนดความคาดหวังให้ชัดเจน"
+    }
+   ]
+  },
+  {
+   "id": "prep-smartphones",
+   "no": 6,
+   "type": "should",
+   "title": "Smartphones at School",
+   "q": "Should schools allow students to bring smartphones to school?",
+   "th": "โรงเรียนควรอนุญาตให้นักเรียนนำสมาร์ทโฟนมาโรงเรียนหรือไม่?",
+   "answer": "Personally, I believe schools should allow students to bring smartphones, but their use should be carefully controlled. The main reason is that smartphones can support learning and provide quick access to useful information. They are also helpful in emergencies. For example, students can use educational apps or contact their parents when necessary. Overall, smartphones can be beneficial as long as schools establish clear rules for responsible use.",
+   "answerTh": "โดยส่วนตัว ฉันคิดว่าโรงเรียนควรอนุญาตให้นักเรียนนำสมาร์ทโฟนมาโรงเรียนได้ แต่ควรมีการควบคุมการใช้งานอย่างเหมาะสม เหตุผลสำคัญคือสมาร์ทโฟนสามารถช่วยสนับสนุนการเรียนรู้และทำให้นักเรียนเข้าถึงข้อมูลที่เป็นประโยชน์ได้อย่างรวดเร็ว อีกทั้งยังมีประโยชน์ในกรณีฉุกเฉิน เช่น นักเรียนสามารถใช้แอปเพื่อการศึกษาหรือติดต่อผู้ปกครองเมื่อจำเป็น โดยสรุป สมาร์ทโฟนมีประโยชน์ได้ หากโรงเรียนกำหนดกฎในการใช้งานอย่างรับผิดชอบและชัดเจน",
+   "keys": [
+    "support learning",
+    "quick access",
+    "emergencies",
+    "clear rules",
+    "responsible use"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-elective",
+   "no": 7,
+   "type": "personal",
+   "title": "An Elective for Students' Careers",
+   "q": "If you could teach an elective, what would you teach to support students' careers?",
+   "th": "ถ้าเลือกสอนวิชาเลือกได้ จะสอนวิชาอะไรที่ส่งเสริมอาชีพของนักเรียน?",
+   "answer": "If I could choose an elective, I would teach Career and Digital Skills. The main reason is that students need practical skills for their future careers. It would also help them explore their interests and strengths. For example, they could learn how to create a résumé, use AI tools, and practice job interviews. Overall, I believe this subject would prepare students for both higher education and the workplace.",
+   "answerTh": "หากฉันสามารถเลือกวิชาเลือกได้ ฉันจะสอน ทักษะอาชีพและทักษะดิจิทัล เหตุผลหลักคือ นักเรียนจำเป็นต้องมีทักษะที่สามารถนำไปใช้ได้จริงสำหรับอาชีพในอนาคต นอกจากนี้ยังช่วยให้นักเรียนค้นหาความสนใจและจุดแข็งของตนเอง เช่น การเขียนเรซูเม่ การใช้เครื่องมือ AI และการฝึกสัมภาษณ์งาน โดยรวมแล้ว ฉันเชื่อว่าวิชานี้จะช่วยเตรียมนักเรียนทั้งสำหรับการศึกษาต่อและการทำงานในอนาคต",
+   "keys": [
+    "practical skills",
+    "explore their interests",
+    "strengths",
+    "prepare students for",
+    "higher education",
+    "workplace"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-song",
+   "no": 8,
+   "type": "personal",
+   "title": "A Song You Like",
+   "q": "Tell me about a song you like.",
+   "th": "เล่าเกี่ยวกับเพลงที่คุณชอบ",
+   "answer": "My favorite song is \"Perfect\" by Ed Sheeran. I really like it because it has a beautiful melody and a meaningful message about love. It also helps me feel relaxed whenever I listen to it. For example, I often play it when I want to unwind after a busy day. Overall, I think it is a beautiful and timeless song that I never get tired of listening to.",
+   "answerTh": "เพลงที่ชอบที่สุดคือ “Perfect” ของ Ed Sheeran ฉันชอบเพลงนี้มาก เพราะมีทำนองที่ไพเราะและมีความหมายที่ดีเกี่ยวกับความรัก นอกจากนี้ยังช่วยให้ฉันรู้สึกผ่อนคลายทุกครั้งที่ฟัง เช่น ฉันมักเปิดเพลงนี้เวลาที่อยากพักผ่อนหลังจากวันที่เหนื่อย โดยรวมแล้ว ฉันคิดว่าเพลงนี้เป็นเพลงที่ไพเราะและฟังได้ตลอดโดยไม่รู้สึกเบื่อ",
+   "keys": [
+    "beautiful melody",
+    "meaningful message",
+    "feel relaxed",
+    "unwind",
+    "timeless song"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-movie",
+   "no": 9,
+   "type": "personal",
+   "title": "A Movie You Like",
+   "q": "Tell me about a movie you like.",
+   "th": "เล่าเกี่ยวกับภาพยนตร์ที่คุณชอบ",
+   "answer": "My favorite movie is \"Harry Potter.\" I like it because the story is exciting and full of imagination. It also teaches important lessons about friendship, courage, and making the right choices. For example, Harry and his friends always support each other when they face difficult situations. Overall, I think it is an unforgettable movie that is both entertaining and meaningful.",
+   "answerTh": "ภาพยนตร์ที่ชอบที่สุดคือ Harry Potter ฉันชอบเรื่องนี้เพราะเนื้อเรื่องน่าตื่นเต้นและเต็มไปด้วยจินตนาการ นอกจากนี้ยังสอนบทเรียนสำคัญเกี่ยวกับมิตรภาพ ความกล้าหาญ และการตัดสินใจที่ถูกต้อง เช่น แฮร์รี่และเพื่อน ๆ คอยช่วยเหลือกันเสมอเมื่อเผชิญกับสถานการณ์ที่ยากลำบาก โดยรวมแล้วฉันคิดว่านี่เป็นภาพยนตร์ที่น่าจดจำ สนุก และมีความหมายในเวลาเดียวกัน",
+   "keys": [
+    "exciting",
+    "imagination",
+    "friendship",
+    "courage",
+    "unforgettable"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-study-group",
+   "no": 10,
+   "type": "avb",
+   "title": "Studying Individually or in a Group",
+   "q": "Do you prefer studying individually or in a group?",
+   "th": "คุณชอบเรียนคนเดียวหรือเรียนเป็นกลุ่มมากกว่ากัน?",
+   "answer": "I prefer studying in a group because it allows me to exchange ideas and learn from other people. It also makes difficult topics easier to understand because we can explain things to each other. For example, when preparing for an exam, my friends and I can discuss questions and share different approaches. Overall, group study is more interactive, motivating, and effective for me.",
+   "answerTh": "ฉันชอบเรียนเป็นกลุ่มมากกว่า เพราะทำให้ฉันสามารถแลกเปลี่ยนความคิดเห็นและเรียนรู้จากผู้อื่นได้ นอกจากนี้ยังช่วยให้หัวข้อที่ยากเข้าใจง่ายขึ้นเพราะพวกเราสามารถอธิบายให้กันและกันได้ตัวอย่าง เช่น เวลาเตรียมสอบ ฉันกับเพื่อนสามารถช่วยกันอภิปรายคำถามและแบ่งปันวิธีคิดที่แตกต่างกันได้ โดยรวมแล้ว การเรียนเป็นกลุ่มมีความโต้ตอบสูง ช่วยสร้างแรงจูงใจ และมีประสิทธิภาพสำหรับฉันมากกว่า",
+   "keys": [
+    "exchange ideas",
+    "learn from others",
+    "explain to each other",
+    "interactive",
+    "motivating"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-tech-class",
+   "no": 11,
+   "type": "avb",
+   "title": "Traditional Class or Technology-based Class",
+   "q": "Do you prefer a traditional class or a technology-based class?",
+   "th": "คุณชอบชั้นเรียนแบบดั้งเดิมหรือชั้นเรียนที่ใช้เทคโนโลยีมากกว่ากัน?",
+   "answer": "I prefer a technology-based class because it makes learning more interactive and flexible. Students can access information quickly and use digital tools to understand difficult topics more clearly. For example, videos, online quizzes, and educational apps can make lessons more engaging. Overall, I believe technology can improve the learning experience and help students develop useful skills for the future.",
+   "answerTh": "ฉันชอบชั้นเรียนที่ใช้เทคโนโลยีมากกว่า เพราะทำให้การเรียนมีปฏิสัมพันธ์และยืดหยุ่นมากขึ้น นักเรียนสามารถเข้าถึงข้อมูลได้อย่างรวดเร็ว และใช้เครื่องมือดิจิทัลเพื่อทำความเข้าใจหัวข้อที่ยากได้ชัดเจนขึ้น เช่น วิดีโอ แบบทดสอบออนไลน์ และแอปเพื่อการศึกษา สามารถทำให้บทเรียนน่าสนใจยิ่งขึ้น โดยรวมแล้ว ฉันเชื่อว่าเทคโนโลยีช่วยพัฒนาประสบการณ์การเรียนรู้และช่วยให้นักเรียนมีทักษะที่เป็นประโยชน์สำหรับอนาคต",
+   "keys": [
+    "interactive",
+    "flexible",
+    "digital tools",
+    "engaging",
+    "useful skills"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-work-group",
+   "no": 12,
+   "type": "avb",
+   "title": "Individual Work or Group Work",
+   "q": "Do you prefer individual work or group work?",
+   "th": "คุณชอบทำงานคนเดียวหรือทำงานกลุ่มมากกว่ากัน?",
+   "answer": "If I had to choose, I'd prefer group work. The main reason is that people can share different ideas and use their strengths. It also helps improve communication and teamwork skills. For example, one person can do research while another prepares the presentation. This usually makes the work more efficient. Overall, I think group work leads to better results when everyone contributes.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกงานกลุ่ม เหตุผลหลักคือแต่ละคนสามารถแบ่งปันความคิดและใช้จุดแข็งของตนเองได้ นอกจากนี้ยังช่วยพัฒนาการสื่อสารและการทำงานเป็นทีม เช่น คนหนึ่งค้นคว้า ขณะที่อีกคนเตรียมการนำเสนอ ทำให้งานมีประสิทธิภาพมากขึ้น โดยรวมแล้ว ฉันคิดว่างานกลุ่มให้ผลลัพธ์ที่ดีกว่าเมื่อทุกคนมีส่วนร่วม",
+   "keys": [
+    "share ideas",
+    "strengths",
+    "communication",
+    "teamwork",
+    "better results"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-choose-courses",
+   "no": 13,
+   "type": "should",
+   "title": "Should Students Choose Their Own Courses?",
+   "q": "Should students be allowed to choose their own courses?",
+   "th": "นักเรียนควรได้เลือกวิชาเรียนเองหรือไม่?",
+   "answer": "If I had to choose, I'd say students should be allowed to choose some of their courses. The main reason is that they have different interests and future goals. For example, a student interested in technology may want to take coding classes. However, basic subjects should still be required. Overall, giving students some choice can make learning more meaningful and motivating.",
+   "answerTh": "ถ้าต้องเลือก ฉันคิดว่านักเรียนควรมีสิทธิ์เลือกวิชาเรียนบางส่วน เหตุผลคือแต่ละคนมีความสนใจและเป้าหมายในอนาคตต่างกัน เช่น นักเรียนที่สนใจเทคโนโลยีอาจอยากเรียนเขียนโปรแกรม อย่างไรก็ตาม วิชาพื้นฐานยังควรเป็นวิชาบังคับ โดยรวมแล้ว การให้นักเรียนมีทางเลือกช่วยให้การเรียนมีความหมายและมีแรงจูงใจมากขึ้น",
+   "keys": [
+    "different interests",
+    "future goals",
+    "coding classes",
+    "basic subjects",
+    "motivating"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-languages",
+   "no": 14,
+   "type": "opinion",
+   "title": "Learning Two or More Languages from Childhood",
+   "q": "Should children learn two or more languages from an early age?",
+   "th": "เด็กควรเรียนสองภาษาหรือมากกว่านั้นตั้งแต่เล็กหรือไม่?",
+   "answer": "If I had to choose, I'd strongly support learning two or more languages from an early age. Children can usually pick up pronunciation and new language patterns more naturally. It also gives them better communication skills and more opportunities in the future. For example, bilingual children may feel more confident speaking with people from different cultures. Overall, early language learning is highly beneficial.",
+   "answerTh": "ถ้าต้องเลือก ฉันสนับสนุนอย่างมากให้เด็กเรียนสองภาษาหรือมากกว่านั้นตั้งแต่เล็ก เด็กมักเรียนรู้การออกเสียงและรูปแบบภาษาใหม่ได้อย่างเป็นธรรมชาติ นอกจากนี้ยังช่วยพัฒนาการสื่อสารและเพิ่มโอกาสในอนาคต เช่น เด็กสองภาษาอาจมีความมั่นใจมากขึ้นเมื่อต้องสื่อสารกับคนต่างวัฒนธรรม โดยรวมแล้ว การเรียนภาษาตั้งแต่เด็กมีประโยชน์อย่างมาก",
+   "keys": [
+    "pick up",
+    "pronunciation",
+    "communication skills",
+    "opportunities",
+    "confident"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-pe",
+   "no": 15,
+   "type": "should",
+   "title": "Should Physical Education Be Compulsory?",
+   "q": "Should physical education be compulsory?",
+   "th": "วิชาพลศึกษาควรเป็นวิชาบังคับหรือไม่?",
+   "answer": "If I had to choose, I'd say physical education should be compulsory. The main reason is that regular exercise improves both physical health and concentration. It can also reduce stress and encourage healthy habits. For example, students who exercise regularly may feel more energetic in class. Overall, I believe physical education is an essential part of a balanced education.",
+   "answerTh": "ถ้าต้องเลือก ฉันคิดว่าวิชาพลศึกษาควรเป็นวิชาบังคับ เพราะการออกกำลังกายช่วยทั้งสุขภาพร่างกายและสมาธิ อีกทั้งยังช่วยลดความเครียดและสร้างนิสัยที่ดีต่อสุขภาพ เช่น นักเรียนที่ออกกำลังกายสม่ำเสมออาจมีพลังและพร้อมเรียนมากขึ้น โดยรวมแล้ว พลศึกษาเป็นส่วนสำคัญของการศึกษาที่สมดุล",
+   "keys": [
+    "physical health",
+    "concentration",
+    "reduce stress",
+    "healthy habits",
+    "balanced education"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-guide-children",
+   "no": 16,
+   "type": "avb",
+   "title": "Guide Children or Let Them Learn from Mistakes?",
+   "q": "Should parents guide their children or let them learn from their mistakes?",
+   "th": "ผู้ปกครองควรชี้แนะลูก หรือปล่อยให้ลูกเรียนรู้จากความผิดพลาด?",
+   "answer": "If I had to choose, I'd say parents should guide their children while still allowing them to learn from mistakes. The main reason is that children need support, but they also need independence. For example, parents can offer advice without making every decision for them. Overall, this balance can help children become more responsible, confident, and capable of solving problems on their own.",
+   "answerTh": "ถ้าต้องเลือก ฉันคิดว่าผู้ปกครองควรให้คำแนะนำลูกแต่ก็ควรเปิดโอกาสให้พวกเขาเรียนรู้จากความผิดพลาด เพราะเด็กต้องการทั้งการสนับสนุนและความเป็นอิสระ เช่น ผู้ปกครองสามารถให้คำแนะนำได้โดยไม่ตัดสินใจแทนทุกเรื่อง โดยรวมแล้ว วิธีนี้จะช่วยให้เด็กมีความรับผิดชอบ มั่นใจ และแก้ปัญหาด้วยตนเองได้ดีขึ้น",
+   "keys": [
+    "support",
+    "independence",
+    "offer advice",
+    "responsible",
+    "solve problems"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-tech-education",
+   "no": 17,
+   "type": "should",
+   "title": "Should Technology Be Used in Education?",
+   "q": "Should technology be used in education?",
+   "th": "ควรใช้เทคโนโลยีในการศึกษาหรือไม่?",
+   "answer": "If I had to choose, I'd strongly support using technology in education. The main reason is that it gives students quick access to information and makes learning more engaging. For example, videos, interactive apps, and online resources can make difficult concepts easier to understand. However, technology should be used in moderation. Overall, I believe it can improve learning when used appropriately.",
+   "answerTh": "ถ้าต้องเลือก ฉันสนับสนุนอย่างมากให้ใช้เทคโนโลยีในการศึกษา เพราะช่วยให้นักเรียนเข้าถึงข้อมูลได้รวดเร็วและทำให้การเรียนน่าสนใจมากขึ้น เช่นวิดีโอ แอปแบบโต้ตอบ และแหล่งเรียนรู้ออนไลน์ช่วยให้เรื่องยากเข้าใจง่ายขึ้น อย่างไรก็ตาม ควรใช้อย่างพอดี โดยรวมแล้ว เทคโนโลยีช่วยพัฒนาการเรียนรู้ได้หากใช้อย่างเหมาะสม",
+   "keys": [
+    "quick access",
+    "engaging",
+    "online resources",
+    "in moderation",
+    "appropriately"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-work-group-2",
+   "no": 18,
+   "type": "avb",
+   "title": "Group Work or Individual Work (version 2)",
+   "q": "Do you prefer group work or individual work?",
+   "th": "คุณชอบทำงานกลุ่มหรือทำงานคนเดียวมากกว่ากัน? (อีกเวอร์ชัน)",
+   "answer": "If I had to choose, I'd prefer group work. The main reason is that people can share different ideas and use their individual strengths. It also improves communication and teamwork skills. For example, one person can handle research while another focuses on presenting. Overall, I think group work is more effective because people can learn from one another and achieve better results together.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกการทำงานกลุ่ม เหตุผลหลักคือทุกคนสามารถแบ่งปันความคิดและใช้จุดแข็งที่แตกต่างกันได้ นอกจากนี้ยังช่วยพัฒนาการสื่อสารและการทำงานเป็นทีม เช่น คนหนึ่งอาจทำหน้าที่ค้นคว้า ขณะที่อีกคนเน้นการนำเสนอ โดยรวมแล้วฉันคิดว่างานกลุ่มมีประสิทธิภาพมากกว่า เพราะทุกคนสามารถเรียนรู้ซึ่งกันและกันและสร้างผลลัพธ์ที่ดีกว่าร่วมกัน",
+   "keys": [
+    "share ideas",
+    "individual strengths",
+    "teamwork",
+    "learn from one another",
+    "better results"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-online-traditional",
+   "no": 19,
+   "type": "avb",
+   "title": "Online Learning or Traditional Classroom?",
+   "q": "Do you prefer online learning or a traditional classroom?",
+   "th": "คุณชอบเรียนออนไลน์หรือเรียนในห้องเรียนแบบปกติมากกว่ากัน?",
+   "answer": "If I had to choose, I'd prefer a traditional classroom. The main reason is that face-to-face interaction makes communication easier and keeps students more engaged. For example, students can ask questions immediately and receive direct feedback from their teachers. Overall, although online learning is convenient, I believe traditional classrooms provide a more interactive and supportive learning environment.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกการเรียนในห้องเรียนแบบปกติ เหตุผลหลักคือการสื่อสารแบบเผชิญหน้าทำให้สื่อสารกันง่ายขึ้นและช่วยให้นักเรียนมีส่วนร่วมมากกว่า เช่น นักเรียนสามารถถามคำถามและได้รับคำแนะนำจากครูได้ทันที โดยรวมแล้ว แม้การเรียนออนไลน์จะสะดวก แต่ฉันคิดว่าห้องเรียนแบบปกติสร้างสภาพแวดล้อมการเรียนรู้ที่มีปฏิสัมพันธ์และได้รับการสนับสนุนมากกว่า",
+   "keys": [
+    "face-to-face",
+    "engaged",
+    "ask questions",
+    "direct feedback",
+    "supportive"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-own-devices",
+   "no": 20,
+   "type": "should",
+   "title": "Bringing Their Own Devices to School",
+   "q": "Should students be allowed to bring their own devices to school?",
+   "th": "ควรอนุญาตให้นักเรียนนำอุปกรณ์ของตนเองมาโรงเรียนหรือไม่?",
+   "answer": "If I had to choose, I'd say students should be allowed to bring their own devices to school. The main reason is that devices can support research and make learning more flexible. For example, students can use educational apps or online resources during lessons. However, schools should set clear rules to prevent distractions. Overall, personal devices can be valuable learning tools when they are used responsibly.",
+   "answerTh": "ถ้าต้องเลือก ฉันคิดว่าควรอนุญาตให้นักเรียนนำอุปกรณ์ของตนเองมาโรงเรียน เหตุผลหลักคืออุปกรณ์เหล่านี้ช่วยในการค้นคว้าและทำให้การเรียนยืดหยุ่นมากขึ้น เช่น นักเรียนสามารถใช้แอปเพื่อการศึกษาหรือแหล่งข้อมูลออนไลน์ระหว่างเรียน อย่างไรก็ตาม โรงเรียนควรมีกฎที่ชัดเจนเพื่อป้องกันการเสียสมาธิ โดยรวมแล้ว อุปกรณ์ส่วนตัวสามารถเป็นเครื่องมือการเรียนรู้ที่มีประโยชน์ได้หากใช้อย่างรับผิดชอบ",
+   "keys": [
+    "support research",
+    "flexible",
+    "online resources",
+    "prevent distractions",
+    "used responsibly"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-class-size",
+   "no": 21,
+   "type": "avb",
+   "title": "Large Class or Small Class?",
+   "q": "Some people prefer classes with many students, while others prefer smaller classes. Which do you prefer and why?",
+   "th": "บางคนชอบห้องเรียนที่มีนักเรียนจำนวนมาก ขณะที่บางคนชอบห้องเรียนขนาดเล็ก คุณชอบแบบไหน เพราะอะไร?",
+   "answer": "If I had to choose, I'd prefer a smaller class. The main reason is that teachers can give students more individual attention and feedback. For example, students have more chances to ask questions and participate in discussions. Overall, I think smaller classes create a more supportive learning environment and help students learn more effectively.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกห้องเรียนที่มีนักเรียนน้อยกว่า เหตุผลหลักคือครูสามารถดูแลและให้คำแนะนำรายบุคคลได้มากขึ้น เช่น นักเรียนมีโอกาสถามคำถามและร่วมอภิปรายมากกว่า โดยรวมแล้ว ฉันคิดว่าห้องเรียนขนาดเล็กสร้างสภาพแวดล้อมที่เอื้อต่อการเรียนและช่วยให้นักเรียนเรียนได้อย่างมีประสิทธิภาพมากขึ้น",
+   "keys": [
+    "smaller class",
+    "individual attention",
+    "participate",
+    "effective learning"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-outdoor",
+   "no": 22,
+   "type": "avb",
+   "title": "Traditional Classroom or Outdoor Learning?",
+   "q": "Should schools invest more in traditional classrooms or outdoor learning environments?",
+   "th": "โรงเรียนควรลงทุนกับห้องเรียนแบบดั้งเดิม หรือสภาพแวดล้อมการเรียนรู้นอกห้องเรียนมากกว่ากัน?",
+   "answer": "If I had to choose, I'd invest more in outdoor learning environments. The main reason is that students can learn through real experiences instead of only reading about them. For example, science lessons can become more meaningful when students observe plants and nature directly. Overall, outdoor learning can make lessons more engaging, practical, and memorable for students.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะลงทุนกับสภาพแวดล้อมการเรียนรู้นอกห้องเรียนมากกว่า เหตุผลหลักคือ นักเรียนสามารถเรียนรู้ผ่านประสบการณ์จริงแทนที่จะอ่านเพียงอย่างเดียว เช่น วิทยาศาสตร์จะมีความหมายมากขึ้นเมื่อนักเรียนได้สังเกตพืชและธรรมชาติจริง ๆ โดยรวมแล้ว การเรียนรู้นอกห้องเรียนทำให้บทเรียนน่าสนใจ ใช้ได้จริง และจดจำได้ดีขึ้น",
+   "keys": [
+    "outdoor learning",
+    "real experiences",
+    "practical",
+    "memorable"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-break",
+   "no": 23,
+   "type": "avb",
+   "title": "Short Break or Long Break?",
+   "q": "Some people prefer to have a long break between classes, while others prefer to have a short break. Which do you prefer and why?",
+   "th": "บางคนชอบมีเวลาพักระหว่างคาบเรียนนาน ๆ ในขณะที่บางคนชอบพักสั้น ๆ คุณชอบแบบไหน เพราะอะไร?",
+   "answer": "If I had to choose, I'd prefer a short break between classes. The main reason is that it gives students enough time to relax without losing focus. For example, a ten-minute break allows them to stretch, get some water, and prepare for the next class. Overall, I think short breaks help students stay focused and use their time more efficiently.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกพักระหว่างคาบแบบสั้น ๆ เหตุผลหลักคือ นักเรียนมีเวลาพักเพียงพอโดยไม่เสียสมาธิจากการเรียน เช่น การพักประมาณ 10นาทีทำให้นักเรียนได้ยืดเส้นยืดสาย ดื่มน้ำ และเตรียมตัวสำหรับคาบต่อไป โดยรวมแล้ว ฉันคิดว่าการพักสั้น ๆ ช่วยให้นักเรียนมีสมาธิและใช้เวลาได้อย่างมีประสิทธิภาพมากขึ้น",
+   "keys": [
+    "short break",
+    "relax",
+    "stay focused",
+    "use time efficiently"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-university",
+   "no": 24,
+   "type": "avb",
+   "title": "Small University or Large University?",
+   "q": "Some people prefer to attend a small university, while others prefer to attend a large university. Which do you prefer and why?",
+   "th": "บางคนชอบเรียนในมหาวิทยาลัยขนาดเล็ก ในขณะที่บางคนชอบมหาวิทยาลัยขนาดใหญ่ คุณชอบแบบไหน เพราะอะไร?",
+   "answer": "If I had to choose, I'd prefer a small university. The main reason is that students can receive more individual attention from professors and build closer relationships with classmates. For example, smaller classes make it easier to ask questions and participate in discussions. Overall, I believe a small university can provide a more supportive and personal learning environment.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกมหาวิทยาลัยขนาดเล็ก เหตุผลหลักคือ นักศึกษาสามารถได้รับการดูแลจากอาจารย์เป็นรายบุคคลมากขึ้น และสร้างความสัมพันธ์ที่ใกล้ชิดกับเพื่อนร่วมชั้นได้ ตัวอย่าง เช่นห้องเรียนขนาดเล็กทำให้ถามคำถามและมีส่วนร่วมในการอภิปรายได้ง่ายขึ้น โดยรวมแล้ว ฉันคิดว่ามหาวิทยาลัยขนาดเล็กมีบรรยากาศการเรียนรู้ที่อบอุ่นและสนับสนุนผู้เรียนมากกว่า",
+   "keys": [
+    "small university",
+    "individual attention",
+    "closer relationships",
+    "supportive environment"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-subjects",
+   "no": 25,
+   "type": "avb",
+   "title": "A Wide Variety of Subjects or One Subject in Depth?",
+   "q": "Some people prefer to study a wide variety of subjects, while others prefer to focus deeply on one subject. Which do you prefer and why?",
+   "th": "บางคนชอบเรียนวิชาที่หลากหลาย ในขณะที่บางคนชอบเน้นเรียนวิชาเดียวอย่างเจาะลึก คุณชอบแบบไหน เพราะอะไร?",
+   "answer": "If I had to choose, I'd prefer to study a wide variety of subjects. The main reason is that it helps students develop different skills and discover new interests. For example, studying science can improve logical thinking, while art can develop creativity. Overall, I think learning different subjects gives students a broader perspective and prepares them for a wider range of opportunities.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกเรียนวิชาที่หลากหลาย เหตุผลหลักคือ ช่วยให้นักเรียนพัฒนาทักษะหลายด้านและค้นพบความสนใจใหม่ ๆ เช่น การเรียนวิทยาศาสตร์ช่วยพัฒนาการคิดอย่างมีเหตุผล ในขณะที่ศิลปะช่วยพัฒนาความคิดสร้างสรรค์ โดยรวมแล้ว การเรียนหลายวิชาช่วยเปิดมุมมองและเตรียมพร้อมสำหรับโอกาสที่หลากหลายในอนาคต",
+   "keys": [
+    "variety of subjects",
+    "different skills",
+    "discover interests",
+    "broader perspective"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-group-projects",
+   "no": 26,
+   "type": "should",
+   "title": "Should Schools Require Group Projects?",
+   "q": "Should schools require students to do group projects?",
+   "th": "โรงเรียนควรกำหนดให้นักเรียนทำโครงงานกลุ่มหรือไม่?",
+   "answer": "Personally, I believe schools should require students to do group projects because they help students develop teamwork and communication skills. The main reason is that students can exchange ideas and learn from each other. For example, when working on a group project, students can discuss problems, share different approaches, and learn from their mistakes. Although working alone can improve concentration, I believe group projects make learning more interactive and effective. Overall, group projects help students develop useful skills for their future.",
+   "answerTh": "โดยส่วนตัวแล้ว ฉันเชื่อว่าโรงเรียนควรกำหนดให้นักเรียนทำโครงงานกลุ่ม เพราะช่วยพัฒนาทักษะการทำงานเป็นทีมและการสื่อสาร เหตุผลสำคัญคือนักเรียนสามารถแลกเปลี่ยนความคิดเห็นและเรียนรู้จากกันและกันได้ตัวอย่าง เช่น เมื่อทำโครงงานกลุ่ม นักเรียนสามารถอภิปรายปัญหา แบ่งปันแนวทางที่แตกต่างกัน และเรียนรู้จากข้อผิดพลาดของตนเอง แม้ว่าการทำงานคนเดียวจะช่วยเพิ่มสมาธิ แต่ ฉันเชื่อว่าโครงงานกลุ่มทำให้การเรียนรู้น่าสนใจและมีประสิทธิภาพมากขึ้น โดยสรุป โครงงานกลุ่มช่วยให้นักเรียนพัฒนาทักษะที่เป็นประโยชน์สำหรับอนาคต",
+   "keys": [
+    "teamwork",
+    "communication",
+    "exchange ideas",
+    "interactive",
+    "useful skills"
+   ],
+   "vocab": []
+  },
+  {
+   "id": "prep-fix-replace",
+   "no": 27,
+   "type": "avb",
+   "title": "Fix It or Replace It?",
+   "q": "If an item breaks, would you prefer to fix it or replace it?",
+   "th": "ถ้าสิ่งของชิ้นหนึ่งพัง คุณอยากซ่อมหรือซื้อใหม่มากกว่ากัน?",
+   "answer": "If I had to choose, I'd prefer to fix it first. The main reason is that repairing things can save money and reduce unnecessary waste. For example, if my phone or a household appliance has only a minor problem, I'd rather repair it than buy a new one. It can also help the item last longer. Overall, I think fixing things is more practical and better for the environment.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกซ่อมก่อน เหตุผลหลักคือการซ่อมสิ่งของช่วยประหยัดเงินและลดขยะที่ไม่จำเป็น ตัวอย่าง เช่น ถ้าโทรศัพท์หรือเครื่องใช้ในบ้านของฉันมีปัญหาเพียงเล็กน้อย ฉันอยากซ่อมมากกว่าซื้อใหม่ นอกจากนี้ยังช่วยยืดอายุการใช้งานของสิ่งของได้ด้วย โดยรวมแล้ว ฉันคิดว่าการซ่อมเป็นทางเลือกที่คุ้มค่ากว่าและดีต่อสิ่งแวดล้อมมากกว่าตัวอย่างสั้น ๆ",
+   "keys": [],
+   "vocab": [
+    {
+     "en": "save money",
+     "th": "ประหยัดเงิน"
+    },
+    {
+     "en": "reduce waste",
+     "th": "ลดขยะ"
+    },
+    {
+     "en": "a minor problem",
+     "th": "ปัญหาเล็กน้อย"
+    },
+    {
+     "en": "last longer",
+     "th": "ใช้งานได้นานขึ้น"
+    },
+    {
+     "en": "more practical",
+     "th": "เหมาะสม / คุ้มค่ากว่า"
+    }
+   ]
+  },
+  {
+   "id": "prep-draw-music",
+   "no": 28,
+   "type": "avb",
+   "title": "Drawing or Playing a Musical Instrument?",
+   "q": "Would you prefer to draw or play a musical instrument?",
+   "th": "คุณอยากวาดรูปหรือเล่นเครื่องดนตรีมากกว่ากัน?",
+   "answer": "If I had to choose, I'd prefer to play a musical instrument. The main reason is that music helps me relax and express my feelings. It can also improve concentration and creativity. For example, playing the guitar after a busy day can help me reduce stress and feel more relaxed. Overall, I think playing a musical instrument is both enjoyable and a great way to develop useful skills.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกเล่นเครื่องดนตรี เหตุผลหลักคือดนตรีช่วยให้ฉันผ่อนคลายและแสดงความรู้สึกได้ นอกจากนี้ยังช่วยพัฒนาสมาธิและความคิดสร้างสรรค์ ตัวอย่าง เช่น การเล่นกีตาร์หลังจากวันที่ยุ่ง ๆ สามารถช่วยลดความเครียดและทำให้รู้สึกผ่อนคลายมากขึ้น โดยรวมแล้ว ฉันคิดว่าการเล่นเครื่องดนตรีทั้งสนุกและเป็นวิธีที่ดีในการพัฒนาทักษะที่มีประโยชน์",
+   "keys": [
+    "music",
+    "relax",
+    "feelings",
+    "concentration",
+    "creativity",
+    "reduce stress"
+   ],
+   "vocab": [
+    {
+     "en": "express my feelings",
+     "th": "แสดงความรู้สึก"
+    },
+    {
+     "en": "improve concentration",
+     "th": "พัฒนาสมาธิ"
+    },
+    {
+     "en": "develop creativity",
+     "th": "พัฒนาความคิดสร้างสรรค์"
+    },
+    {
+     "en": "reduce stress",
+     "th": "ลดความเครียด"
+    },
+    {
+     "en": "develop useful skills",
+     "th": "พัฒนาทักษะที่มีประโยชน์"
+    }
+   ]
+  },
+  {
+   "id": "prep-hands-on",
+   "no": 29,
+   "type": "avb",
+   "title": "Textbook or Hands-on Project?",
+   "q": "Would you prefer learning from a textbook or doing a hands-on project?",
+   "th": "คุณชอบเรียนรู้จากหนังสือเรียน หรือเรียนรู้ผ่านการทำโครงงาน/ลงมือปฏิบัติจริงมากกว่ากัน?",
+   "answer": "If I had to choose, I'd prefer doing a hands-on project. The main reason is that learning by doing makes lessons more interesting and easier to understand. It also helps students develop practical and problem-solving skills. For example, doing a science experiment can help students understand concepts better than simply reading about them. Overall, I think hands-on projects make learning more engaging, practical, and memorable.",
+   "answerTh": "ถ้าต้องเลือก ฉันจะเลือกการเรียนผ่านการลงมือทำโครงงาน เหตุผลหลักคือการเรียนรู้ด้วยการลงมือทำทำให้บทเรียนน่าสนใจและเข้าใจง่ายขึ้น นอกจากนี้ยังช่วยให้นักเรียนพัฒนาทักษะการปฏิบัติและการแก้ปัญหา ตัวอย่าง เช่น การทดลองวิทยาศาสตร์ช่วยให้นักเรียนเข้าใจแนวคิดได้ดีกว่าการอ่านเพียงอย่างเดียว โดยรวมแล้ว ฉันคิดว่าการทำโครงงานช่วยให้การเรียนมีความน่าสนใจ ใช้ได้จริง และจดจำได้ดีขึ้น",
+   "keys": [
+    "hands-on",
+    "learning by doing",
+    "practical skills",
+    "problem-solving",
+    "engaging"
+   ],
+   "vocab": [
+    {
+     "en": "learning by doing",
+     "th": "การเรียนรู้ด้วยการลงมือทำ"
+    },
+    {
+     "en": "easier to understand",
+     "th": "เข้าใจได้ง่ายขึ้น"
+    },
+    {
+     "en": "practical skills",
+     "th": "ทักษะที่ใช้ได้จริง"
+    },
+    {
+     "en": "problem-solving skills",
+     "th": "ทักษะการแก้ปัญหา"
+    },
+    {
+     "en": "more engaging",
+     "th": "น่าสนใจ / มีส่วนร่วมมากขึ้น"
+    }
+   ]
+  }
+ ]
+}

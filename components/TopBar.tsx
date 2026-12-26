@@ -6,6 +6,7 @@ import HoverTranslate, { HoverToggle } from './HoverTranslate';
 export default function TopBar({ back, backLabel = 'เมนู' }: { back?: string; backLabel?: string }) {
   async function logout() {
     await fetch('/api/logout', { method: 'POST' });
+    navigator.serviceWorker?.controller?.postMessage('logout');
     window.location.href = '/login';
   }
   return (

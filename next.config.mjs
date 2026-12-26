@@ -9,6 +9,16 @@ const lanIps = Object.values(networkInterfaces())
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   serverExternalPackages: ['mysql2'],
+  compress: true,
+  poweredByHeader: false,
+  async headers() {
+    return [
+      // พจนานุกรม/ไอคอน: ให้เบราว์เซอร์และ CDN เก็บไว้นาน → โหลดซ้ำแทบไม่เสียเวลา ไม่เปลือง Vercel
+      { source: '/dict/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
+      { source: '/icons/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, immutable' }] },
+      { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Service-Worker-Allowed', value: '/' }] },
+    ];
+  },
   allowedDevOrigins: [...lanIps, '192.168.*.*', '10.*.*.*', '172.16.*.*', '*.local'],
 };
 
