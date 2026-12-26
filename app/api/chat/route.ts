@@ -2,11 +2,12 @@ import { currentUser } from '@/lib/session';
 import { exec, hasDb, query } from '@/lib/db';
 
 // โหมดคุยกับ AI: เบราว์เซอร์ฟังเสียง (STT) + อ่านออกเสียง (TTS) เองฟรี
-// server ส่งแค่ "ข้อความ" ไปให้ Claude แล้วสตรีมคำตอบกลับทีละคำ → เร็วและถูก
+// server ส่งแค่ "ข้อความ" ไปให้ Gemini แล้วสตรีมคำตอบกลับทีละคำ → เร็วและถูก (มีโควตาฟรี)
 export const runtime = 'nodejs';
 export const maxDuration = 30;
 
-const MODEL = process.env.CHAT_MODEL || 'claude-haiku-5-5';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+const API = process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com';
 const DAILY = Number(process.env.CHAT_DAILY_LIMIT || 150); // จำกัดจำนวนรอบ/วัน กันค่าใช้จ่ายบานปลาย
 const MAX_MSGS = 14; // ส่งประวัติแค่ช่วงท้าย → ประหยัด token
 const MAX_CHARS = 1200;
@@ -47,8 +48,8 @@ const text = (msg: string, status: number) =>
 
 export async function POST(req: Request) {
   if (!(await currentUser())) return text('unauthorized', 401);
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return text('ยังไม่ได้ตั้งค่า ANTHROPIC_API_KEY — โหมดนี้จึงยังใช้ไม่ได้', 503);
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return text('ยังไม่ได้ตั้งค่า GEMINI_API_KEY — โหมดนี้จึงยังใช้ไม่ได้', 503);
 
   let body: { mode?: string; topic?: string; level?: string; messages?: Msg[] };
   try {
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
     .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
     .slice(-MAX_MSGS)
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
-  // Messages API ต้องเริ่มด้วย user → ใส่ตัวเปิดไว้ เพื่อให้ AI ยังจำคำถามแรกของตัวเองได้
+  // เริ่มด้วย user เสมอ → ใส่ตัวเปิดไว้ เพื่อให้ AI ยังจำคำถามแรกของตัวเองได้
   if (msgs[0]?.role === 'assistant') msgs.unshift({ role: 'user', content: '(Start the practice.)' });
   if (!msgs.length) msgs.push({ role: 'user', content: '(The learner is ready. Greet them in one short sentence and ask the first question.)' });
 
@@ -72,20 +73,36 @@ export async function POST(req: Request) {
 
   const system = `${BASE}\nLearner level: ${level}.${topic ? `\nTopic: ${topic}.` : ''}\n${MODES[mode]}`;
 
-  const upstream = await fetch(`${process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com'}/v1/messages`, {
-    method: 'POST',
-    headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 260, temperature: 0.8, stream: true, system, messages: msgs }),
-    signal: req.signal,
-  }).catch(() => null);
+  const contents = msgs.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
+  const call = (thinking: boolean) =>
+    fetch(`${API}/v1beta/models/${encodeURIComponent(MODEL)}:streamGenerateContent?alt=sse`, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents,
+        generationConfig: {
+          maxOutputTokens: 400,
+          temperature: 0.8,
+          // ไม่ต้อง "คิด" นาน → ตอบไวและประหยัด token
+          ...(thinking ? { thinkingConfig: { thinkingLevel: 'minimal' } } : {}),
+        },
+      }),
+      signal: req.signal,
+    }).catch(() => null);
+
+  let upstream = await call(true);
+  // บางรุ่นไม่รองรับ thinkingLevel → ลองใหม่แบบไม่ตั้งค่า
+  if (upstream?.status === 400) upstream = await call(false);
 
   if (!upstream || !upstream.ok || !upstream.body) {
     const detail = upstream ? await upstream.text().catch(() => '') : '';
     console.error('chat upstream error', upstream?.status, detail.slice(0, 300));
-    return text('AI ไม่ตอบสนอง ลองใหม่อีกครั้ง', 502);
+    const msg = upstream?.status === 429 ? 'ใช้โควตา Gemini ครบแล้ว รอสักครู่แล้วลองใหม่' : 'AI ไม่ตอบสนอง ลองใหม่อีกครั้ง';
+    return text(msg, upstream?.status === 429 ? 429 : 502);
   }
 
-  // แปลง SSE ของ Anthropic → ข้อความล้วน ส่งต่อทีละชิ้น
+  // แปลง SSE ของ Gemini → ข้อความล้วน ส่งต่อทีละชิ้น
   const reader = upstream.body.getReader();
   const dec = new TextDecoder();
   const enc = new TextEncoder();
@@ -103,7 +120,7 @@ export async function POST(req: Request) {
           if (!line.startsWith('data:')) continue;
           try {
             const ev = JSON.parse(line.slice(5));
-            if (ev.type === 'content_block_delta' && ev.delta?.type === 'text_delta') out += ev.delta.text;
+            for (const part of ev.candidates?.[0]?.content?.parts ?? []) if (part.text && !part.thought) out += part.text;
           } catch {}
         }
         if (out) return controller.enqueue(enc.encode(out));
