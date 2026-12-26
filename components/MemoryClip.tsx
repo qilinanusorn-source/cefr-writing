@@ -39,7 +39,6 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
   const [th, setTh] = useState<Record<string, string>>({});
   const [showTh, setShowTh] = useState(true);
   const [senTh, setSenTh] = useState<Record<number, string>>({});
-  const msPerChar = useRef(0); // ปรับตามเสียงจริงของเครื่อง หลังอ่านจบแต่ละประโยค
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
   const touch = useRef<number | null>(null);
@@ -51,7 +50,6 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
       if (o.rate) setRate(o.rate);
       if (typeof o.sound === 'boolean') setSound(o.sound);
       if (typeof o.showTh === 'boolean') setShowTh(o.showTh);
-      if (o.mpc) msPerChar.current = o.mpc;
     } catch {}
     document.body.style.overflow = 'hidden';
     return () => {
@@ -61,9 +59,9 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
   }, []);
   useEffect(() => {
     try {
-      localStorage.setItem('krunu-clip', JSON.stringify({ hide, rate, sound, showTh, mpc: msPerChar.current }));
+      localStorage.setItem('krunu-clip', JSON.stringify({ hide, rate, sound, showTh }));
     } catch {}
-  }, [hide, rate, sound, showTh, i]);
+  }, [hide, rate, sound, showTh]);
 
   // คำแปลคำหลัก (จาก LEXiTRON ในเครื่อง)
   useEffect(() => {
@@ -126,26 +124,14 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
       return clear;
     }
     // เวลาต่อ 1 ตัวอักษร: ค่าเริ่มต้นประมาณจากความเร็ว แล้วปรับตามเสียงจริงหลังจบแต่ละประโยค
-    const mpc = (msPerChar.current || 50) / rate;
-    const est = len * mpc;
-    let boundary = false;
+    // เล่นเสียงทั้งประโยค จบแล้วไปฉากถัดไป (ไม่ชี้ทีละคำ เพราะเสียงแต่ละเครื่องบอกจังหวะไม่ตรง)
+    const est = (s.en.split(/\s+/).length * 420) / rate + 600;
     let done = false;
-    let start = 0;
     const next = () => {
       if (done) return;
       done = true;
-      if (start && !boundary) {
-        const real = (Date.now() - start) * rate / len;
-        if (!boundary && real > 30 && real < 140) msPerChar.current = msPerChar.current ? msPerChar.current * 0.5 + real * 0.5 : real;
-      }
       setShown(len);
-      timer.current = setTimeout(() => go(i + 1), 1100);
-    };
-    const run = () => {
-      start = Date.now();
-      tick.current = setInterval(() => {
-        if (!boundary) setShown(Math.min(len, Math.round((Date.now() - start) / mpc)));
-      }, 50);
+      timer.current = setTimeout(() => go(i + 1), 1200);
     };
     if (sound && 'speechSynthesis' in window) {
       const u = new SpeechSynthesisUtterance(s.en);
@@ -153,30 +139,15 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
       u.rate = rate;
       const v = pickVoice();
       if (v) u.voice = v;
-      // เริ่มนับเวลาตอน "เสียงออกจริง" ไม่ใช่ตอนสั่ง → ตัวหนังสือไม่ช้ากว่าเสียง
-      u.onstart = run;
-      u.onboundary = (e) => {
-        if (e.name && e.name !== 'word') return;
-        boundary = true;
-        let end = e.charIndex + (e.charLength || 0);
-        if (!e.charLength) {
-          end = s.en.indexOf(' ', e.charIndex + 1);
-          if (end < 0) end = len;
-        }
-        setShown(end);
-      };
       u.onend = next;
       u.onerror = () => {
-        if (!start) run();
-        timer.current = setTimeout(next, Math.max(0, est - (Date.now() - start)));
+        timer.current = setTimeout(next, est);
       };
       speechSynthesis.cancel();
       speechSynthesis.speak(u);
-      timer.current = setTimeout(() => { if (!start) run(); }, 1200); // บางเครื่องไม่ส่ง onstart
-      setTimeout(() => { if (!done) next(); }, est * 2.5 + 4000); // กันค้าง
+      timer.current = setTimeout(next, est * 2.5 + 4000); // กันค้าง
     } else {
-      run();
-      timer.current = setTimeout(next, est + 300);
+      timer.current = setTimeout(next, est);
     }
     return () => {
       done = true; // กันตัวจับเวลาของฉากเก่าข้ามฉากเอง
@@ -200,7 +171,7 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
   }, [i, go, onClose]);
 
   const s: Scene | undefined = scenes[i];
-  const progress = (idx: number) => (idx < i ? 1 : idx > i ? 0 : s ? shown / s.en.length : 0);
+  const progress = (idx: number) => (idx < i ? 1 : idx > i ? 0 : s && shown >= s.en.length ? 1 : 0.5);
 
   const textOf = (sc: Scene, full: boolean) => {
     if (hide === 'full' || peek || full) return sc.en;
@@ -257,7 +228,7 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
             <div className="clip-pics">
               {s.pics.length ? (
                 s.pics.map((p, k) => {
-                  const on = !playing || shown >= p.i || hide !== 'full';
+                  const on = true;
                   return (
                     <figure key={k} className={on ? 'on' : ''}>
                       <span>{p.e}</span>
@@ -274,7 +245,7 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
             </div>
             <p className={`clip-text${hide !== 'full' && !peek ? ' hidden' : ''}`} onClick={() => setPeek((v) => !v)}>
               {hide === 'full' || peek ? (
-                <Karaoke text={s.en} shown={shown} pics={s.pics} />
+                <Plain text={s.en} pics={s.pics} />
               ) : (
                 textOf(s, false) || <span className="muted">นึกประโยคจากภาพ… (แตะเพื่อดู)</span>
               )}
@@ -336,19 +307,10 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
   );
 }
 
-/** ตัวหนังสือแบบคาราโอเกะ: เห็นทั้งประโยคตั้งแต่ต้น ส่วนที่อ่านแล้วสว่าง คำที่กำลังอ่านมีไฮไลต์ คำที่มีภาพมีจุดสีบอก */
-function Karaoke({ text, shown, pics }: { text: string; shown: number; pics: { i: number; word: string; e: string }[] }) {
+/** ประโยคเต็ม คำที่มีภาพขีดเส้นใต้ + ภาพเล็กกำกับ */
+function Plain({ text, pics }: { text: string; pics: { i: number; word: string; e: string }[] }) {
   const parts = text.split(/(\s+)/);
   let pos = 0;
-  let cur = -1;
-  // คำที่กำลังอ่าน = คำสุดท้ายที่เริ่มก่อน shown
-  parts.forEach((w, k) => {
-    if (!/\S/.test(w)) return;
-    const st = text.indexOf(w, pos);
-    if (st < shown) cur = k;
-    pos = st + w.length;
-  });
-  pos = 0;
   return (
     <>
       {parts.map((w, k) => {
@@ -356,12 +318,10 @@ function Karaoke({ text, shown, pics }: { text: string; shown: number; pics: { i
         const st = text.indexOf(w, pos);
         pos = st + w.length;
         const pic = pics.find((p) => p.i === st);
-        const cls = k === cur && shown < text.length ? 'now' : st < shown ? 'said' : 'todo';
-        return (
-          <span key={k} className={`${cls}${pic ? ' pic' : ''}`}>
-            {pic && <sup>{pic.e}</sup>}
-            {w}
-          </span>
+        return pic ? (
+          <span key={k} className="pic"><sup>{pic.e}</sup>{w}</span>
+        ) : (
+          <span key={k}>{w}</span>
         );
       })}
     </>
