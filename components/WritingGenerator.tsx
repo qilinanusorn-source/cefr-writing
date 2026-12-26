@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import MemoryClip from './MemoryClip';
 import Editor from './Editor';
 import SpeakButton from './Speak';
 import TypingDrill from './TypingDrill';
@@ -51,6 +52,7 @@ export default function WritingGenerator() {
       {tab === 'answer' && (
         <div className="card" style={{ padding: 16 }}>
           <p className="helper-side" style={{ marginTop: 0 }}>{model.side_th} · {words} คำ</p>
+          <div style={{ marginBottom: 10 }}><MemoryClip paras={model.paras} title={prompt.title_th} className="btn small" /></div>
           {model.paras.map((p, i) => (
             <div key={i} className="tpl-pair">
               <p className="helper-th">{i + 1}. {p.th}</p>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import MemoryClip from './MemoryClip';
 import SpeakButton, { stopSpeaking } from './Speak';
 
 export type SpeakItem = {
@@ -291,6 +292,7 @@ export default function SpeakingPractice({ item }: { item: SpeakItem }) {
             <div className="speak-row" style={{ marginBottom: 12 }}>
               <SpeakButton text={item.answer} label="ฟัง" />
               <SpeakButton text={item.answer} label="ช้า ๆ" slow />
+              <MemoryClip paras={[{ en: item.answer }]} title={item.q} label="🎬 คลิปช่วยจำ" className="btn small" />
             </div>
             {item.answerTh && (
               <details className="answer-th">

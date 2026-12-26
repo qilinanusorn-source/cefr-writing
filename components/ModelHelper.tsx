@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { ModelAnswer } from '@/lib/models';
 import SpeakButton from './Speak';
+import MemoryClip from './MemoryClip';
 
 type Props = {
   model: ModelAnswer;
@@ -34,6 +35,11 @@ export default function ModelHelper({ model, isUniversal, paragraphs, examMode, 
       </summary>
 
       <div className="helper-side">{model.side_th}</div>
+      {!isUniversal && (
+        <div style={{ margin: '0 0 10px' }}>
+          <MemoryClip paras={model.paras} title={model.side_th} className="btn small" />
+        </div>
+      )}
 
       {!all ? (
         <div className="helper-step">

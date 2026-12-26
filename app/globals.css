@@ -411,3 +411,46 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .prep section.card, .prep .group, .chat-setup { padding: 14px 16px; }
 .tpl-samples { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 .tpl-samples a { margin-right: 0; }
+
+/* ===== Memory clip ===== */
+.clip { position: fixed; inset: 0; z-index: 1000; background: radial-gradient(circle at 50% 30%, #2a3f39, #141c1a 70%); color: #f6f3ea; display: flex; flex-direction: column; padding: calc(8px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom)); user-select: none; }
+.clip .muted { color: #9fb3ac; }
+.clip-bars { display: flex; gap: 3px; }
+.clip-bars span { flex: 1; height: 3px; background: rgba(255,255,255,.2); border-radius: 2px; overflow: hidden; }
+.clip-bars span.gap { margin-left: 5px; }
+.clip-bars i { display: block; height: 100%; background: #f2c14e; transform-origin: left; transition: transform .1s linear; }
+.clip-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 2px; font-size: 13px; }
+.clip-x { background: rgba(255,255,255,.12); border: 0; color: inherit; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; }
+.clip-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow-y: auto; }
+.clip-scene, .clip-cover, .clip-map { width: 100%; max-width: 620px; text-align: center; animation: clipIn .45s ease both; }
+@keyframes clipIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.clip-para { display: inline-block; font-size: 13px; background: rgba(242,193,78,.18); color: #f2c14e; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+.clip-cue { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 26px; min-height: 34px; }
+.clip-cue b { font-size: 15px; background: rgba(255,255,255,.1); padding: 3px 10px; border-radius: 8px; }
+.clip-pics { display: flex; justify-content: center; gap: 18px; font-size: clamp(64px, 20vw, 110px); line-height: 1.15; margin: 14px 0 18px; }
+.clip-pics span { animation: pop .5s cubic-bezier(.2,1.6,.4,1) both; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+.clip-pics.big { font-size: 90px; }
+@keyframes pop { from { opacity: 0; transform: scale(.3) rotate(-12deg); } to { opacity: 1; transform: none; } }
+.clip-text { font-family: var(--serif); font-size: clamp(19px, 5.2vw, 26px); line-height: 1.5; margin: 0 auto; min-height: 3em; max-width: 34ch; cursor: pointer; }
+.clip-text .rest { opacity: .18; }
+.clip-text.hidden { letter-spacing: .04em; color: #d9e4df; }
+.clip-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; font-size: 14px; }
+.clip-keys span { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); padding: 4px 10px; border-radius: 999px; }
+.clip-keys b { color: #f2c14e; font-weight: 600; }
+.clip-cover h2 { margin: 8px 0 4px; font-size: 22px; }
+.clip-road { display: flex; justify-content: center; gap: 6px; font-size: 30px; margin-top: 14px; }
+.clip-road span + span::before { content: '→'; font-size: 16px; opacity: .5; margin-right: 6px; vertical-align: middle; }
+.clip-map { text-align: left; align-self: flex-start; }
+.clip-map h2 { margin: 4px 0; font-size: 20px; }
+.map-row { margin-top: 12px; }
+.map-label { font-size: 13px; color: #f2c14e; margin-bottom: 6px; }
+.map-cells { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.map-cell { flex: 0 0 auto; min-width: 104px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: inherit; border-radius: 12px; padding: 8px; }
+.map-cell span { font-size: 26px; }
+.map-cell small { font-size: 14px; }
+.map-cell em { font-size: 11px; font-style: normal; opacity: .7; white-space: nowrap; }
+.clip-ctrl { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; padding-top: 8px; }
+.clip-ctrl button, .clip-ctrl select { background: rgba(255,255,255,.12); color: inherit; border: 0; height: 42px; min-width: 42px; border-radius: 21px; font-size: 16px; padding: 0 10px; }
+.clip-ctrl select { font-size: 13px; }
+.clip-ctrl select option { color: #000; }
+.clip-ctrl .play { background: #f2c14e; color: #1b2421; width: 54px; height: 54px; border-radius: 50%; font-size: 20px; }
