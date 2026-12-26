@@ -4,7 +4,7 @@
 const PICS: [RegExp, string][] = [
   // อาหาร / สุขภาพ
   [/\bbreakfast/, '🍳'], [/\blunch|meals?\b|\bfood|\beat(s|ing)?\b|\bate\b/, '🍱'], [/\bhungry|empty stomach/, '😫'],
-  [/vegetable/, '🥦'], [/\bfruit/, '🍎'], [/obes|overweight|\bweight/, '⚖️'], [/junk food|fast food|snack/, '🍟'],
+  [/vegetable/, '🥦'], [/\bfruit/, '🍎'], [/obes|overweight|\bweight/, '🍔'], [/junk food|fast food|snack/, '🍟'],
   [/\bcook/, '👩‍🍳'], [/\bdrink|water\b/, '💧'], [/\bsugar|sweet/, '🍬'],
   [/\bhealth|healthy|fit\b|fitness/, '💪'], [/exercis|\bsport|\bphysical|\bpe\b|\brun(ning)?\b/, '🏃'],
   [/hospital|doctor|\bill\b|illness|disease|sick/, '🏥'], [/\bbox|capsule|package/, '📦'], [/news|newspaper/, '📰'], [/photo|camera|picture/, '📷'], [/\bsleep|\btired/, '😴'], [/stress|anxi|pressure|worr/, '😰'],
@@ -42,6 +42,22 @@ const PICS: [RegExp, string][] = [
   [/grow|develop|progress/, '🌱'],
 ];
 
+/** ความหมายของภาพ (ภาษาไทย) — ใช้กำกับใต้ภาพ แม่นกว่าเปิดพจนานุกรม */
+export const PIC_TH: Record<string, string> = {
+  '🍳': 'อาหารเช้า / ทำอาหาร', '🍱': 'อาหาร / มื้ออาหาร', '😫': 'หิว', '🥦': 'ผัก', '🍎': 'ผลไม้', '🍔': 'โรคอ้วน / น้ำหนัก', '🍟': 'อาหารขยะ',
+  '👩‍🍳': 'ทำอาหาร', '💧': 'น้ำ / เครื่องดื่ม', '🍬': 'ของหวาน', '💪': 'สุขภาพ', '🏃': 'ออกกำลังกาย', '🏥': 'โรงพยาบาล / ป่วย', '📦': 'กล่อง',
+  '📰': 'ข่าว', '📷': 'รูปภาพ', '😴': 'นอน / เหนื่อย', '😰': 'ความเครียด', '😌': 'ผ่อนคลาย', '😊': 'มีความสุข', '😳': 'อับอาย', '😔': 'เศร้า / โดดเดี่ยว',
+  '📒': 'การบ้าน', '📝': 'สอบ / คะแนน', '🎓': 'มหาวิทยาลัย', '👩‍🏫': 'ครู', '🧑‍🎓': 'นักเรียน', '🧒': 'เด็ก', '🏫': 'โรงเรียน / ห้องเรียน', '📚': 'หนังสือ / อ่าน',
+  '🎯': 'สมาธิ / จดจ่อ', '📖': 'เรียนรู้', '🧠': 'ความคิด / ความจำ', '💡': 'ไอเดีย / ความคิดสร้างสรรค์', '🎨': 'ศิลปะ', '🎵': 'ดนตรี', '🗣️': 'ภาษา / การพูด',
+  '🛠️': 'ทักษะ', '🌟': 'ประสบการณ์', '🗂️': 'วิชาเรียน', '🔬': 'วิทยาศาสตร์', '👨‍👩‍👧': 'ครอบครัว / พ่อแม่', '👫': 'เพื่อน', '🤝': 'ทำงานร่วมกัน', '💬': 'การสื่อสาร',
+  '👵': 'ผู้สูงอายุ', '⚖️': 'ความเท่าเทียม', '🏚️': 'ยากจน / รายได้น้อย', '💎': 'ร่ำรวย', '🏘️': 'ชุมชน / สังคม', '🙌': 'ช่วยเหลือ', '🌏': 'โลก / ประเทศ', '🎎': 'วัฒนธรรม',
+  '🫶': 'ความผูกพัน', '🦁': 'ความมั่นใจ', '📏': 'กฎ / ความรับผิดชอบ', '🕊️': 'อิสระ / การเลือก', '🛡️': 'ปลอดภัย', '⚠️': 'อันตราย', '🚓': 'อาชญากรรม / กฎหมาย',
+  '💰': 'เงิน / ค่าใช้จ่าย', '🐷': 'ประหยัด / ออม', '📈': 'ประโยชน์ / คุ้มค่า', '💼': 'งาน / อาชีพ', '🛒': 'ซื้อของ', '📱': 'โทรศัพท์', '💻': 'เทคโนโลยี / ออนไลน์',
+  '📲': 'โซเชียลมีเดีย', '🎬': 'วิดีโอ / ภาพยนตร์', '🎮': 'เกม', '🤖': 'AI / หุ่นยนต์', '🌳': 'ธรรมชาติ / สิ่งแวดล้อม', '🌫️': 'มลพิษ / ภูมิอากาศ', '♻️': 'ขยะ / รีไซเคิล',
+  '⚡': 'พลังงาน', '🏡': 'ชนบท', '🏙️': 'เมือง', '✈️': 'เดินทาง', '🚶': 'เดิน / ระยะทาง', '🚌': 'การเดินทาง / รถ', '🏠': 'บ้าน', '🌤️': 'กลางแจ้ง', '🏖️': 'วันหยุด',
+  '🐶': 'สัตว์เลี้ยง', '⏰': 'เวลา', '🔮': 'อนาคต', '🏛️': 'อดีต / ประวัติศาสตร์', '❗': 'ปัญหา', '✅': 'แก้ไข / ดีขึ้น', '🔄': 'เปลี่ยนแปลง', '🌱': 'พัฒนา / เติบโต',
+};
+
 /** ตัวเชื่อม = "ป้ายบอกทาง" ของเรียงความ จำลำดับได้ด้วยภาพ */
 const CUES: [RegExp, string, string][] = [
   [/^(in my opinion|personally|i (strongly )?(believe|think)|if i had to choose|if i could|i would prefer|i prefer)/i, '💭', 'จุดยืน'],
@@ -55,7 +71,8 @@ const CUES: [RegExp, string, string][] = [
   [/^(in conclusion|overall|to sum up|in short|to conclude)/i, '🏁', 'สรุป'],
 ];
 
-export type Scene = { en: string; para: number; label: string; cue: string; cueTh: string; pics: string[]; keys: string[] };
+export type Pic = { e: string; i: number; word: string };
+export type Scene = { en: string; para: number; label: string; cue: string; cueTh: string; pics: Pic[]; keys: string[] };
 
 const STOP = new Set('without through between really other others another always often usually something everyone everything people their the a an and or but of to in on at for with by from is are was were be been being it its this that these those they them their there we our us you your he she his her i my me as can could will would should may might must do does did not no so than then also very more most many much some any all each every such which who whom what when where why how have has had into about after before over under because while if only just'.split(' '));
 
@@ -63,17 +80,25 @@ export function splitSentences(text: string) {
   return text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
 }
 
-export function picturesFor(sentence: string, max = 3, avoid: string[] = []) {
+/** หาภาพจากคำในประโยค พร้อม "คำที่ภาพนี้หมายถึง" และตำแหน่ง (ไว้ให้ภาพโผล่ตอนเสียงอ่านถึงคำนั้น) */
+export function picturesFor(sentence: string, max = 3, avoid: string[] = []): Pic[] {
   const s = sentence.toLowerCase();
-  const hits: { i: number; e: string }[] = [];
+  const hits: Pic[] = [];
   for (const [re, e] of PICS) {
     const m = s.match(re);
-    if (m && !hits.some((h) => h.e === e)) hits.push({ i: m.index ?? 0, e });
+    if (!m || hits.some((h) => h.e === e)) continue;
+    const at = m.index ?? 0;
+    // ขยายให้เป็นคำเต็ม (หรือวลีที่จับได้)
+    let st = at;
+    while (st > 0 && /[a-z'-]/.test(s[st - 1])) st--;
+    let en = at + m[0].length;
+    while (en < s.length && /[a-z'-]/.test(s[en])) en++;
+    hits.push({ e, i: st, word: sentence.slice(st, en).replace(/'s?$/, '') });
   }
   // ภาพที่ไม่ซ้ำกับฉากก่อนได้ก่อน (ไม่งั้นทุกฉากหน้าตาเหมือนกัน จำยาก) แล้วเรียงตามลำดับในประโยค = เล่าเรื่องเป็นภาพ
   const fresh = hits.filter((h) => !avoid.includes(h.e));
   const pick = [...fresh, ...hits.filter((h) => avoid.includes(h.e))].slice(0, max);
-  return pick.sort((a, b) => a.i - b.i).map((h) => h.e);
+  return pick.sort((a, b) => a.i - b.i);
 }
 
 /** คำหลัก (นาม/กริยาเด่น) ไว้โชว์คู่กับคำแปล */
@@ -97,10 +122,9 @@ export function buildScenes(paras: { en: string; th?: string }[]): Scene[] {
     splitSentences(p.en).forEach((sen, si) => {
       const cue = CUES.find(([re]) => re.test(sen));
       // เลี่ยงภาพของฉากก่อนหน้า และภาพที่ใช้ไปแล้ว 2 ครั้งขึ้นไป
-      const avoid = [...(out[out.length - 1]?.pics ?? []), ...Object.keys(seen).filter((e) => seen[e] >= 2)];
-      let pics = picturesFor(sen, 3, avoid);
-      pics.forEach((e) => (seen[e] = (seen[e] ?? 0) + 1));
-      if (!pics.length) pics = [cue?.[1] ?? PARA_FALLBACK[Math.min(pi, 3)]];
+      const avoid = [...(out[out.length - 1]?.pics.map((p) => p.e) ?? []), ...Object.keys(seen).filter((e) => seen[e] >= 2)];
+      const pics = picturesFor(sen, 3, avoid);
+      pics.forEach((p) => (seen[p.e] = (seen[p.e] ?? 0) + 1));
       out.push({
         en: sen,
         para: pi,
@@ -108,7 +132,7 @@ export function buildScenes(paras: { en: string; th?: string }[]): Scene[] {
         cue: cue?.[1] ?? (si === 0 ? PARA_FALLBACK[Math.min(pi, 3)] : '•'),
         cueTh: cue?.[2] ?? '',
         pics,
-        keys: keywords(sen),
+        keys: keywords(sen).filter((k) => !pics.some((p) => p.word.toLowerCase() === k)).slice(0, 2),
       });
     });
   });

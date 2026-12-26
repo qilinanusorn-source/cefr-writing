@@ -454,3 +454,23 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .clip-ctrl select { font-size: 13px; }
 .clip-ctrl select option { color: #000; }
 .clip-ctrl .play { background: #f2c14e; color: #1b2421; width: 54px; height: 54px; border-radius: 50%; font-size: 20px; }
+/* clip v2: ภาพมีคำกำกับ + ตัวหนังสือแบบคาราโอเกะ */
+.clip-pics { gap: 10px; margin: 10px 0 14px; font-size: inherit; flex-wrap: wrap; }
+.clip-pics figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 96px; padding: 10px 8px 8px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); opacity: .12; transform: scale(.85); transition: opacity .25s, transform .35s cubic-bezier(.2,1.6,.4,1), background .25s; }
+.clip-pics figure.on { opacity: 1; transform: none; background: rgba(242,193,78,.12); border-color: rgba(242,193,78,.35); }
+.clip-pics figure > span { font-size: clamp(54px, 16vw, 86px); line-height: 1.1; animation: none; }
+.clip-pics figcaption { display: flex; flex-direction: column; line-height: 1.2; }
+.clip-pics figcaption b { color: #f2c14e; font-size: 15px; }
+.clip-pics figcaption small { font-size: 13px; color: #dfe8e3; }
+.clip-text .todo { opacity: .5; }
+.clip-text .said { opacity: 1; }
+.clip-text .now { background: #f2c14e; color: #1b2421; border-radius: 5px; padding: 0 3px; }
+.clip-text .pic { text-decoration: underline 2px rgba(242,193,78,.7); text-underline-offset: 5px; }
+.clip-text sup { font-size: .6em; margin-right: 1px; }
+.clip-text .rest { opacity: .5; }
+.clip-th { margin: 10px auto 0; max-width: 36ch; font-size: 15px; line-height: 1.6; color: #cfdcd6; }
+.clip-ctrl button.on { background: rgba(242,193,78,.3); }
+.clip-pics { flex-wrap: nowrap; gap: 8px; }
+.clip-pics figure { flex: 1 1 0; min-width: 0; max-width: 150px; padding: 10px 4px 8px; }
+.clip-pics figure > span { font-size: clamp(46px, 14vw, 80px); }
+.clip-pics figcaption small { font-size: 12px; }
