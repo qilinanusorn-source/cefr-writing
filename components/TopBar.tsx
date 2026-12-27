@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import HoverTranslate, { HoverToggle } from './HoverTranslate';
+import VoiceSettings from './VoiceSettings';
 
 export default function TopBar({ back, backLabel = 'เมนู' }: { back?: string; backLabel?: string }) {
   async function logout() {
@@ -19,7 +20,8 @@ export default function TopBar({ back, backLabel = 'เมนู' }: { back?: st
         )}
         <span className="spacer" />
         <HoverToggle />
-        <Link href="/me" className="chip-link" prefetch={false}>👤 ของฉัน</Link>
+        <VoiceSettings />
+        <Link href="/me" className="chip-link" prefetch={false}>👤<span className="lbl"> ของฉัน</span></Link>
         <button className="chip-link" onClick={logout}>ออก</button>
       </div>
       <HoverTranslate />

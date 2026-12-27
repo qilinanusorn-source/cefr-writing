@@ -8,15 +8,12 @@ import { shortThai, thai } from '@/lib/thai';
 import { translate } from '@/lib/lookup';
 import { stopSpeaking } from './Speak';
 import CartoonScene from './CartoonScene';
+import { speakText } from '@/lib/voice';
 import { cartoonOf, type Bg } from '@/lib/cartoon';
 
 type Hide = 'full' | 'letters' | 'pics';
 type Props = { paras: { en: string; th?: string }[]; title?: string; label?: string; className?: string };
 
-function pickVoice() {
-  const vs = typeof window !== 'undefined' ? speechSynthesis.getVoices() : [];
-  return vs.find((v) => v.lang === 'en-US' && /natural|google|samantha|aria|jenny/i.test(v.name)) || vs.find((v) => v.lang === 'en-US') || vs.find((v) => v.lang.startsWith('en'));
-}
 
 /** ปุ่ม + เครื่องเล่น "คลิปช่วยจำ": ทุกประโยคกลายเป็นฉากภาพ + เสียงอ่าน + ตัวอักษรขึ้นตามเสียง */
 export default function MemoryClip({ paras, title, label = '🎬 ดูเป็นคลิปช่วยจำ', className = 'btn ghost small' }: Props) {
@@ -145,17 +142,7 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
       timer.current = setTimeout(() => go(i + 1), 1200);
     };
     if (sound && 'speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(s.en);
-      u.lang = 'en-US';
-      u.rate = rate;
-      const v = pickVoice();
-      if (v) u.voice = v;
-      u.onend = next;
-      u.onerror = () => {
-        timer.current = setTimeout(next, est);
-      };
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
+      speakText(s.en, { rate, onEnd: next });
       timer.current = setTimeout(next, est * 2.5 + 4000); // กันค้าง
     } else {
       timer.current = setTimeout(next, est);
