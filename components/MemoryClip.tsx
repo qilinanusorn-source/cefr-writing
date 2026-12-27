@@ -6,6 +6,8 @@ import { buildScenes, firstLetters, picturesFor, PIC_TH, type Scene } from '@/li
 import { shortThai, thai } from '@/lib/thai';
 import { translate } from '@/lib/lookup';
 import { stopSpeaking } from './Speak';
+import CartoonScene from './CartoonScene';
+import { cartoonOf, type Bg } from '@/lib/cartoon';
 
 type Hide = 'full' | 'letters' | 'pics';
 type Props = { paras: { en: string; th?: string }[]; title?: string; label?: string; className?: string };
@@ -28,6 +30,14 @@ export default function MemoryClip({ paras, title, label = '🎬 ดูเป็
 
 function Player({ paras, title, onClose }: { paras: Props['paras']; title?: string; onClose: () => void }) {
   const scenes = useMemo(() => buildScenes(paras), [paras]);
+  const toons = useMemo(() => {
+    let prev: Bg | undefined;
+    return scenes.map((sc) => {
+      const c = cartoonOf(sc, prev);
+      prev = c.bg;
+      return c;
+    });
+  }, [scenes]);
   const total = scenes.length;
   const [i, setI] = useState(-1); // -1 = หน้าปก, total = แผนภาพสรุป
   const [playing, setPlaying] = useState(true);
@@ -225,7 +235,18 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
               <span>{s.cue}</span>
               {s.cueTh && <b>{s.cueTh}</b>}
             </div>
-            <Stage scene={s} th={th} />
+            <div className="cartoon-wrap" key={`c${i}`}>
+              <CartoonScene c={toons[i]} pics={s.pics} />
+            </div>
+            {!!s.pics.length && (
+              <div className="pic-chips">
+                {s.pics.map((p, k) => (
+                  <span key={k} className={s.no.includes(k) ? 'no' : ''}>
+                    {p.e} <b>{p.word}</b> {PIC_TH[p.e] ?? th[p.word.toLowerCase()]}
+                  </span>
+                ))}
+              </div>
+            )}
             <p className={`clip-text${hide !== 'full' && !peek ? ' hidden' : ''}`} onClick={() => setPeek((v) => !v)}>
               {hide === 'full' || peek ? (
                 <Plain text={s.en} pics={s.pics} />

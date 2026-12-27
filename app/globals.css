@@ -535,3 +535,75 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .conn { width: clamp(16px, 5vw, 48px); }
 .fly { left: -14px; top: -22px; font-size: 22px; }
 .actor figcaption small { word-break: keep-all; }
+
+/* ===== Cartoon scene ===== */
+.cartoon-wrap { width: 100%; max-width: 640px; margin: 6px auto 10px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); animation: clipIn .4s ease both; }
+.cartoon { display: block; width: 100%; height: auto; background: #f1e6cf; }
+.person, .person .torso, .person .eyes, .person .head, .arm, .leg, .tear, .fly-prop, .thought, .stamp-x, .sway, .swing, .tick, .steam, .drift { transform-box: fill-box; }
+.pic-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; font-size: 13px; }
+.pic-chips span { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); padding: 4px 10px; border-radius: 999px; }
+.pic-chips b { color: #f2c14e; font-weight: 600; }
+.pic-chips .no { text-decoration: line-through; text-decoration-color: #ff6b6b; }
+
+.person { animation: enter .6s cubic-bezier(.2,1.4,.4,1) both; transform-origin: 50% 100%; }
+.person .torso { animation: breathe2 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.person .eyes { animation: blink 4s infinite; transform-origin: center; }
+.person .head { transform-origin: 50% 100%; }
+.arm { transform-origin: 50% 0; }
+.leg { transform-origin: 50% 0; }
+/* ท่าทาง */
+.pose-walk { animation: walkAcross 2.6s ease-out both; }
+.pose-walk .leg-l { animation: legSwing .32s ease-in-out 8 alternate; }
+.pose-walk .leg-r { animation: legSwing .32s ease-in-out 8 alternate-reverse; }
+.pose-walk .arm { animation: armSwing .32s ease-in-out 8 alternate; }
+.pose-raise .arm-r { animation: wave .5s ease-in-out .6s 6 alternate; }
+.pose-talk .arm-r { animation: gesture .7s ease-in-out .5s infinite alternate; }
+.pose-talk .head, .pose-think .head { animation: nod 1.4s ease-in-out .5s infinite; }
+.pose-cheer { animation: enter .6s cubic-bezier(.2,1.4,.4,1) both, jump .55s ease-in-out .6s 4; }
+.pose-cheer .arm { animation: wave .3s ease-in-out .6s 8 alternate; }
+.pose-sad .head { animation: droop 1s ease-out .4s forwards; }
+.pose-sad .torso { animation: breathe2 4s ease-in-out infinite; }
+.pose-give .arm-r { animation: reach .8s ease-in-out .5s both; }
+.pose-take .arm-r { animation: reach .8s ease-in-out 1.4s both; }
+.pose-study .head { animation: nod 2s ease-in-out infinite; }
+.tear { animation: tear 1.6s ease-in 1s infinite; }
+.fly-prop { animation: flyArc 1.3s ease-in-out .9s both; }
+.thought { animation: thoughtIn .5s ease-out .8s both; transform-origin: 30% 100%; }
+.stamp-x { animation: stampX .35s cubic-bezier(.2,1.6,.4,1) 1.5s both; transform-origin: center; }
+/* ฉากหลังเคลื่อนไหว */
+.twinkle { animation: twinkle 1.6s ease-in-out infinite alternate; }
+.drift { animation: drift 9s ease-in-out infinite alternate; }
+.drift.slow { animation-duration: 14s; }
+.sway { animation: sway 3s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.steam { animation: steam 2s ease-in-out infinite; }
+.bus { animation: bus 7s linear infinite; }
+.glow { animation: glow 2s ease-in-out infinite alternate; }
+.sun { animation: glow 3s ease-in-out infinite alternate; }
+.swing { animation: swing 2s ease-in-out infinite alternate; transform-origin: 50% 0; }
+.tick { animation: tickRot 4s steps(12) infinite; transform-origin: 0% 50%; }
+
+@keyframes enter { from { opacity: 0; transform: translateY(30px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes breathe2 { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.015) translateY(-1px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes walkAcross { 0% { transform: translateX(-260px); opacity: 0; } 12% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes legSwing { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@keyframes armSwing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes wave { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes gesture { from { transform: rotate(0); } to { transform: rotate(-28deg); } }
+@keyframes nod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(4deg); } }
+@keyframes jump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+@keyframes droop { to { transform: rotate(8deg) translateY(4px); } }
+@keyframes reach { 0% { transform: rotate(0); } 50% { transform: rotate(-12deg); } 100% { transform: rotate(0); } }
+@keyframes tear { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+@keyframes flyArc { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(calc(var(--dx) * .5), -60px) rotate(-10deg); } 100% { transform: translate(var(--dx), 0); opacity: 1; } }
+@keyframes thoughtIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes stampX { from { opacity: 0; transform: scale(2.4); } to { opacity: 1; transform: none; } }
+@keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+@keyframes drift { from { transform: translateX(-20px); } to { transform: translateX(30px); } }
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes steam { 0% { transform: translateY(0); opacity: .7; } 100% { transform: translateY(-14px); opacity: 0; } }
+@keyframes bus { from { transform: translateX(-160px); } to { transform: translateX(680px); } }
+@keyframes glow { from { opacity: .8; } to { opacity: 1; } }
+@keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes tickRot { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cartoon * { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
