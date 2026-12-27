@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { buildScenes, firstLetters, PIC_TH, type Scene } from '@/lib/pictures';
+import { buildScenes, firstLetters, picturesFor, PIC_TH, type Scene } from '@/lib/pictures';
 import { shortThai, thai } from '@/lib/thai';
 import { translate } from '@/lib/lookup';
 import { stopSpeaking } from './Speak';
@@ -225,24 +225,7 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
               <span>{s.cue}</span>
               {s.cueTh && <b>{s.cueTh}</b>}
             </div>
-            <div className="clip-pics">
-              {s.pics.length ? (
-                s.pics.map((p, k) => {
-                  const on = true;
-                  return (
-                    <figure key={k} className={on ? 'on' : ''}>
-                      <span>{p.e}</span>
-                      <figcaption>
-                        <b>{p.word}</b>
-                        <small>{PIC_TH[p.e] ?? th[p.word.toLowerCase()]}</small>
-                      </figcaption>
-                    </figure>
-                  );
-                })
-              ) : (
-                <figure className="on"><span>{s.cue === '•' ? '💬' : s.cue}</span></figure>
-              )}
-            </div>
+            <Stage scene={s} th={th} />
             <p className={`clip-text${hide !== 'full' && !peek ? ' hidden' : ''}`} onClick={() => setPeek((v) => !v)}>
               {hide === 'full' || peek ? (
                 <Plain text={s.en} pics={s.pics} />
@@ -254,7 +237,7 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
             {!!s.keys.length && (
               <div className="clip-keys">
                 {s.keys.map((k) => (
-                  <span key={k}><b>{k}</b>{th[k] && <> = {th[k]}</>}</span>
+                  <span key={k}><b>{k}</b>{(() => { const e = picturesFor(k, 1)[0]?.e; const t = (e && PIC_TH[e]) || th[k]; return t ? <> = {t}</> : null; })()}</span>
                 ))}
               </div>
             )}
@@ -327,3 +310,45 @@ function Plain({ text, pics }: { text: string; pics: { i: number; word: string; 
     </>
   );
 }
+
+/** เวที 2D: ตัวละคร (ภาพ) เข้าฉากทีละตัว แล้วขยับตามความหมายของประโยค */
+function Stage({ scene, th }: { scene: Scene; th: Record<string, string> }) {
+  const pics = scene.pics.length ? scene.pics : [{ e: scene.cue === '•' ? '💬' : scene.cue, i: 0, word: '' }];
+  const act = scene.act;
+  const D = 0.55; // วินาทีระหว่างตัวละคร
+  return (
+    <div className={`stage act-${act}`}>
+      <div className="stage-verb" style={{ animationDelay: `${pics.length * D}s` }}>
+        {ACT_ICON[act]} {scene.verb}
+      </div>
+      <div className="stage-row">
+        {act === 'think' && <div className="bubble-cloud" />}
+        {pics.map((p, k) => (
+          <div key={k} className="stage-slot">
+            {k > 0 && (
+              <div className={`conn conn-${act}`} style={{ animationDelay: `${k * D - 0.2}s` }}>
+                {act === 'give' && <span className="fly" style={{ animationDelay: `${k * D}s` }}>{pics[k - 1].e}</span>}
+                {act === 'versus' && k === 1 ? <b>VS</b> : act === 'together' ? <b>＋</b> : <i />}
+              </div>
+            )}
+            <figure className={`actor a${k} last${k === pics.length - 1 ? '1' : '0'}`} style={{ animationDelay: `${k * D}s` }}>
+              <span className="body" style={{ animationDelay: `${k * D + 0.6}s` }}>{p.e}</span>
+              {scene.no.includes(k) && <span className="nope" style={{ animationDelay: `${k * D + 0.5}s` }}>✕</span>}
+              {act === 'grow' && k === pics.length - 1 && <span className="fx up" style={{ animationDelay: `${k * D + 0.5}s` }}>⬆️</span>}
+              {act === 'shrink' && k === pics.length - 1 && <span className="fx down" style={{ animationDelay: `${k * D + 0.5}s` }}>⬇️</span>}
+              {p.word && (
+                <figcaption>
+                  <b>{p.word}</b>
+                  <small>{PIC_TH[p.e] ?? th[p.word.toLowerCase()]}</small>
+                </figcaption>
+              )}
+            </figure>
+          </div>
+        ))}
+      </div>
+      <div className="ground" />
+    </div>
+  );
+}
+
+const ACT_ICON: Record<string, string> = { move: '🚶', give: '🎁', grow: '📈', shrink: '📉', versus: '⚖️', together: '🤝', think: '💭', link: '➡️' };

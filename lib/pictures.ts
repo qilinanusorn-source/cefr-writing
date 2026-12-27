@@ -72,7 +72,25 @@ const CUES: [RegExp, string, string][] = [
 ];
 
 export type Pic = { e: string; i: number; word: string };
-export type Scene = { en: string; para: number; label: string; cue: string; cueTh: string; pics: Pic[]; keys: string[] };
+/** ท่าทางของฉาก (เลือกจากกริยา/คำเชื่อมในประโยค) → ใช้เลือกแอนิเมชัน 2D */
+export type Act = 'move' | 'give' | 'grow' | 'shrink' | 'versus' | 'together' | 'think' | 'link';
+export type Scene = { en: string; para: number; label: string; cue: string; cueTh: string; pics: Pic[]; keys: string[]; act: Act; verb: string; no: number[] };
+
+const ACTS: [Act, RegExp, string][] = [
+  ['versus', /\b(however|although|but|while|whereas|instead|rather than|compared|than|on the other hand|even though)\b/i, 'เทียบ / มุมกลับ'],
+  ['together', /\b(together|teamwork|team|in groups?|with each other|cooperat\w*|collaborat\w*|share|join)\b/i, 'ร่วมกัน'],
+  ['move', /\b(travel\w*|go(es)?|went|walk\w*|move\w*|come|came|arrive\w*|a long way|journey|visit\w*)\b/i, 'เดินทาง / ไป'],
+  ['give', /\b(provide\w*|give\w*|gave|offer\w*|bring\w*|brought|send\w*|teach\w*|taught|feed\w*|support\w*|pa(?:y|ys|id)\b(?! attention))/i, 'ให้ / มอบ'],
+  ['shrink', /\b(reduce\w*|decrease\w*|less|lower\w*|prevent\w*|avoid\w*|stop\w*|lose|lost|waste\w*|cut)\b/i, 'ลดลง'],
+  ['grow', /\b(improve\w*|increase\w*|develop\w*|grow\w*|build\w*|boost\w*|better|gain\w*|achieve\w*|learn\w*|more|create\w*|valuable|benefit\w*)\b/i, 'เพิ่มขึ้น / ดีขึ้น'],
+  ['think', /\b(in my opinion|i (strongly )?(believe|think|feel)|personally|i prefer|i would|if i)\b/i, 'ความคิด'],
+];
+const NEG = /\b(not|no|never|without|empty|lack\w*|cannot|can't|don't|doesn't|isn't|aren't|hungry)\b/gi;
+
+function actOf(sentence: string): { act: Act; verb: string } {
+  for (const [act, re, th] of ACTS) if (re.test(sentence)) return { act, verb: th };
+  return { act: 'link', verb: 'นำไปสู่' };
+}
 
 const STOP = new Set('without through between really other others another always often usually something everyone everything people their the a an and or but of to in on at for with by from is are was were be been being it its this that these those they them their there we our us you your he she his her i my me as can could will would should may might must do does did not no so than then also very more most many much some any all each every such which who whom what when where why how have has had into about after before over under because while if only just'.split(' '));
 
@@ -132,6 +150,17 @@ export function buildScenes(paras: { en: string; th?: string }[]): Scene[] {
         cue: cue?.[1] ?? (si === 0 ? PARA_FALLBACK[Math.min(pi, 3)] : '•'),
         cueTh: cue?.[2] ?? '',
         pics,
+        ...actOf(sen),
+        // ภาพที่ตามหลังคำปฏิเสธ (not / without / empty …) → ขึ้นเครื่องหมาย ✕
+        no: (() => {
+          const out: number[] = [];
+          for (const m of sen.matchAll(NEG)) {
+            const at = m.index ?? 0;
+            const k = pics.findIndex((p) => p.i > at && p.i - at < 30);
+            if (k >= 0 && !out.includes(k)) out.push(k);
+          }
+          return out;
+        })(),
         keys: keywords(sen).filter((k) => !pics.some((p) => p.word.toLowerCase() === k)).slice(0, 2),
       });
     });
