@@ -1,0 +1,714 @@
+[
+ {
+  "id": "tech",
+  "icon": "📱",
+  "name": "เทคโนโลยี / ออนไลน์ / ดิจิทัล",
+  "th": "ทุกข้อที่ถามเรื่อง online, digital, screen, phone, device ใช้เหตุผลชุดเดียวกัน",
+  "tip": "เลือกฝั่ง \"เทคโนโลยี\" ทุกข้อ จำเหตุผลชุดเดียว แล้วเปลี่ยนแค่ประโยคเปิด + ตัวอย่าง",
+  "core": "{OPEN} The main reason is that it is more convenient and gives students quick access to information. For example, {EX}. Moreover, it helps people save time and learn more efficiently. However, {CAUTION}. Overall, I believe {END}.",
+  "slots": {
+   "OPEN": "ประโยคเปิด",
+   "EX": "ตัวอย่าง",
+   "CAUTION": "ข้อควรระวัง",
+   "END": "สรุป"
+  },
+  "items": [
+   {
+    "id": "sp-paper-digital",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer digital learning.",
+     "EX": "I can watch videos, search for new words, and keep all my notes on one tablet",
+     "CAUTION": "we should take short breaks to protect our eyes",
+     "END": "digital learning is the better choice for me"
+    }
+   },
+   {
+    "id": "sp-notes",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer taking notes online in class.",
+     "EX": "I can type quickly, add pictures from the slides, and find any note in seconds",
+     "CAUTION": "writing on paper can still help me remember key words",
+     "END": "online notes are the better choice for me"
+    }
+   },
+   {
+    "id": "sp-screen-book",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer reading on a screen.",
+     "EX": "I can carry hundreds of e-books on my phone and look up difficult words instantly",
+     "CAUTION": "printed books are easier on the eyes for long reading",
+     "END": "reading on a screen suits my busy life"
+    }
+   },
+   {
+    "id": "sp-online-classroom",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer studying online.",
+     "EX": "I can replay recorded lessons and study at my own pace from home",
+     "CAUTION": "I still need to stay disciplined and avoid distractions",
+     "END": "online learning is the better choice for me"
+    }
+   },
+   {
+    "id": "prep-online-traditional",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer online learning.",
+     "EX": "students can join live classes from anywhere and watch the recordings again later",
+     "CAUTION": "we still need some face-to-face time with teachers and friends",
+     "END": "online learning fits modern life better"
+    }
+   },
+   {
+    "id": "prep-tech-class",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer a technology-based class.",
+     "EX": "teachers can use videos, quizzes, and online games to explain difficult topics",
+     "CAUTION": "technology should support teachers, not replace them",
+     "END": "technology-based classes are more effective"
+    }
+   },
+   {
+    "id": "prep-tech-benefits",
+    "fill": {
+     "OPEN": "I think technology is extremely valuable in education.",
+     "EX": "students can watch online lessons and use learning apps anytime",
+     "CAUTION": "students need clear rules so they do not get distracted",
+     "END": "technology makes learning better for everyone"
+    }
+   },
+   {
+    "id": "prep-tech-education",
+    "fill": {
+     "OPEN": "In my opinion, technology should be used in education.",
+     "EX": "students can search for information and join online classes easily",
+     "CAUTION": "it should be used in moderation",
+     "END": "technology should be part of every classroom"
+    }
+   },
+   {
+    "id": "prep-smartphones",
+    "fill": {
+     "OPEN": "In my opinion, schools should allow students to bring smartphones.",
+     "EX": "students can use dictionary apps and contact their parents in an emergency",
+     "CAUTION": "schools need clear rules about when phones can be used",
+     "END": "smartphones can be useful tools at school"
+    }
+   },
+   {
+    "id": "prep-own-devices",
+    "fill": {
+     "OPEN": "In my opinion, students should be allowed to bring their own devices to school.",
+     "EX": "they can do research, take notes, and use online resources during class",
+     "CAUTION": "teachers should make sure the devices are used responsibly",
+     "END": "personal devices can really support learning"
+    }
+   }
+  ]
+ },
+ {
+  "id": "group",
+  "icon": "👥",
+  "name": "ทำกับคนอื่น / เป็นกลุ่ม",
+  "th": "ถามว่า \"คนเดียว หรือ กับคนอื่น\" → ตอบ \"กับคนอื่น\" ด้วยเหตุผลเดียวกันได้ทุกข้อ",
+  "tip": "แกนจำ: share ideas → different strengths → communication → better results",
+  "core": "{OPEN} The main reason is that working with other people is faster and more effective, because everyone brings different ideas and strengths. For example, {EX}. It also helps me improve my communication and teamwork skills. However, {CAUTION}. Overall, I believe {END}.",
+  "slots": {
+   "OPEN": "ประโยคเปิด",
+   "EX": "ตัวอย่าง",
+   "CAUTION": "ข้อควรระวัง",
+   "END": "สรุป"
+  },
+  "items": [
+   {
+    "id": "sp-solo-group",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer doing activities in a group.",
+     "EX": "when my friends and I prepare a class presentation, everyone adds something useful",
+     "CAUTION": "I sometimes enjoy quiet activities alone, like reading",
+     "END": "doing things in a group is more fun and useful"
+    }
+   },
+   {
+    "id": "prep-study-group",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer studying in a group.",
+     "EX": "when I do not understand a math problem, my friends can explain it in a simple way",
+     "CAUTION": "the group should stay focused and not just chat",
+     "END": "group study helps me learn faster"
+    }
+   },
+   {
+    "id": "prep-work-group",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer group work.",
+     "EX": "in a science project, one person can do research while another designs the slides",
+     "CAUTION": "every member must do their fair share",
+     "END": "group work leads to better results"
+    }
+   },
+   {
+    "id": "prep-work-group-2",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer group work.",
+     "EX": "during our school sports day, we divided the tasks and finished everything on time",
+     "CAUTION": "we need a clear plan so nobody feels left out",
+     "END": "working as a team is the better choice"
+    }
+   },
+   {
+    "id": "prep-group-projects",
+    "fill": {
+     "OPEN": "In my opinion, schools should require students to do group projects.",
+     "EX": "students learn how to plan, divide tasks, and solve problems together",
+     "CAUTION": "teachers should check that everyone takes part",
+     "END": "group projects prepare students for real jobs"
+    }
+   },
+   {
+    "id": "sp-lost-item",
+    "fill": {
+     "OPEN": "If I lost something, I'd prefer to ask someone else to help me find it.",
+     "EX": "a friend might remember where I put my keys or notice something I missed",
+     "CAUTION": "I would first check the obvious places by myself",
+     "END": "asking for help saves time and stress"
+    }
+   }
+  ]
+ },
+ {
+  "id": "relax",
+  "icon": "🏃",
+  "name": "สุขภาพ / ผ่อนคลาย / กิจกรรม",
+  "th": "กีฬา ดนตรี ต้นไม้ ออกไปข้างนอก งานอดิเรก → ใช้เหตุผล \"สุขภาพดี + ลดเครียด\" ได้หมด",
+  "tip": "แกนจำ: stay healthy → reduce stress → energy → make friends",
+  "core": "{OPEN} The main reason is that it helps people stay healthy and reduce stress after a long day of studying. For example, {EX}. It also gives us a chance to {EXTRA}. Overall, I believe {END}.",
+  "slots": {
+   "OPEN": "ประโยคเปิด",
+   "EX": "ตัวอย่าง",
+   "EXTRA": "ประโยชน์เพิ่ม",
+   "END": "สรุป"
+  },
+  "items": [
+   {
+    "id": "sp-crafts-sports",
+    "fill": {
+     "OPEN": "If I had to choose, I'd rather play sports in the afternoon.",
+     "EX": "playing basketball for an hour makes me feel fresh and full of energy",
+     "EXTRA": "make new friends and learn teamwork",
+     "END": "sports are the best way to spend the afternoon"
+    }
+   },
+   {
+    "id": "sp-book-sport",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer playing sports.",
+     "EX": "after jogging in the park, I sleep better and focus more in class",
+     "EXTRA": "spend time outdoors with friends",
+     "END": "sports are good for both the body and the mind"
+    }
+   },
+   {
+    "id": "sp-pe",
+    "fill": {
+     "OPEN": "In my opinion, physical education should be part of the school curriculum.",
+     "EX": "students who exercise regularly usually concentrate better in class",
+     "EXTRA": "build healthy habits that last for life",
+     "END": "PE is an essential subject"
+    }
+   },
+   {
+    "id": "prep-pe",
+    "fill": {
+     "OPEN": "In my opinion, physical education should be compulsory.",
+     "EX": "a short football game during PE can help students relax before their next class",
+     "EXTRA": "learn teamwork and fair play",
+     "END": "PE is an important part of a balanced education"
+    }
+   },
+   {
+    "id": "sp-budget-sports-arts",
+    "fill": {
+     "OPEN": "In my opinion, the school should spend the extra money on sports.",
+     "EX": "new sports equipment would encourage more students to exercise after school",
+     "EXTRA": "work as a team and build confidence",
+     "END": "investing in sports benefits the whole school"
+    }
+   },
+   {
+    "id": "prep-draw-music",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer to play a musical instrument.",
+     "EX": "playing the guitar for a few minutes always calms me down",
+     "EXTRA": "express our feelings and be creative",
+     "END": "music is a great way to relax"
+    }
+   },
+   {
+    "id": "sp-trees-flowers",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer a place with trees.",
+     "EX": "sitting under big trees in the park keeps me cool and calm",
+     "EXTRA": "breathe fresh air and enjoy nature",
+     "END": "a place with trees is perfect for relaxing"
+    }
+   },
+   {
+    "id": "sp-weekend-home-out",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer to go out on weekends.",
+     "EX": "riding my bike around the city makes me feel refreshed",
+     "EXTRA": "meet friends and try new things",
+     "END": "going out makes my weekends more enjoyable"
+    }
+   },
+   {
+    "id": "sp-extracurricular",
+    "fill": {
+     "OPEN": "I would recommend joining a sports club.",
+     "EX": "students in the football club train together twice a week and feel less stressed",
+     "EXTRA": "make friends and learn discipline",
+     "END": "a sports club is a great choice for students"
+    }
+   },
+   {
+    "id": "sp-free-time",
+    "fill": {
+     "OPEN": "In my free time, I usually play badminton and listen to music.",
+     "EX": "playing badminton with my brother every evening makes me feel relaxed",
+     "EXTRA": "spend quality time with family",
+     "END": "these activities keep me happy and healthy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "time",
+  "icon": "⏰",
+  "name": "เวลา / ช่วงพัก / ตารางเวลา",
+  "th": "ถามเรื่องพักยาว-สั้น เช้า-สาย วันหยุด การบ้าน การวางแผน → เหตุผล \"จัดการเวลาดี + มีสมาธิ\"",
+  "tip": "แกนจำ: manage time → stay focused → less stress → more productive",
+  "core": "{OPEN} The main reason is that it helps me manage my time better and stay focused. For example, {EX}. Moreover, {EXTRA}. Overall, I think {END}.",
+  "slots": {
+   "OPEN": "ประโยคเปิด",
+   "EX": "ตัวอย่าง",
+   "EXTRA": "ข้อดีเพิ่ม",
+   "END": "สรุป"
+  },
+  "items": [
+   {
+    "id": "sp-long-break",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer several short breaks during the day.",
+     "EX": "a ten-minute break after each class lets me rest my eyes and get ready for the next lesson",
+     "EXTRA": "I do not feel tired or sleepy in the afternoon",
+     "END": "short breaks are better for learning"
+    }
+   },
+   {
+    "id": "prep-break",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer a short break between classes.",
+     "EX": "a short break gives me enough time to drink some water and review my notes",
+     "EXTRA": "the school day does not finish too late",
+     "END": "short breaks keep students focused"
+    }
+   },
+   {
+    "id": "sp-school-early-late",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer to start and finish school early.",
+     "EX": "if school ends at two o'clock, I have the whole afternoon for homework and sports",
+     "EXTRA": "my brain is usually fresh in the morning",
+     "END": "an early schedule is more productive"
+    }
+   },
+   {
+    "id": "sp-holidays",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer short holidays.",
+     "EX": "a one-week trip lets me relax without forgetting what I learned at school",
+     "EXTRA": "short holidays are cheaper and easier to plan",
+     "END": "short holidays are the better choice"
+    }
+   },
+   {
+    "id": "sp-shopping-trips",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer to do all my shopping in one trip.",
+     "EX": "I write a shopping list and buy everything at the supermarket on Saturday morning",
+     "EXTRA": "it saves money on transportation",
+     "END": "one shopping trip is more efficient"
+    }
+   },
+   {
+    "id": "prep-time-management",
+    "fill": {
+     "OPEN": "Personally, I believe time management is very important for students.",
+     "EX": "when I plan my week, I can finish my homework and still have time for sports",
+     "EXTRA": "it reduces stress before exams",
+     "END": "good time management leads to success"
+    }
+   },
+   {
+    "id": "prep-homework",
+    "fill": {
+     "OPEN": "In my opinion, students should not have homework every day.",
+     "EX": "with fewer assignments, students can rest, read, or join activities they enjoy",
+     "EXTRA": "teachers can focus on quality rather than quantity",
+     "END": "a balanced amount of homework works best"
+    }
+   },
+   {
+    "id": "sp-afternoon",
+    "fill": {
+     "OPEN": "This afternoon, I'm going to finish my homework and then go to the gym.",
+     "EX": "I plan to study English for an hour first, so I can relax later without worrying",
+     "EXTRA": "I will have dinner with my family in the evening",
+     "END": "it will be a busy but balanced afternoon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "experience",
+  "icon": "🔍",
+  "name": "เรียนรู้ได้ดีกว่า (ห้องเล็ก / ลงมือทำ / ของจริง)",
+  "th": "ห้องเล็ก มหาลัยเล็ก นอกห้องเรียน ลงมือทำ พิพิธภัณฑ์ → เหตุผล \"ได้รับความใส่ใจ + ประสบการณ์จริง\"",
+  "tip": "แกนจำ: individual attention → real experience → interesting → memorable",
+  "core": "{OPEN} The main reason is that students learn better when they get more attention and real experiences. For example, {EX}. It also makes learning more interesting and easier to remember. Overall, I believe {END}.",
+  "slots": {
+   "OPEN": "ประโยคเปิด",
+   "EX": "ตัวอย่าง",
+   "END": "สรุป"
+  },
+  "items": [
+   {
+    "id": "prep-class-size",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer a small class.",
+     "EX": "in a class of fifteen students, the teacher can answer everyone's questions and give quick feedback",
+     "END": "small classes are more effective"
+    }
+   },
+   {
+    "id": "prep-university",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer a small university.",
+     "EX": "professors can remember my name, give me personal advice, and help me when I struggle",
+     "END": "a small university offers a more supportive environment"
+    }
+   },
+   {
+    "id": "prep-outdoor",
+    "fill": {
+     "OPEN": "In my opinion, schools should invest more in outdoor learning.",
+     "EX": "students can study plants in a school garden instead of only reading about them in a textbook",
+     "END": "outdoor learning is worth the investment"
+    }
+   },
+   {
+    "id": "prep-hands-on",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer doing a hands-on project.",
+     "EX": "building a simple robot in class taught me more than reading a whole chapter",
+     "END": "learning by doing is the best way to learn"
+    }
+   },
+   {
+    "id": "sp-history-class",
+    "fill": {
+     "OPEN": "I think history classes can be made more interesting with real experiences.",
+     "EX": "teachers can take students to museums or ask them to act out important historical events",
+     "END": "history should be fun, not just memorizing dates"
+    }
+   },
+   {
+    "id": "sp-museum",
+    "fill": {
+     "OPEN": "Yes, I really like visiting museums.",
+     "EX": "at the science museum, I could touch real fossils and try fun experiments with my friends",
+     "END": "museums are a great place to learn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lifeskill",
+  "icon": "🎓",
+  "name": "วิชาที่ควรเรียน / ทักษะชีวิต",
+  "th": "\"ควรสอน / ควรเรียน…ไหม\" → ตอบ \"ควร\" ด้วยประโยคทองเดียวกัน",
+  "tip": "ประโยคทอง: Education should prepare students not only for exams but also for real life.",
+  "core": "{OPEN} The main reason is that education should prepare people not only for exams but also for real life. For example, {EX}. Moreover, these skills can create more opportunities in the future. Overall, I believe {END}.",
+  "slots": {
+   "OPEN": "ประโยคเปิด",
+   "EX": "ตัวอย่าง",
+   "END": "สรุป"
+  },
+  "items": [
+   {
+    "id": "sp-money-school",
+    "fill": {
+     "OPEN": "In my opinion, schools should teach students how to manage money.",
+     "EX": "students can learn how to make a budget, save money every month, and avoid debt",
+     "END": "money management is an essential life skill"
+    }
+   },
+   {
+    "id": "prep-cooking-class",
+    "fill": {
+     "OPEN": "In my opinion, students should take cooking classes at school.",
+     "EX": "knowing how to cook healthy meals helps students become more independent",
+     "END": "cooking classes are very useful"
+    }
+   },
+   {
+    "id": "prep-elective",
+    "fill": {
+     "OPEN": "If I could teach an elective, I would teach digital skills.",
+     "EX": "students could learn how to make presentations, edit videos, and use AI tools safely",
+     "END": "digital skills will help students in any career"
+    }
+   },
+   {
+    "id": "prep-languages",
+    "fill": {
+     "OPEN": "In my opinion, children should learn two or more languages from an early age.",
+     "EX": "young children can pick up correct pronunciation much more easily than adults",
+     "END": "learning languages early is a great advantage"
+    }
+   },
+   {
+    "id": "sp-older-adults",
+    "fill": {
+     "OPEN": "In my opinion, older adults should continue learning new things.",
+     "EX": "my grandmother learned to use video calls, so now she can talk with us every day",
+     "END": "it is never too late to learn"
+    }
+   },
+   {
+    "id": "sp-education-success",
+    "fill": {
+     "OPEN": "Yes, I strongly believe that education is important for success.",
+     "EX": "a good education teaches us how to think clearly, solve problems, and communicate well",
+     "END": "education is the key to a better future"
+    }
+   },
+   {
+    "id": "prep-choose-courses",
+    "fill": {
+     "OPEN": "In my opinion, students should be allowed to choose some of their own courses.",
+     "EX": "a student who loves technology can take coding classes to prepare for a future career",
+     "END": "choosing courses makes students more motivated"
+    }
+   },
+   {
+    "id": "prep-subjects",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer to study a wide variety of subjects.",
+     "EX": "learning both science and art helps students discover what they are really good at",
+     "END": "a variety of subjects gives students more choices"
+    }
+   }
+  ]
+ },
+ {
+  "id": "personal",
+  "icon": "⭐",
+  "name": "เรื่องส่วนตัว (คน / ของ / เพลง / หนัง / สถานที่)",
+  "th": "ถามของชอบ คนที่ชื่นชม ของติดตัว → ใช้โครง Personal ชุดเดียว เปลี่ยนแค่ \"สิ่งนั้นคืออะไร + ทำไม\"",
+  "tip": "โครง: My favorite … is … → I really like it because … → For example … → It also … → Overall …",
+  "core": "{OPEN} I really like {IT} because {R}. For example, {EX}. {EXTRA} Overall, {END}.",
+  "slots": {
+   "OPEN": "ประโยคเปิด",
+   "IT": "สิ่งนั้น",
+   "R": "เหตุผล",
+   "EX": "ตัวอย่าง",
+   "EXTRA": "ประโยคเพิ่ม",
+   "END": "สรุป"
+  },
+  "items": [
+   {
+    "id": "sp-favorite-game",
+    "fill": {
+     "OPEN": "My favorite game is chess.",
+     "IT": "it",
+     "R": "it makes me think carefully and plan ahead",
+     "EX": "when I play with my father, I have to guess his next move",
+     "EXTRA": "It also teaches me to be patient and calm.",
+     "END": "chess is fun and good for my brain"
+    }
+   },
+   {
+    "id": "sp-role-model",
+    "fill": {
+     "OPEN": "My role model is my mother.",
+     "IT": "her",
+     "R": "she is hardworking, kind, and never gives up",
+     "EX": "she works all day but still helps me with my homework at night",
+     "EXTRA": "She also inspires me to take responsibility for my actions.",
+     "END": "she is the person I want to be like"
+    }
+   },
+   {
+    "id": "sp-inspirational",
+    "fill": {
+     "OPEN": "A person who inspires me is my English teacher.",
+     "IT": "her",
+     "R": "she makes difficult lessons easy and fun",
+     "EX": "she uses songs and games to help us remember new words",
+     "EXTRA": "She also encourages us to speak without fear of making mistakes.",
+     "END": "she is the reason I love English"
+    }
+   },
+   {
+    "id": "prep-song",
+    "fill": {
+     "OPEN": "One of my favorite songs is \"Perfect\" by Ed Sheeran.",
+     "IT": "it",
+     "R": "it has a beautiful melody and a meaningful message",
+     "EX": "I listen to it when I feel tired, and it helps me relax",
+     "EXTRA": "It also reminds me of happy moments with my family.",
+     "END": "it is a song I never get bored of"
+    }
+   },
+   {
+    "id": "prep-movie",
+    "fill": {
+     "OPEN": "One of my favorite movies is Harry Potter.",
+     "IT": "it",
+     "R": "the story is exciting and full of imagination",
+     "EX": "I love the scenes where Harry and his friends work together to solve problems",
+     "EXTRA": "It also teaches the value of friendship and courage.",
+     "END": "it is a movie I can watch again and again"
+    }
+   },
+   {
+    "id": "sp-picture-wall",
+    "fill": {
+     "OPEN": "If I could hang one picture on my wall, it would be a photo of my family at the beach.",
+     "IT": "it",
+     "R": "it reminds me of a happy time together",
+     "EX": "whenever I feel stressed, I can look at it and smile",
+     "EXTRA": "It also motivates me to work hard for the people I love.",
+     "END": "it would make my room feel warm and special"
+    }
+   },
+   {
+    "id": "sp-take-out",
+    "fill": {
+     "OPEN": "One thing I always take with me is my phone.",
+     "IT": "it",
+     "R": "it is useful in many situations",
+     "EX": "I can use maps, pay for things, and call my parents in an emergency",
+     "EXTRA": "It also lets me listen to music on the bus.",
+     "END": "I cannot leave home without it"
+    }
+   },
+   {
+    "id": "sp-bag-feature",
+    "fill": {
+     "OPEN": "If I bought a new bag, I would want it to be waterproof.",
+     "IT": "this feature",
+     "R": "it can protect my books and my laptop",
+     "EX": "during the rainy season, it often rains suddenly on my way to school",
+     "EXTRA": "It also makes the bag easy to clean.",
+     "END": "a waterproof bag is a smart choice"
+    }
+   },
+   {
+    "id": "sp-gift-meaningful",
+    "fill": {
+     "OPEN": "If I had to choose, I'd rather give someone a meaningful gift.",
+     "IT": "meaningful gifts",
+     "R": "they show that I really care about the person",
+     "EX": "last year I made a photo album for my best friend, and she almost cried",
+     "EXTRA": "They also do not need to cost a lot of money.",
+     "END": "the thought behind a gift matters most"
+    }
+   },
+   {
+    "id": "sp-place-to-live",
+    "fill": {
+     "OPEN": "I would recommend Chiang Mai to someone who is looking for a place to live.",
+     "IT": "this city",
+     "R": "it is peaceful, friendly, and not too expensive",
+     "EX": "you can enjoy fresh air in the mountains and delicious local food",
+     "EXTRA": "It also has good hospitals and universities.",
+     "END": "Chiang Mai is a wonderful place to live"
+    }
+   },
+   {
+    "id": "sp-outing-friends",
+    "fill": {
+     "OPEN": "When I go out with my friends, I like to eat at a café and watch movies.",
+     "IT": "these activities",
+     "R": "they help us relax and talk about our lives",
+     "EX": "last Saturday, we tried a new dessert café near our school",
+     "EXTRA": "They also help us become closer friends.",
+     "END": "spending time with friends makes me happy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "practical",
+  "icon": "🛠️",
+  "name": "ทางเลือกที่ใช้ได้จริง / แก้ปัญหา",
+  "th": "สถานการณ์ให้เลือกหรือแก้ปัญหา → เหตุผล \"เป็นทางเลือกที่ใช้ได้จริงที่สุด\"",
+  "tip": "แกนจำ: practical → save money/time → responsible → good habit",
+  "core": "{OPEN} The main reason is that it is the most practical and sensible choice. For example, {EX}. It also helps people {EXTRA}. Overall, I believe {END}.",
+  "slots": {
+   "OPEN": "ประโยคเปิด",
+   "EX": "ตัวอย่าง",
+   "EXTRA": "ประโยชน์เพิ่ม",
+   "END": "สรุป"
+  },
+  "items": [
+   {
+    "id": "prep-fix-replace",
+    "fill": {
+     "OPEN": "If an item breaks, I'd prefer to fix it.",
+     "EX": "when my headphones stopped working, a small repair made them work like new",
+     "EXTRA": "save money and reduce waste",
+     "END": "fixing things is smarter than replacing them"
+    }
+   },
+   {
+    "id": "sp-place-closed",
+    "fill": {
+     "OPEN": "If the place I wanted to visit was closed, I would find another place nearby.",
+     "EX": "if a museum was closed, I could visit a park or a café in the same area",
+     "EXTRA": "make the most of their day",
+     "END": "having a backup plan is always a good idea"
+    }
+   },
+   {
+    "id": "prep-strict-flexible",
+    "fill": {
+     "OPEN": "If I had to choose, I'd prefer flexible rules.",
+     "EX": "if students can choose how to finish a project, they often become more creative",
+     "EXTRA": "become more independent and responsible",
+     "END": "flexible rules work best when students act responsibly"
+    }
+   },
+   {
+    "id": "prep-guide-children",
+    "fill": {
+     "OPEN": "In my opinion, parents should guide their children but also let them learn from small mistakes.",
+     "EX": "if a child forgets their homework once, they will remember it next time",
+     "EXTRA": "build confidence and problem-solving skills",
+     "END": "a balance of guidance and freedom is the best approach"
+    }
+   },
+   {
+    "id": "sp-share-meal",
+    "fill": {
+     "OPEN": "If I had to choose, I'd choose a dish my friend has never tried.",
+     "EX": "I once ordered Thai green curry for a friend from Japan, and she loved it",
+     "EXTRA": "share their culture and create great memories",
+     "END": "trying new food together makes a meal more fun"
+    }
+   }
+  ]
+ }
+]

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { signRanges } from './Sign';
 import { createPortal } from 'react-dom';
 import { buildScenes, firstLetters, picturesFor, PIC_TH, type Scene } from '@/lib/pictures';
 import { shortThai, thai } from '@/lib/thai';
@@ -314,6 +315,7 @@ function Player({ paras, title, onClose }: { paras: Props['paras']; title?: stri
 /** ประโยคเต็ม คำที่มีภาพขีดเส้นใต้ + ภาพเล็กกำกับ */
 function Plain({ text, pics }: { text: string; pics: { i: number; word: string; e: string }[] }) {
   const parts = text.split(/(\s+)/);
+  const sr = signRanges(text);
   let pos = 0;
   return (
     <>
@@ -322,10 +324,12 @@ function Plain({ text, pics }: { text: string; pics: { i: number; word: string; 
         const st = text.indexOf(w, pos);
         pos = st + w.length;
         const pic = pics.find((p) => p.i === st);
+        const sign = sr.some(([a, b]) => st >= a && st < b);
+        const body = sign ? <strong className="sign">{w}</strong> : w;
         return pic ? (
-          <span key={k} className="pic"><sup>{pic.e}</sup>{w}</span>
+          <span key={k} className="pic"><sup>{pic.e}</sup>{body}</span>
         ) : (
-          <span key={k}>{w}</span>
+          <span key={k}>{body}</span>
         );
       })}
     </>

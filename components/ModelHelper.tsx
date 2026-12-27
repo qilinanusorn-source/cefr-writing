@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Sign from './Sign';
 import type { ModelAnswer } from '@/lib/models';
 import SpeakButton from './Speak';
 import MemoryClip from './MemoryClip';
@@ -54,7 +55,7 @@ export default function ModelHelper({ model, isUniversal, paragraphs, examMode, 
           <p className="helper-th">🇹🇭 {p.th}</p>
           {showEn ? (
             <>
-              <p className="helper-en">{p.en}</p>
+              <p className="helper-en"><Sign text={p.en} /></p>
               <div className="speak-row">
                 <SpeakButton text={p.en} />
                 <SpeakButton text={p.en} label="ช้า ๆ" slow />
@@ -85,7 +86,7 @@ export default function ModelHelper({ model, isUniversal, paragraphs, examMode, 
           {model.paras.map((x, i) => (
             <div key={i} style={{ marginBottom: 10 }}>
               <p className="helper-th">{i + 1}. {x.th}</p>
-              <p className="helper-en">{x.en}</p>
+              <p className="helper-en"><Sign text={x.en} /></p>
             </div>
           ))}
           <div className="speak-row" style={{ marginBottom: 8 }}>

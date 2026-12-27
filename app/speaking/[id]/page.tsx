@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import SpeakingPractice from '@/components/SpeakingPractice';
 import TopBar from '@/components/TopBar';
 import { ALL as speaking } from '@/lib/speaking';
+import { familyOf } from '@/lib/families';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -19,7 +20,7 @@ export default async function SpeakingPage({ params }: { params: Promise<{ id: s
     <>
       <TopBar back="/speaking" backLabel="คำถาม" />
       <main className="wrap">
-        <SpeakingPractice item={item} />
+        <SpeakingPractice item={item} family={familyOf(item.id)} />
         <p style={{ marginTop: 14 }}>
           <Link href={`/speaking/${next.id}`} prefetch={false} className="btn ghost" style={{ width: '100%', textDecoration: 'none' }}>
             ข้อถัดไป →

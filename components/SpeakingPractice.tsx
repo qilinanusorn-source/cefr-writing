@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Sign from './Sign';
 import MemoryClip from './MemoryClip';
 import SpeakButton, { stopSpeaking } from './Speak';
 
@@ -26,11 +27,6 @@ const STEPS = [
   { k: 'For example,…', th: 'ยกตัวอย่าง 1 ตัวอย่าง' },
   { k: 'I strongly believe that…', th: 'สรุป เน้นย้ำคำตอบแรก + ใจความสั้น ๆ' },
 ];
-const MARKS = ['In my opinion,', 'The main reason is that', 'For example,', 'I strongly believe that'];
-const PREP_MARKS = [
-  "If I had to choose,", 'Personally,', 'The main reason is that', 'First,', 'Moreover,', 'It also', 'For example,',
-  'However,', 'Although', 'Overall,', 'I think', 'I believe', 'I prefer', 'My favorite',
-];
 const PREP_STEPS = [
   { k: 'Choice', th: 'เลือก / บอกจุดยืน ด้วยประโยคเปิดที่ตรงแบบคำถาม' },
   { k: 'Reason', th: 'The main reason is that… / It helps… / It allows…' },
@@ -43,19 +39,12 @@ type Phase = 'idle' | 'think' | 'answer' | 'done';
 
 const countWords = (t: string) => (t.match(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g) ?? []).length;
 
-function Highlight({ text, marks = MARKS }: { text: string; marks?: string[] }) {
-  const MARKS = marks;
-  const re = new RegExp(`(${MARKS.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
-  return (
-    <>
-      {text.split(re).map((part, i) => (MARKS.includes(part) ? <mark key={i}>{part}</mark> : <span key={i}>{part}</span>))}
-    </>
-  );
-}
 
 type Rec = { stop: () => void };
 
-export default function SpeakingPractice({ item }: { item: SpeakItem }) {
+export type FamilyLink = { id: string; icon: string; name: string; siblings: { id: string; q: string }[] } | null;
+
+export default function SpeakingPractice({ item, family = null }: { item: SpeakItem; family?: FamilyLink }) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [left, setLeft] = useState(THINK);
   const [showAnswer, setShowAnswer] = useState(false);
@@ -288,12 +277,26 @@ export default function SpeakingPractice({ item }: { item: SpeakItem }) {
         </div>
         {showAnswer ? (
           <>
-            <p className="helper-en answer-text"><Highlight text={item.answer} marks={prep ? PREP_MARKS : MARKS} /></p>
+            <p className="helper-en answer-text"><Sign text={item.answer} /></p>
             <div className="speak-row" style={{ marginBottom: 12 }}>
               <SpeakButton text={item.answer} label="ฟัง" />
               <SpeakButton text={item.answer} label="ช้า ๆ" slow />
               <MemoryClip paras={[{ en: item.answer }]} title={item.q} label="🎬 คลิปช่วยจำ" className="btn small" />
             </div>
+            {family && (
+              <div className="fam-link">
+                <div>
+                  ♻️ <b>คำตอบนี้ใช้โครงเดียวกับอีก {family.siblings.length} ข้อ</b>
+                  <span className="muted"> · ชุด {family.icon} {family.name}</span>
+                </div>
+                <ul>
+                  {family.siblings.slice(0, 4).map((s) => (
+                    <li key={s.id}><a href={`/speaking/${s.id}`}>{s.q}</a></li>
+                  ))}
+                </ul>
+                <a className="btn small" href={`/speaking/families#fam-${family.id}:${item.id}`}>ดูว่าเปลี่ยนคำตรงไหน →</a>
+              </div>
+            )}
             {item.answerTh && (
               <details className="answer-th">
                 <summary>คำแปลภาษาไทย</summary>

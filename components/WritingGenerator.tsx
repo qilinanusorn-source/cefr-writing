@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Sign from './Sign';
 import MemoryClip from './MemoryClip';
 import Editor from './Editor';
 import SpeakButton from './Speak';
@@ -56,7 +57,7 @@ export default function WritingGenerator() {
           {model.paras.map((p, i) => (
             <div key={i} className="tpl-pair">
               <p className="helper-th">{i + 1}. {p.th}</p>
-              <p className="helper-en" style={{ margin: '4px 0 6px' }}>{p.en}</p>
+              <p className="helper-en" style={{ margin: '4px 0 6px' }}><Sign text={p.en} /></p>
             </div>
           ))}
           <div className="speak-row">

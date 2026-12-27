@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Sign from './Sign';
 import { getLevel } from '@/lib/levels';
 import type { ModelAnswer } from '@/lib/models';
 import type { Prompt } from '@/lib/prompts';
@@ -44,9 +45,9 @@ export default function TemplateExample({ items, template }: Props) {
         <div key={k} className="tpl-pair">
           <div className="tpl-frame">
             <b>แม่แบบ {k + 1} · {template[k]?.th}</b>
-            <div>{template[k]?.en}</div>
+            <div><Sign text={template[k]?.en ?? ''} /></div>
           </div>
-          <p className="helper-en" style={{ margin: '8px 0 4px' }}>{p.en}</p>
+          <p className="helper-en" style={{ margin: '8px 0 4px' }}><Sign text={p.en} /></p>
           <p className="helper-th">🇹🇭 {p.th}</p>
           <div className="speak-row">
             <SpeakButton text={p.en} />

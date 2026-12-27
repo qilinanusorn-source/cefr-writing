@@ -1,4 +1,5 @@
 import SpeakButton from '@/components/Speak';
+import Sign from '@/components/Sign';
 import TemplateExample from '@/components/TemplateExample';
 import TopBar from '@/components/TopBar';
 import { getModel, hasModel, UNIVERSAL } from '@/lib/models';
@@ -57,7 +58,7 @@ function Lines({ items }: { items: Line[] }) {
     <div className="list">
       {items.map((r) => (
         <div key={r.en} className="card" style={{ padding: '12px 14px' }}>
-          <div className="helper-en" style={{ margin: 0 }}>{r.en}</div>
+          <div className="helper-en" style={{ margin: 0 }}><Sign text={r.en} /></div>
           <div className="helper-th" style={{ margin: '4px 0 6px' }}>🇹🇭 {r.th}</div>
           <div className="speak-row">
             <SpeakButton text={r.en} />
