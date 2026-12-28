@@ -19,7 +19,7 @@ const AUTO_KEY = 'hover-tr-sentence';
 const SENTENCE_DWELL_MS = 600;
 
 // ไม่แปลในช่องพิมพ์/ปุ่ม/เมนู (ช่องเขียนเรียงความมีระบบคลิกแปลของตัวเองอยู่แล้ว)
-const EXCLUDE = 'textarea, input, select, button, [contenteditable="true"], .no-tr, .tr-tip, .topbar, .suggest, .sheet-foot';
+const EXCLUDE = 'textarea, input, select, button, [contenteditable="true"], .no-tr, .tr-tip, .tr-modal, .topbar, .suggest, .sheet-foot';
 const BLOCK = 'p, li, td, th, h1, h2, h3, summary, blockquote, label, .drill-target, .sug-main, div';
 const isW = (c?: string) => !!c && /[A-Za-z'’-]/.test(c);
 
@@ -165,7 +165,10 @@ export default function HoverTranslate() {
     const overTip = (t: EventTarget | null) => !!(t instanceof Node && tipRef.current?.contains(t));
 
     // คอม: ชี้ค้าง ~0.3 วินาที
+    const isModal = () => !!tipRef.current?.classList.contains('tr-modal');
     const onMove = (e: PointerEvent) => {
+      // เปิดหน้าต่างคำแปลเต็มอยู่ → เมาส์/นิ้วขยับไม่ทำให้ปิดเอง (ปิดด้วยปุ่ม "ปิด" หรือแตะพื้นหลัง)
+      if (isModal()) return;
       if (e.pointerType !== 'mouse' || Date.now() - lastTouch.current < 800) return;
       if (overTip(e.target)) {
         // เมาส์เข้ามาในกล่องคำแปลแล้ว → ยกเลิกการเปลี่ยนคำที่ค้างอยู่ (กันกล่องเปลี่ยนระหว่างเลื่อนเมาส์มากด)
@@ -176,7 +179,7 @@ export default function HoverTranslate() {
       if (timer.current) clearTimeout(timer.current);
       const { clientX: x, clientY: y } = e;
       timer.current = setTimeout(() => {
-        if (window.getSelection()?.toString().trim()) return;
+        if (isModal() || window.getSelection()?.toString().trim()) return;
         const w = wordAt(x, y, false);
         if (w) {
           if (hideTimer.current) clearTimeout(hideTimer.current);
@@ -211,7 +214,7 @@ export default function HoverTranslate() {
         show({ word: text, sentence: text, rect }, Date.now() - lastTouch.current < 800, true);
       }, 10);
     };
-    const onScroll = () => keyRef.current && !tipRef.current?.matches(':hover') && hide();
+    const onScroll = () => keyRef.current && !tipRef.current?.classList.contains('tr-modal') && !tipRef.current?.matches(':hover') && hide();
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && hide();
 
     document.addEventListener('pointermove', onMove, { passive: true });
@@ -251,8 +254,10 @@ export default function HoverTranslate() {
   const style: React.CSSProperties = above ? { left, bottom: window.innerHeight - tip.y + 8, width: W } : { left, top: tip.bottom + 8, width: W };
 
   // วาดที่ <body> โดยตรง: ถ้าอยู่ใน .topbar (มี backdrop-filter) position: fixed จะอิงแถบด้านบนแทนหน้าจอ
-  return createPortal(
-    <div ref={tipRef} className="tr-tip no-tr" style={style} role="tooltip" onMouseLeave={() => !tip.touch && hide()}>
+  // มือถือ (แตะ) และการลากเลือกข้อความ → เปิดเป็นหน้าต่างเต็ม ๆ อยู่บนสุดเสมอ (ไม่โดนหน้าต่างอื่นบัง)
+  const modal = tip.touch || !!tip.phrase;
+  const body = (
+    <>
       <div className="tr-head">
         <b>{tip.phrase ? 'แปลข้อความที่เลือก' : tip.word}</b>
         {tip.head && tip.head !== tip.word.toLowerCase() && <span className="muted"> ({tip.head})</span>}
@@ -305,7 +310,21 @@ export default function HoverTranslate() {
         </div>
       )}
       <div className="tr-src">{tip.senses ? 'LEXiTRON (NECTEC)' : 'MyMemory (แปลอัตโนมัติ)'}</div>
-    </div>,
+      {modal && (
+        <button className="btn tr-close" onClick={hide}>ปิด</button>
+      )}
+    </>
+  );
+  return createPortal(
+    modal ? (
+      <div ref={tipRef} className="tr-modal no-tr" onClick={(e) => e.target === e.currentTarget && hide()}>
+        <div className="tr-tip tr-window" role="dialog" aria-label="คำแปล">{body}</div>
+      </div>
+    ) : (
+      <div ref={tipRef} className="tr-tip no-tr" style={style} role="tooltip" onMouseLeave={() => hide()}>
+        {body}
+      </div>
+    ),
     document.body,
   );
 }

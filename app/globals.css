@@ -700,3 +700,14 @@ strong.sign.soft { font-weight: 700; color: #c2473f; }
 .qz-done .vb-list { text-align: left; }
 .qz-score { font-size: 54px; font-weight: 800; color: var(--accent); }
 .qz-score small { font-size: 22px; color: var(--muted); }
+
+/* คำแปล: อยู่บนสุดเสมอ + มือถือเปิดเป็นหน้าต่างเต็ม */
+.tr-tip { z-index: 3000; }
+.tr-modal { position: fixed; inset: 0; z-index: 3000; background: rgba(20, 24, 22, 0.55); display: flex; align-items: flex-end; justify-content: center; animation: fadeIn .15s ease both; }
+.tr-modal .tr-window { position: relative; inset: auto; width: 100%; max-width: 560px; max-height: 80dvh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 18px 18px calc(16px + env(safe-area-inset-bottom)); font-size: 17px; animation: sheetUp .2s ease-out both; box-shadow: 0 -10px 40px rgba(0,0,0,.25); }
+@media (min-width: 700px) { .tr-modal { align-items: center; } .tr-modal .tr-window { border-radius: 20px; } }
+.tr-window .tr-head b { font-size: 26px; font-family: var(--serif); }
+.tr-window .tr-btn { width: 44px; height: 44px; font-size: 18px; }
+.tr-window .tr-senses li, .tr-window .tr-th { font-size: 18px; line-height: 1.6; }
+.tr-window .tr-sentence { font-size: 16px; }
+.tr-close { width: 100%; margin-top: 12px; }
