@@ -5,6 +5,15 @@ export type Family = {
   id: string; icon: string; name: string; th: string; tip: string; core: string;
   slots: Record<string, string>;
   items: { id: string; fill: Record<string, string> }[];
+  vocab: FamilyVocab;
+};
+export type EnTh = { en: string; th: string };
+export type FamilyVocab = {
+  alts: { base: string; th: string; opts: EnTh[] }[];
+  upgrade: { basic: string; b2: string; th: string }[];
+  reasons: EnTh[];
+  examples: EnTh[];
+  words: EnTh[];
 };
 export const FAMILIES = data as unknown as Family[];
 

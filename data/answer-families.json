@@ -103,7 +103,171 @@
      "END": "personal devices can really support learning"
     }
    }
-  ]
+  ],
+  "vocab": {
+   "alts": [
+    {
+     "base": "more convenient",
+     "th": "สะดวกกว่า",
+     "opts": [
+      {
+       "en": "more flexible",
+       "th": "ยืดหยุ่นกว่า"
+      },
+      {
+       "en": "more efficient",
+       "th": "มีประสิทธิภาพกว่า"
+      },
+      {
+       "en": "more engaging",
+       "th": "น่าสนใจกว่า"
+      }
+     ]
+    },
+    {
+     "base": "quick access to information",
+     "th": "เข้าถึงข้อมูลได้เร็ว",
+     "opts": [
+      {
+       "en": "a wide range of learning resources",
+       "th": "แหล่งเรียนรู้ที่หลากหลาย"
+      },
+      {
+       "en": "instant feedback",
+       "th": "ผลตอบกลับทันที"
+      },
+      {
+       "en": "up-to-date knowledge",
+       "th": "ความรู้ที่ทันสมัย"
+      }
+     ]
+    },
+    {
+     "base": "save time",
+     "th": "ประหยัดเวลา",
+     "opts": [
+      {
+       "en": "work at their own pace",
+       "th": "เรียนตามจังหวะของตัวเอง"
+      },
+      {
+       "en": "stay organized",
+       "th": "เป็นระเบียบ"
+      },
+      {
+       "en": "reduce costs",
+       "th": "ลดค่าใช้จ่าย"
+      }
+     ]
+    }
+   ],
+   "upgrade": [
+    {
+     "basic": "good",
+     "b2": "beneficial",
+     "th": "เป็นประโยชน์"
+    },
+    {
+     "basic": "easy to use",
+     "b2": "user-friendly",
+     "th": "ใช้งานง่าย"
+    },
+    {
+     "basic": "fast",
+     "b2": "efficient",
+     "th": "มีประสิทธิภาพ"
+    },
+    {
+     "basic": "many",
+     "b2": "a wide range of",
+     "th": "หลากหลาย"
+    },
+    {
+     "basic": "use",
+     "b2": "make use of",
+     "th": "ใช้ประโยชน์จาก"
+    },
+    {
+     "basic": "important",
+     "b2": "essential",
+     "th": "จำเป็นมาก"
+    }
+   ],
+   "reasons": [
+    {
+     "en": "It allows students to learn anytime and anywhere.",
+     "th": "ช่วยให้เรียนได้ทุกที่ทุกเวลา"
+    },
+    {
+     "en": "It makes lessons more interactive and enjoyable.",
+     "th": "ทำให้บทเรียนโต้ตอบได้และสนุกขึ้น"
+    },
+    {
+     "en": "It prepares students for a digital future.",
+     "th": "เตรียมนักเรียนสู่อนาคตดิจิทัล"
+    },
+    {
+     "en": "It reduces the use of paper, which is good for the environment.",
+     "th": "ลดการใช้กระดาษ ดีต่อสิ่งแวดล้อม"
+    },
+    {
+     "en": "It helps teachers track students' progress easily.",
+     "th": "ช่วยครูติดตามพัฒนาการนักเรียนได้ง่าย"
+    }
+   ],
+   "examples": [
+    {
+     "en": "For example, many students now use apps to…",
+     "th": "ตัวอย่างเช่น ตอนนี้นักเรียนหลายคนใช้แอปเพื่อ…"
+    },
+    {
+     "en": "For instance, during the pandemic, …",
+     "th": "เช่น ช่วงโรคระบาด …"
+    },
+    {
+     "en": "In my own experience, …",
+     "th": "จากประสบการณ์ของฉันเอง …"
+    },
+    {
+     "en": "A good example is when I…",
+     "th": "ตัวอย่างที่ดีคือตอนที่ฉัน…"
+    }
+   ],
+   "words": [
+    {
+     "en": "digital tools",
+     "th": "เครื่องมือดิจิทัล"
+    },
+    {
+     "en": "online resources",
+     "th": "แหล่งข้อมูลออนไลน์"
+    },
+    {
+     "en": "distraction",
+     "th": "สิ่งรบกวนสมาธิ"
+    },
+    {
+     "en": "screen time",
+     "th": "เวลาที่ใช้หน้าจอ"
+    },
+    {
+     "en": "in moderation",
+     "th": "อย่างพอดี"
+    },
+    {
+     "en": "responsibly",
+     "th": "อย่างมีความรับผิดชอบ"
+    },
+    {
+     "en": "e-learning",
+     "th": "การเรียนออนไลน์"
+    },
+    {
+     "en": "self-paced",
+     "th": "เรียนตามจังหวะตัวเอง"
+    }
+   ]
+  }
  },
  {
   "id": "group",
@@ -173,7 +337,171 @@
      "END": "asking for help saves time and stress"
     }
    }
-  ]
+  ],
+  "vocab": {
+   "alts": [
+    {
+     "base": "faster and more effective",
+     "th": "เร็วและได้ผลกว่า",
+     "opts": [
+      {
+       "en": "more productive",
+       "th": "ได้งานมากกว่า"
+      },
+      {
+       "en": "more enjoyable",
+       "th": "สนุกกว่า"
+      },
+      {
+       "en": "more creative",
+       "th": "สร้างสรรค์กว่า"
+      }
+     ]
+    },
+    {
+     "base": "different ideas and strengths",
+     "th": "ความคิดและจุดแข็งที่ต่างกัน",
+     "opts": [
+      {
+       "en": "different skills and perspectives",
+       "th": "ทักษะและมุมมองที่ต่างกัน"
+      },
+      {
+       "en": "fresh ideas",
+       "th": "ความคิดใหม่ ๆ"
+      },
+      {
+       "en": "unique talents",
+       "th": "ความสามารถเฉพาะตัว"
+      }
+     ]
+    },
+    {
+     "base": "communication and teamwork skills",
+     "th": "ทักษะการสื่อสารและการทำงานเป็นทีม",
+     "opts": [
+      {
+       "en": "leadership and social skills",
+       "th": "ภาวะผู้นำและทักษะทางสังคม"
+      },
+      {
+       "en": "problem-solving skills",
+       "th": "ทักษะการแก้ปัญหา"
+      },
+      {
+       "en": "listening and negotiation skills",
+       "th": "ทักษะการฟังและการเจรจา"
+      }
+     ]
+    }
+   ],
+   "upgrade": [
+    {
+     "basic": "help each other",
+     "b2": "support one another",
+     "th": "ช่วยเหลือกัน"
+    },
+    {
+     "basic": "talk about ideas",
+     "b2": "exchange ideas",
+     "th": "แลกเปลี่ยนความคิด"
+    },
+    {
+     "basic": "work together",
+     "b2": "collaborate",
+     "th": "ร่วมมือกัน"
+    },
+    {
+     "basic": "do my part",
+     "b2": "contribute",
+     "th": "มีส่วนร่วม"
+    },
+    {
+     "basic": "agree",
+     "b2": "reach an agreement",
+     "th": "ตกลงร่วมกันได้"
+    },
+    {
+     "basic": "fight",
+     "b2": "have a disagreement",
+     "th": "เห็นไม่ตรงกัน"
+    }
+   ],
+   "reasons": [
+    {
+     "en": "Members can divide tasks according to their strengths.",
+     "th": "แบ่งงานตามจุดแข็งของแต่ละคนได้"
+    },
+    {
+     "en": "We can learn from one another's mistakes.",
+     "th": "เรียนรู้จากความผิดพลาดของกันและกัน"
+    },
+    {
+     "en": "It prepares us for teamwork in future jobs.",
+     "th": "เตรียมพร้อมสำหรับการทำงานเป็นทีมในอนาคต"
+    },
+    {
+     "en": "Working with others makes difficult tasks less stressful.",
+     "th": "งานยากเครียดน้อยลงเมื่อทำกับคนอื่น"
+    },
+    {
+     "en": "We get immediate feedback from our teammates.",
+     "th": "ได้คำติชมจากเพื่อนร่วมทีมทันที"
+    }
+   ],
+   "examples": [
+    {
+     "en": "For example, in my last group project, …",
+     "th": "ตัวอย่างเช่น ในโครงงานกลุ่มครั้งล่าสุด …"
+    },
+    {
+     "en": "For instance, when we prepared for…",
+     "th": "เช่น ตอนที่เราเตรียมตัว…"
+    },
+    {
+     "en": "I remember when my team…",
+     "th": "ฉันจำได้ว่าตอนที่ทีมของฉัน…"
+    },
+    {
+     "en": "A good example is our school sports day, when…",
+     "th": "ตัวอย่างที่ดีคือวันกีฬาสี ตอนที่…"
+    }
+   ],
+   "words": [
+    {
+     "en": "collaborate",
+     "th": "ร่วมมือกัน"
+    },
+    {
+     "en": "contribute",
+     "th": "มีส่วนร่วม"
+    },
+    {
+     "en": "divide tasks",
+     "th": "แบ่งงาน"
+    },
+    {
+     "en": "cooperation",
+     "th": "ความร่วมมือ"
+    },
+    {
+     "en": "perspective",
+     "th": "มุมมอง"
+    },
+    {
+     "en": "fair share",
+     "th": "ส่วนที่ควรรับผิดชอบ"
+    },
+    {
+     "en": "teammate",
+     "th": "เพื่อนร่วมทีม"
+    },
+    {
+     "en": "brainstorm",
+     "th": "ระดมความคิด"
+    }
+   ]
+  }
  },
  {
   "id": "relax",
@@ -279,7 +607,171 @@
      "END": "these activities keep me happy and healthy"
     }
    }
-  ]
+  ],
+  "vocab": {
+   "alts": [
+    {
+     "base": "stay healthy",
+     "th": "มีสุขภาพดี",
+     "opts": [
+      {
+       "en": "stay fit",
+       "th": "รักษาร่างกายให้แข็งแรง"
+      },
+      {
+       "en": "keep active",
+       "th": "กระฉับกระเฉง"
+      },
+      {
+       "en": "improve their physical health",
+       "th": "พัฒนาสุขภาพกาย"
+      }
+     ]
+    },
+    {
+     "base": "reduce stress",
+     "th": "ลดความเครียด",
+     "opts": [
+      {
+       "en": "relieve stress",
+       "th": "คลายเครียด"
+      },
+      {
+       "en": "recharge their energy",
+       "th": "ชาร์จพลัง"
+      },
+      {
+       "en": "clear their minds",
+       "th": "ทำให้หัวโล่ง"
+      }
+     ]
+    },
+    {
+     "base": "after a long day of studying",
+     "th": "หลังเรียนมาทั้งวัน",
+     "opts": [
+      {
+       "en": "after a busy week",
+       "th": "หลังสัปดาห์ที่ยุ่ง"
+      },
+      {
+       "en": "after hours of sitting in class",
+       "th": "หลังนั่งเรียนหลายชั่วโมง"
+      },
+      {
+       "en": "during exam periods",
+       "th": "ช่วงสอบ"
+      }
+     ]
+    }
+   ],
+   "upgrade": [
+    {
+     "basic": "happy",
+     "b2": "refreshed",
+     "th": "สดชื่น"
+    },
+    {
+     "basic": "very tired",
+     "b2": "exhausted",
+     "th": "เหนื่อยมาก"
+    },
+    {
+     "basic": "fun",
+     "b2": "enjoyable",
+     "th": "น่าเพลิดเพลิน"
+    },
+    {
+     "basic": "good for health",
+     "b2": "beneficial for our well-being",
+     "th": "ดีต่อสุขภาวะ"
+    },
+    {
+     "basic": "do exercise",
+     "b2": "work out",
+     "th": "ออกกำลังกาย"
+    },
+    {
+     "basic": "free time",
+     "b2": "leisure time",
+     "th": "เวลาว่าง"
+    }
+   ],
+   "reasons": [
+    {
+     "en": "Regular exercise improves concentration and memory.",
+     "th": "ออกกำลังกายสม่ำเสมอช่วยสมาธิและความจำ"
+    },
+    {
+     "en": "It is a healthy way to spend free time instead of using screens.",
+     "th": "ใช้เวลาว่างแบบสุขภาพดีแทนการจ้องจอ"
+    },
+    {
+     "en": "It helps people sleep better at night.",
+     "th": "ช่วยให้นอนหลับดีขึ้น"
+    },
+    {
+     "en": "It builds confidence and self-discipline.",
+     "th": "สร้างความมั่นใจและวินัยในตนเอง"
+    },
+    {
+     "en": "It is a great way to make new friends.",
+     "th": "เป็นวิธีที่ดีในการหาเพื่อนใหม่"
+    }
+   ],
+   "examples": [
+    {
+     "en": "For example, whenever I feel stressed, I…",
+     "th": "ตัวอย่างเช่น เวลาเครียด ฉันจะ…"
+    },
+    {
+     "en": "For instance, after jogging for thirty minutes, …",
+     "th": "เช่น หลังวิ่ง 30 นาที …"
+    },
+    {
+     "en": "Personally, every weekend I…",
+     "th": "โดยส่วนตัว ทุกสุดสัปดาห์ฉัน…"
+    },
+    {
+     "en": "Many studies show that people who exercise regularly…",
+     "th": "งานวิจัยหลายชิ้นพบว่าคนที่ออกกำลังกายสม่ำเสมอ…"
+    }
+   ],
+   "words": [
+    {
+     "en": "well-being",
+     "th": "สุขภาวะ"
+    },
+    {
+     "en": "mental health",
+     "th": "สุขภาพจิต"
+    },
+    {
+     "en": "work out",
+     "th": "ออกกำลังกาย"
+    },
+    {
+     "en": "recharge",
+     "th": "ชาร์จพลัง"
+    },
+    {
+     "en": "active lifestyle",
+     "th": "วิถีชีวิตที่กระฉับกระเฉง"
+    },
+    {
+     "en": "balanced life",
+     "th": "ชีวิตที่สมดุล"
+    },
+    {
+     "en": "outdoor activities",
+     "th": "กิจกรรมกลางแจ้ง"
+    },
+    {
+     "en": "refreshing",
+     "th": "สดชื่น"
+    }
+   ]
+  }
  },
  {
   "id": "time",
@@ -367,7 +859,153 @@
      "END": "it will be a busy but balanced afternoon"
     }
    }
-  ]
+  ],
+  "vocab": {
+   "alts": [
+    {
+     "base": "manage my time better",
+     "th": "จัดการเวลาได้ดีขึ้น",
+     "opts": [
+      {
+       "en": "plan my day more effectively",
+       "th": "วางแผนวันได้ดีขึ้น"
+      },
+      {
+       "en": "use my time wisely",
+       "th": "ใช้เวลาอย่างคุ้มค่า"
+      },
+      {
+       "en": "balance study and rest",
+       "th": "สมดุลระหว่างเรียนกับพัก"
+      }
+     ]
+    },
+    {
+     "base": "stay focused",
+     "th": "มีสมาธิ",
+     "opts": [
+      {
+       "en": "concentrate better",
+       "th": "มีสมาธิมากขึ้น"
+      },
+      {
+       "en": "stay productive",
+       "th": "ทำงานได้ต่อเนื่อง"
+      },
+      {
+       "en": "avoid feeling overwhelmed",
+       "th": "ไม่รู้สึกหนักเกินไป"
+      }
+     ]
+    }
+   ],
+   "upgrade": [
+    {
+     "basic": "busy",
+     "b2": "hectic",
+     "th": "วุ่นวายมาก"
+    },
+    {
+     "basic": "tired",
+     "b2": "worn out",
+     "th": "หมดแรง"
+    },
+    {
+     "basic": "do homework",
+     "b2": "complete assignments",
+     "th": "ทำงานที่ได้รับมอบหมาย"
+    },
+    {
+     "basic": "plan",
+     "b2": "schedule",
+     "th": "จัดตาราง"
+    },
+    {
+     "basic": "rest",
+     "b2": "take a break",
+     "th": "พักสักครู่"
+    },
+    {
+     "basic": "finish",
+     "b2": "accomplish",
+     "th": "ทำสำเร็จ"
+    }
+   ],
+   "reasons": [
+    {
+     "en": "It gives me enough time to rest and recharge.",
+     "th": "มีเวลาพักและชาร์จพลังพอ"
+    },
+    {
+     "en": "It reduces stress before exams and deadlines.",
+     "th": "ลดความเครียดก่อนสอบและกำหนดส่ง"
+    },
+    {
+     "en": "It helps me avoid doing things at the last minute.",
+     "th": "ไม่ต้องทำทุกอย่างนาทีสุดท้าย"
+    },
+    {
+     "en": "It leaves more time for family and hobbies.",
+     "th": "เหลือเวลาให้ครอบครัวและงานอดิเรก"
+    },
+    {
+     "en": "It makes my daily routine more organized.",
+     "th": "ทำให้กิจวัตรเป็นระเบียบขึ้น"
+    }
+   ],
+   "examples": [
+    {
+     "en": "For example, on a typical school day, I…",
+     "th": "ตัวอย่างเช่น ในวันเรียนปกติ ฉัน…"
+    },
+    {
+     "en": "For instance, when I have an exam coming up, …",
+     "th": "เช่น เวลาใกล้สอบ …"
+    },
+    {
+     "en": "Last semester, I…",
+     "th": "เทอมที่แล้ว ฉัน…"
+    },
+    {
+     "en": "A good example is my morning routine: …",
+     "th": "ตัวอย่างที่ดีคือกิจวัตรตอนเช้าของฉัน: …"
+    }
+   ],
+   "words": [
+    {
+     "en": "schedule",
+     "th": "ตารางเวลา"
+    },
+    {
+     "en": "routine",
+     "th": "กิจวัตร"
+    },
+    {
+     "en": "deadline",
+     "th": "กำหนดส่ง"
+    },
+    {
+     "en": "productive",
+     "th": "ได้งาน / มีประสิทธิภาพ"
+    },
+    {
+     "en": "procrastinate",
+     "th": "ผัดวันประกันพรุ่ง"
+    },
+    {
+     "en": "prioritize",
+     "th": "จัดลำดับความสำคัญ"
+    },
+    {
+     "en": "at the last minute",
+     "th": "ในนาทีสุดท้าย"
+    },
+    {
+     "en": "burnout",
+     "th": "ภาวะหมดไฟ"
+    }
+   ]
+  }
  },
  {
   "id": "experience",
@@ -430,7 +1068,153 @@
      "END": "museums are a great place to learn"
     }
    }
-  ]
+  ],
+  "vocab": {
+   "alts": [
+    {
+     "base": "more attention and real experiences",
+     "th": "ความใส่ใจและประสบการณ์จริง",
+     "opts": [
+      {
+       "en": "personal feedback and hands-on practice",
+       "th": "คำแนะนำเฉพาะตัวและการลงมือทำ"
+      },
+      {
+       "en": "more support and practical activities",
+       "th": "การดูแลและกิจกรรมเชิงปฏิบัติ"
+      },
+      {
+       "en": "individual guidance and real-life examples",
+       "th": "การแนะนำรายบุคคลและตัวอย่างจากชีวิตจริง"
+      }
+     ]
+    },
+    {
+     "base": "more interesting and easier to remember",
+     "th": "น่าสนใจและจำง่ายขึ้น",
+     "opts": [
+      {
+       "en": "more meaningful and memorable",
+       "th": "มีความหมายและน่าจดจำ"
+      },
+      {
+       "en": "more exciting and practical",
+       "th": "ตื่นเต้นและใช้ได้จริง"
+      },
+      {
+       "en": "more engaging and effective",
+       "th": "น่าสนใจและได้ผล"
+      }
+     ]
+    }
+   ],
+   "upgrade": [
+    {
+     "basic": "learning by doing",
+     "b2": "hands-on learning",
+     "th": "การเรียนแบบลงมือทำ"
+    },
+    {
+     "basic": "the teacher helps",
+     "b2": "the teacher provides guidance",
+     "th": "ครูให้คำแนะนำ"
+    },
+    {
+     "basic": "remember",
+     "b2": "retain information",
+     "th": "จดจำข้อมูลได้"
+    },
+    {
+     "basic": "interesting",
+     "b2": "engaging",
+     "th": "ดึงดูดความสนใจ"
+    },
+    {
+     "basic": "see real things",
+     "b2": "gain first-hand experience",
+     "th": "ได้ประสบการณ์ตรง"
+    },
+    {
+     "basic": "small class",
+     "b2": "a smaller class size",
+     "th": "ขนาดห้องเรียนที่เล็กกว่า"
+    }
+   ],
+   "reasons": [
+    {
+     "en": "Students feel more comfortable asking questions.",
+     "th": "นักเรียนกล้าถามมากขึ้น"
+    },
+    {
+     "en": "Teachers can adjust lessons to each student's needs.",
+     "th": "ครูปรับบทเรียนตามความต้องการของแต่ละคนได้"
+    },
+    {
+     "en": "Real experiences connect lessons to everyday life.",
+     "th": "ประสบการณ์จริงเชื่อมบทเรียนกับชีวิตประจำวัน"
+    },
+    {
+     "en": "Active learning keeps students motivated.",
+     "th": "การเรียนเชิงรุกทำให้มีแรงจูงใจ"
+    },
+    {
+     "en": "It develops creativity and problem-solving skills.",
+     "th": "พัฒนาความคิดสร้างสรรค์และการแก้ปัญหา"
+    }
+   ],
+   "examples": [
+    {
+     "en": "For example, on a school field trip, …",
+     "th": "ตัวอย่างเช่น ตอนไปทัศนศึกษา …"
+    },
+    {
+     "en": "For instance, in my science class, we…",
+     "th": "เช่น ในวิชาวิทยาศาสตร์ เรา…"
+    },
+    {
+     "en": "I clearly remember when…",
+     "th": "ฉันจำได้ชัดเจนว่าตอนที่…"
+    },
+    {
+     "en": "A good example is learning about plants in a garden, where…",
+     "th": "ตัวอย่างที่ดีคือการเรียนเรื่องพืชในสวน ซึ่ง…"
+    }
+   ],
+   "words": [
+    {
+     "en": "hands-on",
+     "th": "ลงมือปฏิบัติ"
+    },
+    {
+     "en": "first-hand experience",
+     "th": "ประสบการณ์ตรง"
+    },
+    {
+     "en": "guidance",
+     "th": "คำแนะนำ"
+    },
+    {
+     "en": "feedback",
+     "th": "คำติชม"
+    },
+    {
+     "en": "field trip",
+     "th": "ทัศนศึกษา"
+    },
+    {
+     "en": "interactive",
+     "th": "มีปฏิสัมพันธ์"
+    },
+    {
+     "en": "retain",
+     "th": "จดจำไว้ได้"
+    },
+    {
+     "en": "supportive environment",
+     "th": "สภาพแวดล้อมที่ส่งเสริม"
+    }
+   ]
+  }
  },
  {
   "id": "lifeskill",
@@ -509,7 +1293,153 @@
      "END": "a variety of subjects gives students more choices"
     }
    }
-  ]
+  ],
+  "vocab": {
+   "alts": [
+    {
+     "base": "prepare people not only for exams but also for real life",
+     "th": "เตรียมคนไม่ใช่แค่สอบ แต่เพื่อชีวิตจริง",
+     "opts": [
+      {
+       "en": "teach practical skills, not just theory",
+       "th": "สอนทักษะใช้ได้จริง ไม่ใช่แค่ทฤษฎี"
+      },
+      {
+       "en": "help students become independent adults",
+       "th": "ช่วยให้นักเรียนเป็นผู้ใหญ่ที่พึ่งพาตนเองได้"
+      },
+      {
+       "en": "give people skills they can use every day",
+       "th": "ให้ทักษะที่ใช้ได้ทุกวัน"
+      }
+     ]
+    },
+    {
+     "base": "create more opportunities in the future",
+     "th": "สร้างโอกาสมากขึ้นในอนาคต",
+     "opts": [
+      {
+       "en": "open doors to better careers",
+       "th": "เปิดทางสู่อาชีพที่ดีกว่า"
+      },
+      {
+       "en": "help them succeed later in life",
+       "th": "ช่วยให้ประสบความสำเร็จในชีวิต"
+      },
+      {
+       "en": "make them more competitive in the job market",
+       "th": "ทำให้แข่งขันในตลาดงานได้"
+      }
+     ]
+    }
+   ],
+   "upgrade": [
+    {
+     "basic": "useful",
+     "b2": "practical",
+     "th": "ใช้ได้จริง"
+    },
+    {
+     "basic": "job",
+     "b2": "career",
+     "th": "อาชีพ / เส้นทางอาชีพ"
+    },
+    {
+     "basic": "learn",
+     "b2": "acquire knowledge",
+     "th": "ได้รับความรู้"
+    },
+    {
+     "basic": "skill for life",
+     "b2": "essential life skill",
+     "th": "ทักษะชีวิตที่จำเป็น"
+    },
+    {
+     "basic": "get money",
+     "b2": "earn a living",
+     "th": "หาเลี้ยงชีพ"
+    },
+    {
+     "basic": "good future",
+     "b2": "a bright future",
+     "th": "อนาคตที่สดใส"
+    }
+   ],
+   "reasons": [
+    {
+     "en": "These skills help students become independent.",
+     "th": "ทักษะเหล่านี้ช่วยให้พึ่งพาตนเองได้"
+    },
+    {
+     "en": "Students can apply what they learn to everyday situations.",
+     "th": "นำสิ่งที่เรียนไปใช้ในชีวิตประจำวันได้"
+    },
+    {
+     "en": "Employers today look for practical skills.",
+     "th": "นายจ้างยุคนี้มองหาทักษะที่ใช้ได้จริง"
+    },
+    {
+     "en": "It makes school subjects more relevant to real life.",
+     "th": "ทำให้วิชาเรียนเชื่อมโยงกับชีวิตจริง"
+    },
+    {
+     "en": "It builds confidence for adulthood.",
+     "th": "สร้างความมั่นใจในการเป็นผู้ใหญ่"
+    }
+   ],
+   "examples": [
+    {
+     "en": "For example, if students learn how to budget, they…",
+     "th": "ตัวอย่างเช่น ถ้านักเรียนรู้วิธีทำงบ พวกเขาจะ…"
+    },
+    {
+     "en": "For instance, many young people today…",
+     "th": "เช่น คนรุ่นใหม่หลายคนทุกวันนี้…"
+    },
+    {
+     "en": "In Thailand, …",
+     "th": "ในประเทศไทย …"
+    },
+    {
+     "en": "My older brother once…",
+     "th": "พี่ชายของฉันเคย…"
+    }
+   ],
+   "words": [
+    {
+     "en": "life skills",
+     "th": "ทักษะชีวิต"
+    },
+    {
+     "en": "financial literacy",
+     "th": "ความรู้ด้านการเงิน"
+    },
+    {
+     "en": "budget",
+     "th": "งบประมาณ / วางแผนการใช้เงิน"
+    },
+    {
+     "en": "independent",
+     "th": "พึ่งพาตนเองได้"
+    },
+    {
+     "en": "career path",
+     "th": "เส้นทางอาชีพ"
+    },
+    {
+     "en": "job market",
+     "th": "ตลาดงาน"
+    },
+    {
+     "en": "curriculum",
+     "th": "หลักสูตร"
+    },
+    {
+     "en": "apply",
+     "th": "นำไปใช้"
+    }
+   ]
+  }
  },
  {
   "id": "personal",
@@ -648,7 +1578,135 @@
      "END": "spending time with friends makes me happy"
     }
    }
-  ]
+  ],
+  "vocab": {
+   "alts": [
+    {
+     "base": "I really like",
+     "th": "ฉันชอบมาก",
+     "opts": [
+      {
+       "en": "I'm really into",
+       "th": "ฉันอินมาก / ชอบมาก"
+      },
+      {
+       "en": "I'm a big fan of",
+       "th": "ฉันเป็นแฟนตัวยงของ"
+      },
+      {
+       "en": "I truly admire",
+       "th": "ฉันชื่นชมจริง ๆ (ใช้กับคน)"
+      }
+     ]
+    }
+   ],
+   "upgrade": [
+    {
+     "basic": "good",
+     "b2": "inspiring",
+     "th": "สร้างแรงบันดาลใจ"
+    },
+    {
+     "basic": "like a lot",
+     "b2": "be passionate about",
+     "th": "หลงใหล"
+    },
+    {
+     "basic": "nice",
+     "b2": "wonderful",
+     "th": "ยอดเยี่ยม"
+    },
+    {
+     "basic": "beautiful song",
+     "b2": "touching song",
+     "th": "เพลงที่กินใจ"
+    },
+    {
+     "basic": "very funny",
+     "b2": "hilarious",
+     "th": "ตลกมาก"
+    },
+    {
+     "basic": "famous",
+     "b2": "well-known",
+     "th": "เป็นที่รู้จัก"
+    }
+   ],
+   "reasons": [
+    {
+     "en": "It brings back good memories.",
+     "th": "ทำให้นึกถึงความทรงจำดี ๆ"
+    },
+    {
+     "en": "It always puts me in a good mood.",
+     "th": "ทำให้อารมณ์ดีเสมอ"
+    },
+    {
+     "en": "It has had a big influence on my life.",
+     "th": "มีอิทธิพลกับชีวิตฉันมาก"
+    },
+    {
+     "en": "It inspires me to work harder.",
+     "th": "สร้างแรงบันดาลใจให้พยายามมากขึ้น"
+    },
+    {
+     "en": "I can relate to it personally.",
+     "th": "ฉันเข้าถึง / อินได้เป็นการส่วนตัว"
+    }
+   ],
+   "examples": [
+    {
+     "en": "For example, whenever I…",
+     "th": "ตัวอย่างเช่น ทุกครั้งที่ฉัน…"
+    },
+    {
+     "en": "I still remember the first time I…",
+     "th": "ฉันยังจำครั้งแรกที่ฉัน…ได้"
+    },
+    {
+     "en": "Every time I…, I feel…",
+     "th": "ทุกครั้งที่ฉัน… ฉันรู้สึก…"
+    },
+    {
+     "en": "One special moment was when…",
+     "th": "ช่วงเวลาพิเศษครั้งหนึ่งคือตอนที่…"
+    }
+   ],
+   "words": [
+    {
+     "en": "inspiring",
+     "th": "สร้างแรงบันดาลใจ"
+    },
+    {
+     "en": "memorable",
+     "th": "น่าจดจำ"
+    },
+    {
+     "en": "meaningful",
+     "th": "มีความหมาย"
+    },
+    {
+     "en": "relate to",
+     "th": "เข้าถึง / อิน"
+    },
+    {
+     "en": "role model",
+     "th": "แบบอย่าง"
+    },
+    {
+     "en": "influence",
+     "th": "อิทธิพล"
+    },
+    {
+     "en": "unforgettable",
+     "th": "ลืมไม่ลง"
+    },
+    {
+     "en": "cheer me up",
+     "th": "ทำให้ฉันอารมณ์ดีขึ้น"
+    }
+   ]
+  }
  },
  {
   "id": "practical",
@@ -709,6 +1767,134 @@
      "END": "trying new food together makes a meal more fun"
     }
    }
-  ]
+  ],
+  "vocab": {
+   "alts": [
+    {
+     "base": "the most practical and sensible choice",
+     "th": "ทางเลือกที่ใช้ได้จริงและสมเหตุสมผลที่สุด",
+     "opts": [
+      {
+       "en": "the most cost-effective option",
+       "th": "ทางเลือกที่คุ้มค่าที่สุด"
+      },
+      {
+       "en": "the wisest decision",
+       "th": "การตัดสินใจที่ฉลาดที่สุด"
+      },
+      {
+       "en": "a realistic solution",
+       "th": "ทางออกที่ทำได้จริง"
+      }
+     ]
+    }
+   ],
+   "upgrade": [
+    {
+     "basic": "cheap",
+     "b2": "affordable",
+     "th": "ราคาย่อมเยา"
+    },
+    {
+     "basic": "fix",
+     "b2": "repair",
+     "th": "ซ่อมแซม"
+    },
+    {
+     "basic": "throw away",
+     "b2": "dispose of",
+     "th": "กำจัดทิ้ง"
+    },
+    {
+     "basic": "problem",
+     "b2": "issue",
+     "th": "ประเด็นปัญหา"
+    },
+    {
+     "basic": "good idea",
+     "b2": "sensible approach",
+     "th": "วิธีที่สมเหตุสมผล"
+    },
+    {
+     "basic": "save money",
+     "b2": "cut down on expenses",
+     "th": "ลดค่าใช้จ่าย"
+    }
+   ],
+   "reasons": [
+    {
+     "en": "It saves both money and time.",
+     "th": "ประหยัดทั้งเงินและเวลา"
+    },
+    {
+     "en": "It is better for the environment.",
+     "th": "ดีต่อสิ่งแวดล้อมมากกว่า"
+    },
+    {
+     "en": "It teaches people to be responsible.",
+     "th": "สอนให้คนรู้จักรับผิดชอบ"
+    },
+    {
+     "en": "It reduces the risk of making the problem worse.",
+     "th": "ลดโอกาสที่ปัญหาจะแย่ลง"
+    },
+    {
+     "en": "It is a good habit for the future.",
+     "th": "เป็นนิสัยที่ดีสำหรับอนาคต"
+    }
+   ],
+   "examples": [
+    {
+     "en": "For example, last month my…",
+     "th": "ตัวอย่างเช่น เดือนที่แล้ว…ของฉัน"
+    },
+    {
+     "en": "For instance, if my phone screen cracks, …",
+     "th": "เช่น ถ้าจอโทรศัพท์ร้าว …"
+    },
+    {
+     "en": "In my family, we usually…",
+     "th": "ในครอบครัวของฉัน เรามักจะ…"
+    },
+    {
+     "en": "A good example is when…",
+     "th": "ตัวอย่างที่ดีคือตอนที่…"
+    }
+   ],
+   "words": [
+    {
+     "en": "cost-effective",
+     "th": "คุ้มค่า"
+    },
+    {
+     "en": "backup plan",
+     "th": "แผนสำรอง"
+    },
+    {
+     "en": "sustainable",
+     "th": "ยั่งยืน"
+    },
+    {
+     "en": "reduce waste",
+     "th": "ลดขยะ"
+    },
+    {
+     "en": "alternative",
+     "th": "ทางเลือกอื่น"
+    },
+    {
+     "en": "responsible",
+     "th": "มีความรับผิดชอบ"
+    },
+    {
+     "en": "solution",
+     "th": "ทางแก้"
+    },
+    {
+     "en": "make the most of",
+     "th": "ใช้ให้คุ้มที่สุด"
+    }
+   ]
+  }
  }
 ]
