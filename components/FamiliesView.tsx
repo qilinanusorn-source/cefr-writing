@@ -8,7 +8,7 @@ import Sign from './Sign';
 import MemoryClip from './MemoryClip';
 import VocabBank, { VocabQuiz } from './VocabBank';
 
-type Q = { id: string; q: string; th?: string };
+type Q = { id: string; q: string; th?: string; sides?: { label: string; th: string; answer: string }[] };
 
 function split(core: string) {
   return core.split(/(\{[A-Z]+\})/).filter(Boolean);
@@ -129,6 +129,18 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
           <MemoryClip paras={[{ en: answer }]} title={q?.q} label="🎬 คลิป" className="btn small ghost" />
           <Link href={`/speaking/${sel}`} prefetch={false} className="btn small">ฝึกข้อนี้ →</Link>
         </div>
+        {q?.sides && (
+          <details className="both-sides" key={sel}>
+            <summary>🔀 คำถามนี้เลือกได้ 2 ฝั่ง — ดูคำตอบเต็มทั้ง A และ B</summary>
+            {q.sides.map((d, k) => (
+              <div key={k} className="side-ans">
+                <div className="side-tag">{k === 0 ? 'A' : 'B'} · {d.label} <span className="muted">({d.th})</span></div>
+                <p className="helper-en" style={{ margin: '4px 0' }}><Sign text={d.answer} /></p>
+                <SpeakButton text={d.answer} label="ฟัง" />
+              </div>
+            ))}
+          </details>
+        )}
         {Object.values(alt).some(Boolean) && (
           <button className="link-btn" onClick={() => setAlt({})}>↺ กลับเป็นคำเดิม</button>
         )}

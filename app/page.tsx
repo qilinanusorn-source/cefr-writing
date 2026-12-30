@@ -27,7 +27,6 @@ export default function Menu() {
           </div>
           <div className="menu-actions">
             <Link className="btn" href="/writing">📋 จากแนวข้อสอบ <small>({PROMPTS.length} ข้อ · ใหม่ {wRound})</small></Link>
-            <Link className="btn ghost" href="/writing/generate">🎲 สร้างข้อสอบเองจากแนว</Link>
           </div>
         </section>
 
@@ -41,10 +40,7 @@ export default function Menu() {
           </div>
           <div className="menu-actions">
             <Link className="btn" href="/speaking">📋 จากแนวข้อสอบ <small>({speaking.length} + ตัวอย่าง 29 ข้อ)</small></Link>
-            <Link className="btn ghost" href="/speaking/generate">🎲 สร้างข้อสอบเองจากแนว</Link>
             <Link className="btn ghost" href="/speaking/families">♻️ คำตอบชุดเดียวใช้ได้หลายข้อ</Link>
-            <Link className="btn ghost" href="/speaking/prep">📘 คู่มือ 7 Templates + 29 ตัวอย่าง</Link>
-            <Link className="btn ghost" href="/speaking/chat">🤖 ฝึกคุยกับ AI แบบสด</Link>
           </div>
         </section>
 

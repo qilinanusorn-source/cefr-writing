@@ -834,6 +834,17 @@
      "en": "maintain clear expectations",
      "th": "กำหนดความคาดหวังให้ชัดเจน"
     }
+   ],
+   "sides": [
+    {
+     "label": "Flexible rules",
+     "th": "กฎยืดหยุ่น"
+    },
+    {
+     "label": "Strict rules",
+     "th": "กฎเข้มงวด",
+     "answer": "If I had to choose, I'd prefer strict rules. The main reason is that clear rules help everyone understand what is expected, so the classroom stays organized and fair. For example, when a school has strict rules about phones, students pay more attention in class and get better results. Although strict rules may seem difficult at first, they teach discipline and responsibility. Overall, I think strict rules create a better learning environment."
+    }
    ]
   },
   {
@@ -925,7 +936,18 @@
     "interactive",
     "motivating"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "In a group",
+     "th": "เรียนเป็นกลุ่ม"
+    },
+    {
+     "label": "Individually",
+     "th": "เรียนคนเดียว",
+     "answer": "If I had to choose, I'd prefer studying individually. The main reason is that I can concentrate better and study at my own speed without distractions. For example, when I prepare for an exam, I like to review my notes alone in a quiet library and test myself. However, I sometimes ask friends for help when I don't understand something. Overall, studying alone helps me stay focused and learn more effectively."
+    }
+   ]
   },
   {
    "id": "prep-tech-class",
@@ -943,7 +965,18 @@
     "engaging",
     "useful skills"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "Technology-based class",
+     "th": "ห้องเรียนเทคโนโลยี"
+    },
+    {
+     "label": "Traditional class",
+     "th": "ห้องเรียนแบบดั้งเดิม",
+     "answer": "If I had to choose, I'd prefer a traditional class. The main reason is that students can interact face-to-face with the teacher and ask questions immediately. For example, in my math class, the teacher explains each step on the whiteboard and checks our work right away. Moreover, there are fewer distractions from phones and the internet. Overall, I believe traditional classes help students focus and build stronger relationships."
+    }
+   ]
   },
   {
    "id": "prep-work-group",
@@ -961,7 +994,18 @@
     "teamwork",
     "better results"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "Group work",
+     "th": "ทำงานกลุ่ม"
+    },
+    {
+     "label": "Individual work",
+     "th": "ทำงานคนเดียว",
+     "answer": "If I had to choose, I'd prefer individual work. The main reason is that I can manage my own time and make decisions quickly without waiting for others. For example, when I write a report by myself, I can plan everything carefully and make sure the quality is good. It also helps me become more independent and responsible. Overall, I believe individual work allows me to show my real ability."
+    }
+   ]
   },
   {
    "id": "prep-choose-courses",
@@ -1033,7 +1077,18 @@
     "responsible",
     "solve problems"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "Guide them",
+     "th": "ชี้แนะลูก"
+    },
+    {
+     "label": "Let them learn from mistakes",
+     "th": "ปล่อยให้เรียนรู้จากความผิดพลาด",
+     "answer": "If I had to choose, I'd say parents should let their children learn from their mistakes. The main reason is that children remember lessons better when they experience the results themselves. For example, if a child forgets to bring their homework, they may get a low score once, but they will be more careful next time. This also builds independence and problem-solving skills. Overall, making mistakes is an important part of growing up."
+    }
+   ]
   },
   {
    "id": "prep-tech-education",
@@ -1069,7 +1124,18 @@
     "learn from one another",
     "better results"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "Group work",
+     "th": "ทำงานกลุ่ม"
+    },
+    {
+     "label": "Individual work",
+     "th": "ทำงานคนเดียว",
+     "answer": "If I had to choose, I'd prefer individual work. The main reason is that I can work at my own pace and take full responsibility for the results. For example, in a group project, some members may not do their fair share, but when I work alone, I know exactly what has been done. Moreover, it improves my problem-solving skills. Overall, individual work is more reliable for me."
+    }
+   ]
   },
   {
    "id": "prep-online-traditional",
@@ -1087,7 +1153,18 @@
     "direct feedback",
     "supportive"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "Traditional classroom",
+     "th": "ห้องเรียนปกติ"
+    },
+    {
+     "label": "Online learning",
+     "th": "เรียนออนไลน์",
+     "answer": "If I had to choose, I'd prefer online learning. The main reason is that it is flexible, so students can study anytime and anywhere. For example, if I miss a lesson, I can watch the recording later and pause it whenever I need to take notes. Moreover, there are many free online resources that make learning more interesting. Overall, I believe online learning fits modern life better."
+    }
+   ]
   },
   {
    "id": "prep-own-devices",
@@ -1122,7 +1199,18 @@
     "participate",
     "effective learning"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "A smaller class",
+     "th": "ห้องเรียนเล็ก"
+    },
+    {
+     "label": "A large class",
+     "th": "ห้องเรียนใหญ่",
+     "answer": "If I had to choose, I'd prefer a class with many students. The main reason is that I can meet more people and hear a wider range of ideas and opinions. For example, in a large class discussion, classmates often share different experiences that help me see a topic from new perspectives. It also helps me become more confident speaking in front of others. Overall, larger classes can be more lively and interesting."
+    }
+   ]
   },
   {
    "id": "prep-outdoor",
@@ -1139,7 +1227,18 @@
     "practical",
     "memorable"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "Outdoor learning",
+     "th": "เรียนนอกห้องเรียน"
+    },
+    {
+     "label": "Traditional classrooms",
+     "th": "ห้องเรียนแบบดั้งเดิม",
+     "answer": "If I had to choose, I'd invest more in traditional classrooms. The main reason is that classrooms provide a quiet and comfortable place where students can concentrate in any weather. For example, with better air conditioning, projectors, and modern desks, students can study well even during the hot or rainy season. Moreover, classrooms are safer and easier to manage. Overall, I believe improving classrooms benefits every student every day."
+    }
+   ]
   },
   {
    "id": "prep-break",
@@ -1156,7 +1255,18 @@
     "stay focused",
     "use time efficiently"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "A short break",
+     "th": "พักสั้น"
+    },
+    {
+     "label": "A long break",
+     "th": "พักยาว",
+     "answer": "If I had to choose, I'd prefer a long break between classes. The main reason is that students need enough time to rest, eat properly, and clear their minds. For example, with a thirty-minute break, I can have a snack, chat with my friends, and still come back to class feeling refreshed. Moreover, it reduces stress during a busy school day. Overall, long breaks help students stay healthy and focused."
+    }
+   ]
   },
   {
    "id": "prep-university",
@@ -1173,7 +1283,18 @@
     "closer relationships",
     "supportive environment"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "A small university",
+     "th": "มหาวิทยาลัยเล็ก"
+    },
+    {
+     "label": "A large university",
+     "th": "มหาวิทยาลัยใหญ่",
+     "answer": "If I had to choose, I'd prefer a large university. The main reason is that it offers more courses, better facilities, and more opportunities for students. For example, a big university usually has modern laboratories, large libraries, and many clubs where I can meet people from different backgrounds. It also has a strong network that can help me find a good job. Overall, a large university gives students more choices for their future."
+    }
+   ]
   },
   {
    "id": "prep-subjects",
@@ -1190,7 +1311,18 @@
     "discover interests",
     "broader perspective"
    ],
-   "vocab": []
+   "vocab": [],
+   "sides": [
+    {
+     "label": "A wide variety of subjects",
+     "th": "เรียนหลายวิชา"
+    },
+    {
+     "label": "One subject in depth",
+     "th": "เจาะลึกวิชาเดียว",
+     "answer": "If I had to choose, I'd prefer to focus deeply on one subject. The main reason is that I can become an expert and develop strong skills for my future career. For example, if I focus on computer science, I can spend more time learning programming and building real projects. Moreover, studying one subject in depth is more meaningful when I am passionate about it. Overall, specialization helps students succeed in a competitive job market."
+    }
+   ]
   },
   {
    "id": "prep-group-projects",
@@ -1241,6 +1373,17 @@
      "en": "more practical",
      "th": "เหมาะสม / คุ้มค่ากว่า"
     }
+   ],
+   "sides": [
+    {
+     "label": "Fix it",
+     "th": "ซ่อม"
+    },
+    {
+     "label": "Replace it",
+     "th": "ซื้อใหม่",
+     "answer": "If I had to choose, I'd prefer to replace it. The main reason is that new products are often more reliable, safer, and more efficient than old ones. For example, when my old phone broke, repairing it was expensive, so I bought a new one with a better battery and camera. Moreover, fixing an item again and again can waste time. Overall, replacing broken things is sometimes the more practical choice."
+    }
    ]
   },
   {
@@ -1281,6 +1424,17 @@
      "en": "develop useful skills",
      "th": "พัฒนาทักษะที่มีประโยชน์"
     }
+   ],
+   "sides": [
+    {
+     "label": "Play a musical instrument",
+     "th": "เล่นดนตรี"
+    },
+    {
+     "label": "Draw",
+     "th": "วาดรูป",
+     "answer": "If I had to choose, I'd prefer to draw. The main reason is that drawing allows me to express my ideas and feelings freely in a quiet and relaxing way. For example, after a stressful day, I like to sketch landscapes or my pets, and it helps me calm down. Moreover, I only need a pencil and paper, so I can draw anywhere. Overall, drawing is a simple but creative hobby."
+    }
    ]
   },
   {
@@ -1319,6 +1473,17 @@
     {
      "en": "more engaging",
      "th": "น่าสนใจ / มีส่วนร่วมมากขึ้น"
+    }
+   ],
+   "sides": [
+    {
+     "label": "A hands-on project",
+     "th": "ทำโครงงานลงมือจริง"
+    },
+    {
+     "label": "A textbook",
+     "th": "เรียนจากหนังสือ",
+     "answer": "If I had to choose, I'd prefer learning from a textbook. The main reason is that textbooks explain ideas clearly and in a logical order, so I can understand the basics step by step. For example, before an exam, I can review the summary at the end of each chapter and practice the exercises. Moreover, I can study anytime at my own pace. Overall, textbooks give students a strong foundation of knowledge."
     }
    ]
   }

@@ -711,3 +711,14 @@ strong.sign.soft { font-weight: 700; color: #c2473f; }
 .tr-window .tr-senses li, .tr-window .tr-th { font-size: 18px; line-height: 1.6; }
 .tr-window .tr-sentence { font-size: 16px; }
 .tr-close { width: 100%; margin-top: 12px; }
+
+/* ===== ตอบได้ 2 ฝั่ง ===== */
+.side-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 10px; font-size: 13px; }
+.side-pick button { display: flex; flex-direction: column; align-items: flex-start; padding: 7px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-weight: 600; font-size: 14px; }
+.side-pick button small { font-weight: 400; font-size: 11px; color: var(--muted); }
+.side-pick button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.both-sides { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: #fff; }
+.both-sides summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+.side-ans { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.side-ans:last-child { border-bottom: 0; }
+.side-tag { font-weight: 700; color: var(--accent); font-size: 14px; }

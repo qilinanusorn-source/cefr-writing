@@ -29,7 +29,18 @@
   "q": "Do you prefer studying online or in a classroom?",
   "th": "คุณชอบเรียนออนไลน์หรือเรียนในห้องเรียน",
   "answer": "In my opinion, studying in a classroom is better than studying online. The main reason is that I can talk to my teacher and classmates face to face. For example, when I don't understand something in class, I can just raise my hand and ask right away. I strongly believe that classroom learning works best for me, because it keeps me focused and connected with other people.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "In a classroom",
+    "th": "ในห้องเรียน"
+   },
+   {
+    "label": "Online",
+    "th": "ออนไลน์",
+    "answer": "In my opinion, studying online is better than studying in a classroom. The main reason is that it is more flexible, so I can learn at my own pace and replay lessons whenever I need to. For example, if I don't understand a grammar point, I can watch the video again at home instead of feeling embarrassed in class. I strongly believe that online learning helps students become more independent and responsible."
+   }
+  ]
  },
  {
   "id": "sp-older-adults",
@@ -61,7 +72,18 @@
   "q": "Do you like visiting museums? Why or why not?",
   "th": "คุณชอบไปพิพิธภัณฑ์ไหม เพราะอะไร",
   "answer": "In my opinion, visiting museums is a great way to spend a day. The main reason is that I can learn about history and culture in a fun way. For example, when I visited the National Museum in Bangkok, I saw old royal objects and learned a lot about Thai history. I strongly believe that museums are worth visiting, because they make learning interesting and memorable.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Yes, I like it",
+    "th": "ชอบ"
+   },
+   {
+    "label": "Not really",
+    "th": "ไม่ค่อยชอบ",
+    "answer": "In my opinion, visiting museums is not the most exciting way to spend my free time. The main reason is that I learn better when I can move around and try things myself, not just look at objects behind glass. For example, last year our class visited a history museum, and many of us felt bored after an hour. I strongly believe that interactive activities, like workshops or field trips, are more effective for young people."
+   }
+  ]
  },
  {
   "id": "sp-lost-item",
@@ -69,7 +91,18 @@
   "q": "If you lost something, would you prefer to look for it by yourself or ask someone else to help you find it?",
   "th": "ถ้าของหาย คุณจะหาเองหรือขอให้คนอื่นช่วยหา",
   "answer": "In my opinion, it's better to ask someone else to help me find something I lost. The main reason is that two people can search faster than one. For example, when I lost my car keys last month, my sister helped me look, and she found them under the sofa in just five minutes. I strongly believe that asking for help is smarter, because it saves time and stress.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Ask someone to help",
+    "th": "ขอให้คนอื่นช่วย"
+   },
+   {
+    "label": "Look by myself",
+    "th": "หาเอง",
+    "answer": "In my opinion, it's better to look for a lost item by myself. The main reason is that I usually remember where I have been, so I can retrace my steps carefully without bothering anyone. For example, when I lost my earphones last month, I checked my bag, my desk, and the school canteen, and I found them in ten minutes. I strongly believe that solving small problems alone makes us more responsible."
+   }
+  ]
  },
  {
   "id": "sp-school-early-late",
@@ -77,7 +110,18 @@
   "q": "Would you prefer to start and finish school early or start and finish school late?",
   "th": "คุณอยากให้โรงเรียนเริ่มและเลิกเช้า หรือเริ่มและเลิกสาย",
   "answer": "In my opinion, starting and finishing school early is the better choice. The main reason is that students have more free time in the afternoon. For example, when my school finished at two o'clock, I could play sports, do my homework, and still have dinner with my family. I strongly believe that an early schedule is better, because it gives students a healthier balance between study and life.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Start and finish early",
+    "th": "เริ่มเช้า เลิกเร็ว"
+   },
+   {
+    "label": "Start and finish late",
+    "th": "เริ่มสาย เลิกช้า",
+    "answer": "In my opinion, starting and finishing school late is the better choice. The main reason is that teenagers need more sleep, and they cannot concentrate well when they wake up too early. For example, many of my classmates feel sleepy during the first period, but they are much more active after ten o'clock. I strongly believe that a later schedule would help students stay healthy and get better grades."
+   }
+  ]
  },
  {
   "id": "sp-weekend-home-out",
@@ -85,7 +129,18 @@
   "q": "Would you prefer to stay at home or go out on weekends?",
   "th": "วันหยุดสุดสัปดาห์ คุณอยากอยู่บ้านหรือออกไปข้างนอก",
   "answer": "In my opinion, staying at home on weekends is the best way to recharge. The main reason is that I'm usually tired after a busy week at work. For example, last Saturday I stayed home, watched a movie, and cooked a nice meal, and I felt full of energy on Monday. I strongly believe that staying home is better for me, because it helps me rest and relax.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Stay at home",
+    "th": "อยู่บ้าน"
+   },
+   {
+    "label": "Go out",
+    "th": "ออกไปข้างนอก",
+    "answer": "In my opinion, going out on weekends is much better than staying at home. The main reason is that it gives me a chance to relax, get some fresh air, and spend time with people I care about. For example, last Saturday I went cycling in the park with my friends, and I felt refreshed for the whole week. I strongly believe that going out helps us balance study and personal life."
+   }
+  ]
  },
  {
   "id": "sp-long-break",
@@ -93,7 +148,18 @@
   "q": "Do you prefer one long break or several short breaks during the day?",
   "th": "คุณชอบพักยาวครั้งเดียวหรือพักสั้น ๆ หลายครั้งระหว่างวัน",
   "answer": "In my opinion, several short breaks are better than one long break. The main reason is that short breaks help me stay focused all day. For example, when I study, I take a five-minute break every hour to stretch and drink some water, and I feel much less tired. I strongly believe that short breaks are more effective, because they keep my mind fresh and my energy steady.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Several short breaks",
+    "th": "พักสั้นหลายครั้ง"
+   },
+   {
+    "label": "One long break",
+    "th": "พักยาวครั้งเดียว",
+    "answer": "In my opinion, one long break is better than several short breaks. The main reason is that students have enough time to eat lunch slowly, rest properly, and even join club activities. For example, with a one-hour break, I can have lunch with my friends and still have time to review my notes in the library. I strongly believe that a long break helps students feel less rushed and more relaxed."
+   }
+  ]
  },
  {
   "id": "sp-paper-digital",
@@ -101,7 +167,18 @@
   "q": "Do you prefer paper-based learning or digital learning?",
   "th": "คุณชอบการเรียนด้วยกระดาษหรือการเรียนแบบดิจิทัล",
   "answer": "In my opinion, digital learning is more useful than paper-based learning. The main reason is that I can find information quickly and study anywhere. For example, I use a learning app on my phone to practice English vocabulary while I'm waiting for the bus every morning. I strongly believe that digital learning is the better choice, because it's really convenient, flexible, and makes studying more interesting.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Digital learning",
+    "th": "เรียนแบบดิจิทัล"
+   },
+   {
+    "label": "Paper-based learning",
+    "th": "เรียนด้วยกระดาษ",
+    "answer": "In my opinion, paper-based learning is better than digital learning. The main reason is that books and worksheets help me focus without distractions from notifications or games. For example, when I study vocabulary from a printed book, I can highlight words and write notes in the margins, which helps me remember them longer. I strongly believe that paper-based learning is healthier for our eyes and more effective for deep understanding."
+   }
+  ]
  },
  {
   "id": "sp-crafts-sports",
@@ -109,7 +186,18 @@
   "q": "In the afternoon, would you rather do handicrafts or play sports?",
   "th": "ช่วงบ่าย คุณอยากทำงานฝีมือหรือเล่นกีฬา",
   "answer": "In my opinion, playing sports is a better way to spend the afternoon than doing handicrafts. The main reason is that exercise keeps my body healthy and full of energy. For example, I play badminton with my friends twice a week, and I always feel happier and less stressed afterward. I strongly believe that sports are the better choice, because they're good for both my body and my mind.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Play sports",
+    "th": "เล่นกีฬา"
+   },
+   {
+    "label": "Do handicrafts",
+    "th": "ทำงานฝีมือ",
+    "answer": "In my opinion, doing handicrafts is a better way to spend the afternoon than playing sports. The main reason is that it helps me relax and improves my creativity and patience. For example, I enjoy making bracelets and small paper models, and I feel proud when I give them to my friends as gifts. I strongly believe that handicrafts are a calm and meaningful activity, especially after a long day at school."
+   }
+  ]
  },
  {
   "id": "sp-place-to-live",
@@ -125,7 +213,18 @@
   "q": "Would you prefer to spend time in a place with trees or a place with flowers?",
   "th": "คุณอยากใช้เวลาในที่ที่มีต้นไม้หรือที่ที่มีดอกไม้",
   "answer": "In my opinion, a place with trees is better than a place with flowers. The main reason is that trees give shade and make the air feel cool and fresh. For example, on hot days I like to read a book under the big trees in the park near my house. I strongly believe that a place with trees is the best choice, because it's relaxing, shady, and good for my health.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "A place with trees",
+    "th": "ที่ที่มีต้นไม้"
+   },
+   {
+    "label": "A place with flowers",
+    "th": "ที่ที่มีดอกไม้",
+    "answer": "In my opinion, a place with flowers is better than a place with trees. The main reason is that flowers are colorful and beautiful, so they make me feel happy and full of energy. For example, when I visited a flower garden in Chiang Mai, the bright colors and sweet smell made me forget all my stress. I strongly believe that a place with flowers is perfect for relaxing and taking photos."
+   }
+  ]
  },
  {
   "id": "sp-inspirational",
@@ -141,7 +240,18 @@
   "q": "Would you rather give someone a meaningful gift or an expensive gift?",
   "th": "คุณจะให้ของขวัญที่มีความหมายหรือของขวัญราคาแพง",
   "answer": "In my opinion, a meaningful gift is much better than an expensive one. The main reason is that it shows you really care about the person. For example, for my best friend's birthday, I made a photo album of our trips together, and she cried because she was so happy. I strongly believe that meaningful gifts are more special, because feelings are more valuable than money.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "A meaningful gift",
+    "th": "ของขวัญที่มีความหมาย"
+   },
+   {
+    "label": "An expensive gift",
+    "th": "ของขวัญราคาแพง",
+    "answer": "In my opinion, an expensive gift can sometimes be a better choice. The main reason is that high-quality items usually last longer, so the person can use them every day for many years. For example, when my parents gave me a good watch for my birthday, I wore it every day, and I still use it now. I strongly believe that a useful, high-quality gift also shows how much we care."
+   }
+  ]
  },
  {
   "id": "sp-book-sport",
@@ -149,7 +259,18 @@
   "q": "Do you prefer reading books or playing sports?",
   "th": "คุณชอบอ่านหนังสือหรือเล่นกีฬามากกว่ากัน",
   "answer": "In my opinion, reading books is more enjoyable for me than playing sports. The main reason is that books help me relax and learn new things at the same time. For example, before bed I usually read a short story, and it helps me forget my stress and sleep better. I strongly believe that reading is the better choice for me, because it's calming and it opens my mind.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Reading books",
+    "th": "อ่านหนังสือ"
+   },
+   {
+    "label": "Playing sports",
+    "th": "เล่นกีฬา",
+    "answer": "In my opinion, playing sports is more enjoyable for me than reading books. The main reason is that sports keep my body healthy and help me release stress after studying all day. For example, I play football with my friends every Friday evening, and I always feel energetic and happy afterwards. I strongly believe that playing sports teaches teamwork and discipline, which are useful in real life."
+   }
+  ]
  },
  {
   "id": "sp-history-class",
@@ -165,7 +286,18 @@
   "q": "Do you prefer taking notes on paper or online in class?",
   "th": "ในห้องเรียน คุณชอบจดโน้ตในกระดาษหรือแบบออนไลน์",
   "answer": "In my opinion, taking notes on paper is better than taking notes online. The main reason is that writing by hand helps me remember information more easily. For example, before my last exam, I reviewed my handwritten notes, and I could still picture the important points in my head. I strongly believe that paper notes work best for me, because they help me focus and remember more.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "On paper",
+    "th": "จดบนกระดาษ"
+   },
+   {
+    "label": "Online",
+    "th": "จดออนไลน์",
+    "answer": "In my opinion, taking notes online is better than taking notes on paper. The main reason is that I can type faster and organize my notes neatly in different folders. For example, in my science class, I can add photos of the teacher's slides to my notes and search for any topic in seconds before the exam. I strongly believe that online notes save time and are easier to share with classmates."
+   }
+  ]
  },
  {
   "id": "sp-place-closed",
@@ -181,7 +313,18 @@
   "q": "If a school had extra money, should it spend it on sports or the arts?",
   "th": "ถ้าโรงเรียนมีงบเพิ่ม ควรสนับสนุนด้านกีฬาหรือศิลปะ",
   "answer": "In my opinion, a school should spend extra money on the arts. The main reason is that art, music, and drama help students become more creative and confident. For example, after my school bought new musical instruments, many shy students joined the band and started performing on stage. I strongly believe that supporting the arts is a smart choice, because creativity is important for every student's future.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "The arts",
+    "th": "ศิลปะ"
+   },
+   {
+    "label": "Sports",
+    "th": "กีฬา",
+    "answer": "In my opinion, a school should spend extra money on sports. The main reason is that sports help students stay healthy, reduce stress, and learn teamwork. For example, if the school built a new basketball court, more students would exercise after class instead of playing games on their phones. I strongly believe that investing in sports benefits students' health and also builds school spirit."
+   }
+  ]
  },
  {
   "id": "sp-outing-friends",
@@ -197,7 +340,18 @@
   "q": "Would you prefer long holidays or short holidays?",
   "th": "คุณชอบวันหยุดยาวหรือวันหยุดสั้น ๆ",
   "answer": "In my opinion, long holidays are better than short holidays. The main reason is that I have enough time to really rest and travel. For example, during a ten-day holiday last year, I visited my family in the countryside and also took a trip to the beach. I strongly believe that long holidays are the better choice, because they help me recharge completely before going back to work.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "Long holidays",
+    "th": "วันหยุดยาว"
+   },
+   {
+    "label": "Short holidays",
+    "th": "วันหยุดสั้น",
+    "answer": "In my opinion, short holidays are better than long holidays. The main reason is that I can relax and recharge without forgetting what I have learned at school. For example, after a one-week break, I feel refreshed and ready to study, but after a long holiday, it is hard to get back into my routine. I strongly believe that short, frequent holidays keep students motivated all year."
+   }
+  ]
  },
  {
   "id": "sp-money-school",
@@ -221,7 +375,18 @@
   "q": "Do you prefer reading on a screen or reading a printed book?",
   "th": "คุณชอบอ่านบนหน้าจอหรืออ่านหนังสือเล่ม",
   "answer": "In my opinion, reading a printed book is better than reading on a screen. The main reason is that paper is easier on my eyes. For example, when I read on my phone for a long time, my eyes get tired, but I can read a printed novel for hours without any problem. I strongly believe that printed books are the better choice, because they're more comfortable and help me concentrate.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "A printed book",
+    "th": "หนังสือเล่ม"
+   },
+   {
+    "label": "On a screen",
+    "th": "อ่านบนจอ",
+    "answer": "In my opinion, reading on a screen is better than reading a printed book. The main reason is that it is very convenient, because I can carry hundreds of books on my phone or tablet. For example, while I am waiting for the bus, I can read an e-book and look up difficult words instantly with the dictionary. I strongly believe that reading on a screen saves money, space, and paper."
+   }
+  ]
  },
  {
   "id": "sp-solo-group",
@@ -229,7 +394,18 @@
   "q": "Do you prefer doing activities alone or in a group?",
   "th": "คุณชอบทำกิจกรรมคนเดียวหรือเป็นกลุ่ม",
   "answer": "In my opinion, doing activities in a group is more enjoyable than doing them alone. The main reason is that I can share ideas and have fun with other people. For example, when my friends and I joined a cooking class together, we laughed a lot and learned from each other's mistakes. I strongly believe that group activities are better, because they make every experience more fun and memorable.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "In a group",
+    "th": "ทำเป็นกลุ่ม"
+   },
+   {
+    "label": "Alone",
+    "th": "ทำคนเดียว",
+    "answer": "In my opinion, doing activities alone is more enjoyable than doing them in a group. The main reason is that I can work at my own pace and make decisions without waiting for others. For example, when I go jogging or draw pictures by myself, I can focus completely and enjoy the quiet time. I strongly believe that spending time alone helps people understand themselves better and become more independent."
+   }
+  ]
  },
  {
   "id": "sp-take-out",
@@ -261,7 +437,18 @@
   "q": "Do you prefer to do all your shopping in one trip or in several shorter trips?",
   "th": "คุณชอบซื้อของครั้งเดียวให้ครบหรือไปหลายครั้งครั้งละน้อย ๆ",
   "answer": "In my opinion, doing all my shopping in one trip is the better way. The main reason is that it saves time and money on transportation. For example, every Saturday morning I make a shopping list and buy everything for the week at the supermarket in about an hour. I strongly believe that one big trip is smarter, because it keeps me organized and gives me more free time.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "One trip",
+    "th": "ซื้อครั้งเดียว"
+   },
+   {
+    "label": "Several shorter trips",
+    "th": "ซื้อหลายครั้ง",
+    "answer": "In my opinion, doing my shopping in several shorter trips is the better way. The main reason is that I can buy fresh food when I need it, so less food goes to waste. For example, I usually stop at a small market near my home after school to buy fresh fruit and vegetables for dinner. I strongly believe that shorter trips are more flexible and help me spend money more carefully."
+   }
+  ]
  },
  {
   "id": "sp-share-meal",
@@ -269,7 +456,18 @@
   "q": "When you share a meal with a friend, would you rather choose a dish you love or one your friend has never tried?",
   "th": "เวลากินข้าวกับเพื่อน คุณจะเลือกอาหารที่คุณชอบหรืออาหารที่เพื่อนไม่เคยลอง",
   "answer": "In my opinion, I'd rather choose a dish my friend has never tried. The main reason is that sharing new food is a fun way to create special memories. For example, when my friend from Japan visited me, I ordered som tam for her, and she loved it so much that she learned how to make it. I strongly believe that trying new dishes together makes the meal more exciting and memorable.",
-  "round": "12-13 ธ.ค. 69"
+  "round": "12-13 ธ.ค. 69",
+  "sides": [
+   {
+    "label": "A dish my friend has never tried",
+    "th": "อาหารที่เพื่อนไม่เคยลอง"
+   },
+   {
+    "label": "A dish I love",
+    "th": "อาหารที่ฉันชอบ",
+    "answer": "In my opinion, I'd rather choose a dish I really love. The main reason is that I know it tastes good, so I can share something special with my friend and be sure we both enjoy the meal. For example, I always order my favorite pad kra pao when I eat with friends, and they usually love it too. I strongly believe that sharing our favorite food is a great way to connect with others."
+   }
+  ]
  },
  {
   "id": "sp-pe",

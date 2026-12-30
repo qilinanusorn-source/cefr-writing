@@ -17,6 +17,8 @@ export type SpeakItem = {
   answerTh?: string;
   keys?: string[];
   vocab?: { en: string; th: string }[];
+  /** คำถามแบบเลือก A หรือ B: ฝั่งแรก = คำตอบเดิม (answer), ฝั่งที่สอง = อีกฝั่ง */
+  sides?: { label: string; th: string; answer?: string }[];
 };
 
 const THINK = 15;
@@ -48,6 +50,7 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
   const [phase, setPhase] = useState<Phase>('idle');
   const [left, setLeft] = useState(THINK);
   const [showAnswer, setShowAnswer] = useState(false);
+  const [side, setSide] = useState(0);
   const [record, setRecord] = useState(true);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [transcript, setTranscript] = useState('');
@@ -174,6 +177,7 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
   const pct = phase === 'think' || phase === 'answer' ? Math.max(0, left / total) : 0;
   const myWords = countWords(transcript);
   const prep = item.style === 'prep';
+  const answer = (side > 0 && item.sides?.[side]?.answer) || item.answer;
   const checks = prep ? [
     { ok: /\b(if i had to choose|personally|i prefer|i think|i believe|in my opinion|my favorite|if i could)\b/i.test(transcript), label: 'บอกจุดยืนชัดเจน (Choice)' },
     { ok: /\b(because|the main reason|reason is|it helps|it allows)\b/i.test(transcript), label: 'มีเหตุผล (Reason)' },
@@ -272,16 +276,27 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
       {/* บล็อกคำตอบ */}
       <div className="card helper">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 0' }}>
-          <b style={{ flex: 1 }}>💬 คำตอบตัวอย่าง ({prep ? '≈ 45 วินาที' : 'American English'} · {countWords(item.answer)} คำ)</b>
+          <b style={{ flex: 1 }}>💬 คำตอบตัวอย่าง ({prep ? '≈ 45 วินาที' : 'American English'} · {countWords(answer)} คำ)</b>
           <button className="btn ghost small" onClick={() => setShowAnswer((s) => !s)}>{showAnswer ? 'ซ่อน' : 'ดูคำตอบ'}</button>
         </div>
+        {showAnswer && item.sides && (
+          <div className="side-pick">
+            <span className="muted">เลือกตอบฝั่ง:</span>
+            {item.sides.map((sd, k) => (
+              <button key={k} className={side === k ? 'on' : ''} onClick={() => setSide(k)}>
+                {k === 0 ? 'A' : 'B'} · {sd.label}
+                <small>{sd.th}</small>
+              </button>
+            ))}
+          </div>
+        )}
         {showAnswer ? (
           <>
-            <p className="helper-en answer-text"><Sign text={item.answer} /></p>
+            <p className="helper-en answer-text" key={side}><Sign text={answer} /></p>
             <div className="speak-row" style={{ marginBottom: 12 }}>
-              <SpeakButton text={item.answer} label="ฟัง" />
-              <SpeakButton text={item.answer} label="ช้า ๆ" slow />
-              <MemoryClip paras={[{ en: item.answer }]} title={item.q} label="🎬 คลิปช่วยจำ" className="btn small" />
+              <SpeakButton text={answer} label="ฟัง" />
+              <SpeakButton text={answer} label="ช้า ๆ" slow />
+              <MemoryClip key={side} paras={[{ en: answer }]} title={item.q} label="🎬 คลิปช่วยจำ" className="btn small" />
             </div>
             {family && (
               <div className="fam-link">
@@ -297,7 +312,7 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
                 <a className="btn small" href={`/speaking/families#fam-${family.id}:${item.id}`}>ดูว่าเปลี่ยนคำตรงไหน →</a>
               </div>
             )}
-            {item.answerTh && (
+            {item.answerTh && side === 0 && (
               <details className="answer-th">
                 <summary>คำแปลภาษาไทย</summary>
                 <p>{item.answerTh}</p>

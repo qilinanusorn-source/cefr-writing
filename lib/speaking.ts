@@ -18,6 +18,7 @@ export const SAMPLES: SpeakItem[] = prep.samples.map((s) => ({
   opener: OPENER[s.type],
   keys: s.keys,
   vocab: s.vocab,
+  sides: (s as { sides?: SpeakItem['sides'] }).sides,
 }));
 export const ALL: SpeakItem[] = [...EXAM, ...SAMPLES];
 export const ROUND = (base[0] as { round?: string } | undefined)?.round ?? '';

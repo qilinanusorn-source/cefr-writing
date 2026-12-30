@@ -4,7 +4,9 @@ import { FAMILIES } from '@/lib/families';
 import { ALL } from '@/lib/speaking';
 
 export default function FamiliesPage() {
-  const qs = Object.fromEntries(ALL.map((s) => [s.id, { id: s.id, q: s.q, th: s.th }]));
+  const qs = Object.fromEntries(
+    ALL.map((s) => [s.id, { id: s.id, q: s.q, th: s.th, sides: s.sides?.map((d, k) => ({ label: d.label, th: d.th, answer: k === 0 ? s.answer : d.answer ?? '' })) }]),
+  );
   const total = FAMILIES.reduce((n, f) => n + f.items.length, 0);
   return (
     <>
