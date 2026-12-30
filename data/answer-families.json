@@ -20,6 +20,12 @@
      "EX": "I can watch videos, search for new words, and keep all my notes on one tablet",
      "CAUTION": "we should take short breaks to protect our eyes",
      "END": "digital learning is the better choice for me"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer paper-based learning.",
+     "EX": "when I study vocabulary from a printed book, I can highlight words and write notes in the margins",
+     "CAUTION": "digital tools can still be useful for quick research",
+     "END": "paper-based learning is the better choice for me"
     }
    },
    {
@@ -29,6 +35,12 @@
      "EX": "I can type quickly, add pictures from the slides, and find any note in seconds",
      "CAUTION": "writing on paper can still help me remember key words",
      "END": "online notes are the better choice for me"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer taking notes on paper.",
+     "EX": "when I write key points by hand in class, I can draw arrows and simple diagrams to connect ideas",
+     "CAUTION": "typing is faster when the teacher speaks quickly",
+     "END": "notes on paper help me learn better"
     }
    },
    {
@@ -38,6 +50,12 @@
      "EX": "I can carry hundreds of e-books on my phone and look up difficult words instantly",
      "CAUTION": "printed books are easier on the eyes for long reading",
      "END": "reading on a screen suits my busy life"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer reading a printed book.",
+     "EX": "I can read a novel for hours without getting tired eyes or checking my messages",
+     "CAUTION": "e-books are more convenient when I travel",
+     "END": "printed books are more enjoyable to read"
     }
    },
    {
@@ -47,6 +65,12 @@
      "EX": "I can replay recorded lessons and study at my own pace from home",
      "CAUTION": "I still need to stay disciplined and avoid distractions",
      "END": "online learning is the better choice for me"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer studying in a classroom.",
+     "EX": "when I am in class, I can ask the teacher questions and get answers right away",
+     "CAUTION": "online lessons are useful when we cannot go to school",
+     "END": "classroom learning is more effective for me"
     }
    },
    {
@@ -56,6 +80,12 @@
      "EX": "students can join live classes from anywhere and watch the recordings again later",
      "CAUTION": "we still need some face-to-face time with teachers and friends",
      "END": "online learning fits modern life better"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer a traditional classroom.",
+     "EX": "face-to-face discussions with my classmates help me understand difficult topics",
+     "CAUTION": "online learning can be a good backup option",
+     "END": "a traditional classroom is the better place to learn"
     }
    },
    {
@@ -65,6 +95,12 @@
      "EX": "teachers can use videos, quizzes, and online games to explain difficult topics",
      "CAUTION": "technology should support teachers, not replace them",
      "END": "technology-based classes are more effective"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer a traditional class.",
+     "EX": "in my math class, the teacher explains each step on the whiteboard and checks our work immediately",
+     "CAUTION": "technology can still support some activities",
+     "END": "traditional classes help students focus"
     }
    },
    {
@@ -266,8 +302,65 @@
      "en": "self-paced",
      "th": "เรียนตามจังหวะตัวเอง"
     }
+   ],
+   "altsB": [
+    {
+     "base": "focus better",
+     "th": "มีสมาธิมากขึ้น",
+     "opts": [
+      {
+       "en": "concentrate more deeply",
+       "th": "จดจ่อได้ลึกขึ้น"
+      },
+      {
+       "en": "pay closer attention",
+       "th": "ตั้งใจมากขึ้น"
+      },
+      {
+       "en": "stay on task",
+       "th": "อยู่กับงานตรงหน้า"
+      }
+     ]
+    },
+    {
+     "base": "there are fewer distractions from screens",
+     "th": "มีสิ่งรบกวนจากหน้าจอน้อยกว่า",
+     "opts": [
+      {
+       "en": "there are no notifications or games",
+       "th": "ไม่มีการแจ้งเตือนหรือเกม"
+      },
+      {
+       "en": "students spend less time on screens",
+       "th": "ใช้เวลากับหน้าจอน้อยลง"
+      },
+      {
+       "en": "the environment is calmer and quieter",
+       "th": "บรรยากาศสงบและเงียบกว่า"
+      }
+     ]
+    },
+    {
+     "base": "remember information longer",
+     "th": "จำข้อมูลได้นานขึ้น",
+     "opts": [
+      {
+       "en": "understand lessons more deeply",
+       "th": "เข้าใจบทเรียนลึกขึ้น"
+      },
+      {
+       "en": "retain key ideas",
+       "th": "จำใจความสำคัญได้"
+      },
+      {
+       "en": "learn more effectively",
+       "th": "เรียนรู้ได้มีประสิทธิภาพกว่า"
+      }
+     ]
+    }
    ]
-  }
+  },
+  "coreB": "{OPEN} The main reason is that it helps students focus better because there are fewer distractions from screens. For example, {EX}. Moreover, it is better for our eyes and helps us remember information longer. However, {CAUTION}. Overall, I believe {END}."
  },
  {
   "id": "group",
@@ -290,6 +383,12 @@
      "EX": "when my friends and I prepare a class presentation, everyone adds something useful",
      "CAUTION": "I sometimes enjoy quiet activities alone, like reading",
      "END": "doing things in a group is more fun and useful"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer doing activities alone.",
+     "EX": "when I go jogging or draw by myself, I can enjoy the quiet time and do things my way",
+     "CAUTION": "group activities can be more fun on special occasions",
+     "END": "doing things alone suits me better"
     }
    },
    {
@@ -299,6 +398,12 @@
      "EX": "when I do not understand a math problem, my friends can explain it in a simple way",
      "CAUTION": "the group should stay focused and not just chat",
      "END": "group study helps me learn faster"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer studying individually.",
+     "EX": "before an exam, I review my notes alone in a quiet library and test myself",
+     "CAUTION": "I still ask friends for help when I get stuck",
+     "END": "studying alone helps me learn more effectively"
     }
    },
    {
@@ -308,6 +413,12 @@
      "EX": "in a science project, one person can do research while another designs the slides",
      "CAUTION": "every member must do their fair share",
      "END": "group work leads to better results"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer individual work.",
+     "EX": "when I write a report by myself, I can plan everything carefully and check the quality",
+     "CAUTION": "teamwork is necessary for very big projects",
+     "END": "individual work shows my real ability"
     }
    },
    {
@@ -317,6 +428,12 @@
      "EX": "during our school sports day, we divided the tasks and finished everything on time",
      "CAUTION": "we need a clear plan so nobody feels left out",
      "END": "working as a team is the better choice"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer individual work.",
+     "EX": "in a group project, some members may not do their fair share, but when I work alone, I know exactly what has been done",
+     "CAUTION": "I should still learn how to work with others",
+     "END": "individual work is more reliable for me"
     }
    },
    {
@@ -335,6 +452,12 @@
      "EX": "a friend might remember where I put my keys or notice something I missed",
      "CAUTION": "I would first check the obvious places by myself",
      "END": "asking for help saves time and stress"
+    },
+    "fillB": {
+     "OPEN": "If I lost something, I'd prefer to look for it by myself.",
+     "EX": "when I lost my earphones last month, I retraced my steps and found them in my bag in ten minutes",
+     "CAUTION": "I would ask for help if the item were very important",
+     "END": "solving small problems alone makes us more responsible"
     }
    }
   ],
@@ -500,8 +623,65 @@
      "en": "brainstorm",
      "th": "ระดมความคิด"
     }
+   ],
+   "altsB": [
+    {
+     "base": "concentrate better",
+     "th": "มีสมาธิมากขึ้น",
+     "opts": [
+      {
+       "en": "focus completely",
+       "th": "จดจ่อได้เต็มที่"
+      },
+      {
+       "en": "think more clearly",
+       "th": "คิดได้ชัดเจนขึ้น"
+      },
+      {
+       "en": "avoid distractions",
+       "th": "เลี่ยงสิ่งรบกวน"
+      }
+     ]
+    },
+    {
+     "base": "work at my own pace",
+     "th": "ทำตามจังหวะของตัวเอง",
+     "opts": [
+      {
+       "en": "make decisions quickly",
+       "th": "ตัดสินใจได้เร็ว"
+      },
+      {
+       "en": "manage my own time",
+       "th": "จัดการเวลาเอง"
+      },
+      {
+       "en": "follow my own plan",
+       "th": "ทำตามแผนของตัวเอง"
+      }
+     ]
+    },
+    {
+     "base": "more independent and responsible",
+     "th": "พึ่งพาตนเองและรับผิดชอบมากขึ้น",
+     "opts": [
+      {
+       "en": "more confident in my abilities",
+       "th": "มั่นใจในความสามารถตัวเองมากขึ้น"
+      },
+      {
+       "en": "better at solving problems",
+       "th": "แก้ปัญหาเก่งขึ้น"
+      },
+      {
+       "en": "more organized",
+       "th": "เป็นระเบียบมากขึ้น"
+      }
+     ]
+    }
    ]
-  }
+  },
+  "coreB": "{OPEN} The main reason is that working alone allows me to concentrate better and work at my own pace. For example, {EX}. It also helps me become more independent and responsible. However, {CAUTION}. Overall, I believe {END}."
  },
  {
   "id": "relax",
@@ -524,6 +704,12 @@
      "EX": "playing basketball for an hour makes me feel fresh and full of energy",
      "EXTRA": "make new friends and learn teamwork",
      "END": "sports are the best way to spend the afternoon"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd rather do handicrafts in the afternoon.",
+     "EX": "making bracelets or small paper models helps me forget about my homework for a while",
+     "EXTRA": "be creative and make gifts for my friends",
+     "END": "handicrafts are a calm and meaningful activity"
     }
    },
    {
@@ -533,6 +719,12 @@
      "EX": "after jogging in the park, I sleep better and focus more in class",
      "EXTRA": "spend time outdoors with friends",
      "END": "sports are good for both the body and the mind"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer reading books.",
+     "EX": "reading a good novel before bed takes me to another world and helps me sleep well",
+     "EXTRA": "learn new words and ideas",
+     "END": "reading is the best way to relax for me"
     }
    },
    {
@@ -560,6 +752,12 @@
      "EX": "new sports equipment would encourage more students to exercise after school",
      "EXTRA": "work as a team and build confidence",
      "END": "investing in sports benefits the whole school"
+    },
+    "fillB": {
+     "OPEN": "In my opinion, the school should spend the extra money on the arts.",
+     "EX": "a new music room or art studio would give students a peaceful place to express themselves",
+     "EXTRA": "discover new creative talents",
+     "END": "investing in the arts benefits the whole school"
     }
    },
    {
@@ -569,6 +767,12 @@
      "EX": "playing the guitar for a few minutes always calms me down",
      "EXTRA": "express our feelings and be creative",
      "END": "music is a great way to relax"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer to draw.",
+     "EX": "after a stressful day, I like to sketch my pets or the view from my window",
+     "EXTRA": "express my ideas freely with just a pencil and paper",
+     "END": "drawing is a simple but creative hobby"
     }
    },
    {
@@ -578,6 +782,12 @@
      "EX": "sitting under big trees in the park keeps me cool and calm",
      "EXTRA": "breathe fresh air and enjoy nature",
      "END": "a place with trees is perfect for relaxing"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer a place with flowers.",
+     "EX": "walking through a colorful flower garden in Chiang Mai made me forget all my stress",
+     "EXTRA": "take beautiful photos and enjoy the sweet smell",
+     "END": "a place with flowers is perfect for relaxing"
     }
    },
    {
@@ -587,6 +797,12 @@
      "EX": "riding my bike around the city makes me feel refreshed",
      "EXTRA": "meet friends and try new things",
      "END": "going out makes my weekends more enjoyable"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer to stay at home on weekends.",
+     "EX": "I like to sleep late, watch a movie, and cook a simple meal with my family",
+     "EXTRA": "spend quality time with my family",
+     "END": "staying at home is the best way to recharge"
     }
    },
    {
@@ -770,8 +986,65 @@
      "en": "refreshing",
      "th": "สดชื่น"
     }
+   ],
+   "altsB": [
+    {
+     "base": "relax quietly",
+     "th": "ผ่อนคลายอย่างสงบ",
+     "opts": [
+      {
+       "en": "calm down",
+       "th": "ใจเย็นลง"
+      },
+      {
+       "en": "rest my mind",
+       "th": "พักสมอง"
+      },
+      {
+       "en": "feel peaceful",
+       "th": "รู้สึกสงบ"
+      }
+     ]
+    },
+    {
+     "base": "recharge my energy",
+     "th": "ชาร์จพลัง",
+     "opts": [
+      {
+       "en": "reduce my stress",
+       "th": "ลดความเครียด"
+      },
+      {
+       "en": "clear my mind",
+       "th": "ทำให้หัวโล่ง"
+      },
+      {
+       "en": "feel refreshed",
+       "th": "รู้สึกสดชื่น"
+      }
+     ]
+    },
+    {
+     "base": "after a busy day",
+     "th": "หลังวันที่ยุ่ง",
+     "opts": [
+      {
+       "en": "after a long week",
+       "th": "หลังสัปดาห์ที่ยาวนาน"
+      },
+      {
+       "en": "after hours of studying",
+       "th": "หลังเรียนหลายชั่วโมง"
+      },
+      {
+       "en": "during exam periods",
+       "th": "ช่วงสอบ"
+      }
+     ]
+    }
    ]
-  }
+  },
+  "coreB": "{OPEN} The main reason is that it helps me relax quietly and recharge my energy after a busy day. For example, {EX}. It also gives me a chance to {EXTRA}. Overall, I believe {END}."
  },
  {
   "id": "time",
@@ -794,6 +1067,12 @@
      "EX": "a ten-minute break after each class lets me rest my eyes and get ready for the next lesson",
      "EXTRA": "I do not feel tired or sleepy in the afternoon",
      "END": "short breaks are better for learning"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer one long break during the day.",
+     "EX": "with a one-hour break, I can eat lunch slowly and still review my notes in the library",
+     "EXTRA": "students can join club activities at lunchtime",
+     "END": "one long break is better for students"
     }
    },
    {
@@ -803,6 +1082,12 @@
      "EX": "a short break gives me enough time to drink some water and review my notes",
      "EXTRA": "the school day does not finish too late",
      "END": "short breaks keep students focused"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer a long break between classes.",
+     "EX": "a thirty-minute break lets me have a snack, chat with friends, and come back to class refreshed",
+     "EXTRA": "it reduces stress during a busy school day",
+     "END": "long breaks help students stay healthy and focused"
     }
    },
    {
@@ -812,6 +1097,12 @@
      "EX": "if school ends at two o'clock, I have the whole afternoon for homework and sports",
      "EXTRA": "my brain is usually fresh in the morning",
      "END": "an early schedule is more productive"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer to start and finish school late.",
+     "EX": "teenagers need more sleep, and many of my classmates feel sleepy during the first period",
+     "EXTRA": "students are usually more active and focused later in the morning",
+     "END": "a later schedule would help students get better grades"
     }
    },
    {
@@ -821,6 +1112,12 @@
      "EX": "a one-week trip lets me relax without forgetting what I learned at school",
      "EXTRA": "short holidays are cheaper and easier to plan",
      "END": "short holidays are the better choice"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer long holidays.",
+     "EX": "during a long summer break, I can travel with my family and also take an extra course",
+     "EXTRA": "I have time to try new hobbies and learn new skills",
+     "END": "long holidays are more valuable"
     }
    },
    {
@@ -830,6 +1127,12 @@
      "EX": "I write a shopping list and buy everything at the supermarket on Saturday morning",
      "EXTRA": "it saves money on transportation",
      "END": "one shopping trip is more efficient"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer to do my shopping in several shorter trips.",
+     "EX": "I stop at a small market near my home after school to buy fresh fruit for dinner",
+     "EXTRA": "less food goes to waste because I only buy what I need",
+     "END": "shorter trips are more flexible"
     }
    },
    {
@@ -1004,8 +1307,47 @@
      "en": "burnout",
      "th": "ภาวะหมดไฟ"
     }
+   ],
+   "altsB": [
+    {
+     "base": "rest properly",
+     "th": "พักผ่อนอย่างเต็มที่",
+     "opts": [
+      {
+       "en": "recharge fully",
+       "th": "ชาร์จพลังเต็มที่"
+      },
+      {
+       "en": "relax completely",
+       "th": "ผ่อนคลายเต็มที่"
+      },
+      {
+       "en": "take care of myself",
+       "th": "ดูแลตัวเอง"
+      }
+     ]
+    },
+    {
+     "base": "without rushing",
+     "th": "โดยไม่ต้องรีบ",
+     "opts": [
+      {
+       "en": "at a comfortable pace",
+       "th": "ในจังหวะที่สบาย"
+      },
+      {
+       "en": "without feeling stressed",
+       "th": "โดยไม่รู้สึกเครียด"
+      },
+      {
+       "en": "in a more balanced way",
+       "th": "อย่างสมดุลมากขึ้น"
+      }
+     ]
+    }
    ]
-  }
+  },
+  "coreB": "{OPEN} The main reason is that it gives me more time to rest properly and enjoy my day without rushing. For example, {EX}. Moreover, {EXTRA}. Overall, I think {END}."
  },
  {
   "id": "experience",
@@ -1026,6 +1368,11 @@
      "OPEN": "If I had to choose, I'd prefer a small class.",
      "EX": "in a class of fifteen students, the teacher can answer everyone's questions and give quick feedback",
      "END": "small classes are more effective"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer a class with many students.",
+     "EX": "in a large class discussion, classmates share different experiences that help me see a topic from new perspectives",
+     "END": "larger classes can be more lively and interesting"
     }
    },
    {
@@ -1034,6 +1381,11 @@
      "OPEN": "If I had to choose, I'd prefer a small university.",
      "EX": "professors can remember my name, give me personal advice, and help me when I struggle",
      "END": "a small university offers a more supportive environment"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer a large university.",
+     "EX": "a big university usually has modern laboratories, large libraries, and many student clubs",
+     "END": "a large university gives students more choices for their future"
     }
    },
    {
@@ -1042,6 +1394,11 @@
      "OPEN": "In my opinion, schools should invest more in outdoor learning.",
      "EX": "students can study plants in a school garden instead of only reading about them in a textbook",
      "END": "outdoor learning is worth the investment"
+    },
+    "fillB": {
+     "OPEN": "In my opinion, schools should invest more in traditional classrooms.",
+     "EX": "with better projectors and air conditioning, students can study well even during the hot or rainy season",
+     "END": "improving classrooms benefits every student every day"
     }
    },
    {
@@ -1050,6 +1407,11 @@
      "OPEN": "If I had to choose, I'd prefer doing a hands-on project.",
      "EX": "building a simple robot in class taught me more than reading a whole chapter",
      "END": "learning by doing is the best way to learn"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer learning from a textbook.",
+     "EX": "before an exam, I can review the summary at the end of each chapter and practice the exercises",
+     "END": "textbooks are a reliable way to learn"
     }
    },
    {
@@ -1066,6 +1428,11 @@
      "OPEN": "Yes, I really like visiting museums.",
      "EX": "at the science museum, I could touch real fossils and try fun experiments with my friends",
      "END": "museums are a great place to learn"
+    },
+    "fillB": {
+     "OPEN": "To be honest, I prefer learning from books and videos to visiting museums.",
+     "EX": "I can watch a documentary at home and learn about history in a clear, step-by-step way",
+     "END": "books and videos are more useful for me"
     }
    }
   ],
@@ -1213,8 +1580,65 @@
      "en": "supportive environment",
      "th": "สภาพแวดล้อมที่ส่งเสริม"
     }
+   ],
+   "altsB": [
+    {
+     "base": "more resources",
+     "th": "แหล่งเรียนรู้มากกว่า",
+     "opts": [
+      {
+       "en": "more opportunities",
+       "th": "โอกาสมากกว่า"
+      },
+      {
+       "en": "a wider range of ideas",
+       "th": "ความคิดที่หลากหลายกว่า"
+      },
+      {
+       "en": "better facilities",
+       "th": "สิ่งอำนวยความสะดวกที่ดีกว่า"
+      }
+     ]
+    },
+    {
+     "base": "a clear structure",
+     "th": "โครงสร้างที่ชัดเจน",
+     "opts": [
+      {
+       "en": "a step-by-step plan",
+       "th": "แผนทีละขั้น"
+      },
+      {
+       "en": "an organized environment",
+       "th": "สภาพแวดล้อมที่เป็นระเบียบ"
+      },
+      {
+       "en": "a reliable system",
+       "th": "ระบบที่เชื่อถือได้"
+      }
+     ]
+    },
+    {
+     "base": "a strong foundation of knowledge",
+     "th": "พื้นฐานความรู้ที่แน่น",
+     "opts": [
+      {
+       "en": "solid basic skills",
+       "th": "ทักษะพื้นฐานที่มั่นคง"
+      },
+      {
+       "en": "good study habits",
+       "th": "นิสัยการเรียนที่ดี"
+      },
+      {
+       "en": "a deeper understanding",
+       "th": "ความเข้าใจที่ลึกขึ้น"
+      }
+     ]
+    }
    ]
-  }
+  },
+  "coreB": "{OPEN} The main reason is that it gives students more resources and a clear structure for learning. For example, {EX}. It also helps students build a strong foundation of knowledge. Overall, I believe {END}."
  },
  {
   "id": "lifeskill",
@@ -1291,6 +1715,11 @@
      "OPEN": "If I had to choose, I'd prefer to study a wide variety of subjects.",
      "EX": "learning both science and art helps students discover what they are really good at",
      "END": "a variety of subjects gives students more choices"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer to focus deeply on one subject.",
+     "EX": "if I focus on computer science, I can spend more time learning programming and building real projects",
+     "END": "specialization helps students succeed in a competitive job market"
     }
    }
   ],
@@ -1438,8 +1867,47 @@
      "en": "apply",
      "th": "นำไปใช้"
     }
+   ],
+   "altsB": [
+    {
+     "base": "real expertise",
+     "th": "ความเชี่ยวชาญจริง",
+     "opts": [
+      {
+       "en": "strong skills",
+       "th": "ทักษะที่แข็งแรง"
+      },
+      {
+       "en": "deep knowledge",
+       "th": "ความรู้เชิงลึก"
+      },
+      {
+       "en": "professional skills",
+       "th": "ทักษะระดับมืออาชีพ"
+      }
+     ]
+    },
+    {
+     "base": "a successful career",
+     "th": "อาชีพที่ประสบความสำเร็จ",
+     "opts": [
+      {
+       "en": "better job opportunities",
+       "th": "โอกาสงานที่ดีกว่า"
+      },
+      {
+       "en": "a clear career path",
+       "th": "เส้นทางอาชีพที่ชัดเจน"
+      },
+      {
+       "en": "greater confidence",
+       "th": "ความมั่นใจที่มากขึ้น"
+      }
+     ]
+    }
    ]
-  }
+  },
+  "coreB": "{OPEN} The main reason is that focusing on what matters most helps students develop real expertise for the future. For example, {EX}. Moreover, it can lead to a successful career. Overall, I believe {END}."
  },
  {
   "id": "personal",
@@ -1554,6 +2022,14 @@
      "EX": "last year I made a photo album for my best friend, and she almost cried",
      "EXTRA": "They also do not need to cost a lot of money.",
      "END": "the thought behind a gift matters most"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd rather give someone an expensive, high-quality gift.",
+     "IT": "high-quality gifts",
+     "R": "they usually last longer and can be used every day",
+     "EX": "my parents gave me a good watch for my birthday, and I still wear it every day",
+     "EXTRA": "They also show how much we value the person.",
+     "END": "a useful, high-quality gift is a great choice"
     }
    },
    {
@@ -1729,6 +2205,12 @@
      "EX": "when my headphones stopped working, a small repair made them work like new",
      "EXTRA": "save money and reduce waste",
      "END": "fixing things is smarter than replacing them"
+    },
+    "fillB": {
+     "OPEN": "If an item breaks, I'd prefer to replace it.",
+     "EX": "when my old phone broke, repairing it was expensive, so I bought a new one with a better battery",
+     "EXTRA": "save time and get better technology",
+     "END": "replacing broken things is sometimes smarter"
     }
    },
    {
@@ -1747,6 +2229,12 @@
      "EX": "if students can choose how to finish a project, they often become more creative",
      "EXTRA": "become more independent and responsible",
      "END": "flexible rules work best when students act responsibly"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd prefer strict rules.",
+     "EX": "when a school has strict rules about phones, students pay more attention in class",
+     "EXTRA": "learn discipline and responsibility",
+     "END": "strict rules create a better learning environment"
     }
    },
    {
@@ -1756,6 +2244,12 @@
      "EX": "if a child forgets their homework once, they will remember it next time",
      "EXTRA": "build confidence and problem-solving skills",
      "END": "a balance of guidance and freedom is the best approach"
+    },
+    "fillB": {
+     "OPEN": "In my opinion, parents should let their children learn from their mistakes.",
+     "EX": "if a child forgets their homework and gets a low score once, they will be more careful next time",
+     "EXTRA": "become independent and solve problems on their own",
+     "END": "making mistakes is an important part of growing up"
     }
    },
    {
@@ -1765,6 +2259,12 @@
      "EX": "I once ordered Thai green curry for a friend from Japan, and she loved it",
      "EXTRA": "share their culture and create great memories",
      "END": "trying new food together makes a meal more fun"
+    },
+    "fillB": {
+     "OPEN": "If I had to choose, I'd choose a dish I really love.",
+     "EX": "I always order my favorite pad kra pao, and my friends usually love it too",
+     "EXTRA": "share something special and enjoy the meal together",
+     "END": "sharing our favorite food is a great way to connect"
     }
    }
   ],

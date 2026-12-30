@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { EnTh, Family } from '@/lib/families';
+import type { Alt, EnTh, Family } from '@/lib/families';
 import SpeakButton, { speak } from './Speak';
 
 const SAVE_OK = /^[a-z][a-z' -]{0,40}$/i;
@@ -50,9 +50,9 @@ const TABS: [Tab, string][] = [
 ];
 
 /** คลังคำศัพท์ของชุดคำตอบ + ตัวเลือกให้กดใส่ลงคำตอบได้ทันที */
-export default function VocabBank({ f, onPick }: { f: Family; onPick: (base: string, idx: number) => void }) {
+export default function VocabBank({ f, onPick, alts }: { f: Family; onPick: (base: string, idx: number) => void; alts?: Alt[] }) {
   const [tab, setTab] = useState<Tab>('alts');
-  const v = f.vocab;
+  const v = { ...f.vocab, alts: alts ?? f.vocab.alts };
   return (
     <details className="vbank">
       <summary>📚 คลังคำศัพท์ชุดนี้ <small className="muted">· {v.alts.reduce((n, a) => n + a.opts.length, 0) + v.upgrade.length + v.reasons.length + v.examples.length + v.words.length} คำ/วลี</small></summary>
@@ -117,17 +117,22 @@ function shuffle<T>(a: T[]) {
 }
 const pick = <T,>(a: T[], n: number) => shuffle(a).slice(0, n);
 
-function fillOf(f: Family, item: Family['items'][number]) {
-  return f.core.replace(/\{([A-Z]+)\}/g, (_, k) => item.fill[k] ?? '');
+function fillOf(core: string, fill: Record<string, string>) {
+  return core.replace(/\{([A-Z]+)\}/g, (_, k) => fill[k] ?? '');
 }
 
 export function buildQuiz(fams: Family[], all: Family[], n = 10): Qz[] {
-  const words = fams.flatMap((f) => [...f.vocab.words, ...f.vocab.alts.flatMap((a) => a.opts)]);
-  const poolWords = all.flatMap((f) => [...f.vocab.words, ...f.vocab.alts.flatMap((a) => a.opts)]);
+  const altsAll = (f: Family) => [...f.vocab.alts, ...(f.vocab.altsB ?? [])];
+  const words = fams.flatMap((f) => [...f.vocab.words, ...altsAll(f).flatMap((a) => a.opts)]);
+  const poolWords = all.flatMap((f) => [...f.vocab.words, ...altsAll(f).flatMap((a) => a.opts)]);
   const ups = fams.flatMap((f) => f.vocab.upgrade);
   const poolUps = all.flatMap((f) => f.vocab.upgrade);
-  const alts = fams.flatMap((f) => f.vocab.alts.map((a) => ({ f, a })));
-  const poolAltPhrases = all.flatMap((f) => f.vocab.alts.flatMap((a) => [a.base, ...a.opts.map((o) => o.en)]));
+  // วลีสลับได้ทั้งโครงหลัก และโครงฝั่งตรงข้าม (เฉพาะข้อที่มีคำตอบฝั่งตรงข้าม)
+  const alts = fams.flatMap((f) => [
+    ...f.vocab.alts.map((a) => ({ a, texts: f.items.map((it) => fillOf(f.core, it.fill)) })),
+    ...(f.vocab.altsB ?? []).map((a) => ({ a, texts: f.items.filter((it) => it.fillB).map((it) => fillOf(f.coreB ?? f.core, it.fillB!)) })),
+  ]).filter((x) => x.texts.length);
+  const poolAltPhrases = all.flatMap((f) => altsAll(f).flatMap((a) => [a.base, ...a.opts.map((o) => o.en)]));
   const out: Qz[] = [];
   const mk = {
     th: () => {
@@ -141,9 +146,8 @@ export function buildQuiz(fams: Family[], all: Family[], n = 10): Qz[] {
       return { kind: '⬆️ อัปเกรด B2', prompt: `“${u.basic}”`, sub: `เปลี่ยนเป็นคำระดับ B2 ที่ความหมายเดียวกัน (${u.th})`, answer: u.b2, options: shuffle([u.b2, ...wrong]), th: u.th };
     },
     fill: () => {
-      const { f, a } = pick(alts, 1)[0];
-      const item = pick(f.items, 1)[0];
-      const text = fillOf(f, item);
+      const { a, texts } = pick(alts, 1)[0];
+      const text = pick(texts, 1)[0];
       const blank = text.replace(a.base, '_____');
       const wrong = pick(poolAltPhrases.filter((x) => x !== a.base && !a.opts.some((o) => o.en === x)), 3);
       return { kind: '✍️ เติมคำในคำตอบ', prompt: blank, sub: 'เลือกวลีที่เติมแล้วได้ความหมายถูกต้อง', answer: a.base, options: shuffle([a.base, ...wrong]), th: a.th };
