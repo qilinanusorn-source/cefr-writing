@@ -138,9 +138,8 @@ middleware.ts             กันหน้าเว็บ/API ถ้ายั�
 scripts/init-db.mjs       สร้างตาราง TiDB + seed
 ```
 
-## อัปเดต: ติดตั้งบนมือถือ + คู่มือ Speaking + คุยกับ AI
+## อัปเดต: ติดตั้งบนมือถือ + คู่มือ Speaking
 
 - **ติดตั้งเป็นแอป (PWA):** Android/Chrome กดปุ่ม "ติดตั้ง" ในหน้าเมนู · iPhone ใช้ Safari → แชร์ → เพิ่มไปยังหน้าจอโฮม (ไอคอนชื่อ "Personal Note")
 - **เร็วขึ้น:** Service Worker (`public/sw.js`) เก็บไฟล์ JS/CSS, ฟอนต์, พจนานุกรม และหน้าที่เคยเปิดไว้ในเครื่อง · เน็ตช้าเกิน 3 วิหรือออฟไลน์จะเปิดจากที่เก็บไว้ · กด "ออก" แล้วหน้าที่เก็บไว้จะถูกล้าง
 - **คู่มือ Speaking** (`/speaking/prep`) + ตัวอย่างคำตอบ 29 ข้อ พร้อมคำแปล — ข้อมูลอยู่ใน `data/speaking-prep.json` (สรุปจากเอกสารของครูนุ่น วริศรา)
-- **ฝึกคุยกับ AI** (`/speaking/chat`): สร้างคีย์ฟรีที่ aistudio.google.com/apikey แล้วใส่ `GEMINI_API_KEY` ใน Vercel → Environment Variables แล้ว Redeploy · รัน `npm run db:init` อีกครั้งเพื่อสร้างตาราง `chat_usage` (ตัวนับจำกัดรอบ/วัน)

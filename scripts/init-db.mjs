@@ -47,10 +47,6 @@ const statements = [
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uq_user_word (user_name, word)
   )`,
-  `CREATE TABLE IF NOT EXISTS chat_usage (
-    day DATE PRIMARY KEY,
-    turns INT NOT NULL DEFAULT 0
-  )`,
 ];
 
 for (const sql of statements) {

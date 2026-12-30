@@ -12,7 +12,6 @@ export default function SpeakingList() {
         <div className="menu-actions" style={{ marginBottom: 14 }}>
           <Link className="btn" href="/speaking/prep" prefetch={false}>📘 คู่มือเตรียมสอบ <small>7 Templates · 20 Reasons · 9 กลุ่มหัวข้อ</small></Link>
           <Link className="btn" href="/speaking/families" prefetch={false}>♻️ คำตอบชุดเดียวใช้ได้หลายข้อ <small>64 ข้อ → 8 ชุด</small></Link>
-          <Link className="btn ghost" href="/speaking/chat" prefetch={false}>🤖 ฝึกคุยกับ AI แบบสด</Link>
         </div>
 
         <details className="card" style={{ marginBottom: 14 }} open>

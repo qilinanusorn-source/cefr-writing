@@ -118,10 +118,6 @@ export default function PrepGuide() {
             </details>
           ))}
         </section>
-
-        <p style={{ marginTop: 16 }}>
-          <Link href="/speaking/chat" prefetch={false} className="btn" style={{ width: '100%', textDecoration: 'none' }}>🤖 ลองใช้จริงกับ AI คุมสอบ →</Link>
-        </p>
       </main>
     </>
   );
