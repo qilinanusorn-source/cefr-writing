@@ -18,7 +18,7 @@ export default async function SpeakingPage({ params }: { params: Promise<{ id: s
   const next = speaking[(i + 1) % speaking.length];
   return (
     <>
-      <TopBar back="/speaking" backLabel="คำถาม" />
+      <TopBar back={`/speaking${familyOf(item.id) ? `#fam-${familyOf(item.id)!.id}:${item.id}` : ''}`} backLabel="การพูด" />
       <main className="wrap">
         <SpeakingPractice item={item} family={familyOf(item.id)} />
         <p style={{ marginTop: 14 }}>

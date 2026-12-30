@@ -7,8 +7,9 @@ import SpeakButton from './Speak';
 import Sign from './Sign';
 import MemoryClip from './MemoryClip';
 import VocabBank, { VocabQuiz } from './VocabBank';
+import { translate } from '@/lib/lookup';
 
-type Q = { id: string; q: string; th?: string; sides?: { label: string; th: string; answer: string }[] };
+type Q = { id: string; q: string; th?: string; src?: string; vocab?: { en: string; th: string }[]; sides?: { label: string; th: string; answer: string }[] };
 
 function split(core: string) {
   return core.split(/(\{[A-Z]+\})/).filter(Boolean);
@@ -131,6 +132,22 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
       ⇄ ตอบอีกฝั่ง: <b>{other.label}</b>
     </button>
   ) : null;
+  const idx = f.items.findIndex((i) => i.id === sel);
+  const go = (d: number) => {
+    const n = f.items[(idx + d + f.items.length) % f.items.length];
+    setSel(n.id);
+    setView(null);
+  };
+  const [thai, setThai] = useState<Record<string, string>>({});
+  const [showThai, setShowThai] = useState(false);
+  useEffect(() => {
+    if (!showThai || thai[spoken] !== undefined) return;
+    const ac = new AbortController();
+    translate(spoken, ac.signal)
+      .then((t) => setThai((m) => ({ ...m, [spoken]: t || 'แปลไม่ได้' })))
+      .catch(() => {});
+    return () => ac.abort();
+  }, [showThai, spoken, thai]);
   const firstEnd = (t: string) => {
     const m = t.match(/^.*?[.!?](\s|$)/);
     return m ? m[0].length : t.length;
@@ -146,16 +163,19 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
         <p className="note" style={{ marginTop: 8 }}>💡 {f.tip}</p>
       </div>
 
-      <div className="fam-label" style={{ marginTop: 12 }}>เลือกหัวข้อ แล้วดูว่าเปลี่ยนคำตรงไหนบ้าง</div>
-      <div className="fam-chips">
-        {f.items.map((i) => (
-          <button key={i.id} className={i.id === sel ? 'on' : ''} onClick={() => { setSel(i.id); setView(null); }}>
-            {qs[i.id]?.q ?? i.id}
-          </button>
-        ))}
+      <div className="fam-label" style={{ marginTop: 12 }}>เลือกคำถาม แล้วดูว่าเปลี่ยนคำตรงไหนบ้าง</div>
+      <div className="q-pick">
+        <button className="icon-btn" onClick={() => go(-1)} aria-label="ข้อก่อนหน้า">◀</button>
+        <select className="input" value={sel} onChange={(e) => { setSel(e.target.value); setView(null); }}>
+          {f.items.map((i, k) => (
+            <option key={i.id} value={i.id}>{k + 1}. {qs[i.id]?.q ?? i.id}</option>
+          ))}
+        </select>
+        <button className="icon-btn" onClick={() => go(1)} aria-label="ข้อถัดไป">▶</button>
       </div>
 
       <div className="fam-answer">
+        <div className="q-meta"><span>ข้อ {idx + 1}/{f.items.length}</span>{q?.src && <span className="src-tag">{q.src}</span>}</div>
         <b className="fam-q">{q?.q}</b>
         {q?.th && <div className="muted" style={{ fontSize: 13 }}>{q.th}</div>}
         {sides && (
@@ -184,8 +204,16 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
           <SpeakButton text={spoken} label="ฟัง" />
           <SpeakButton text={spoken} label="ช้า ๆ" slow />
           <MemoryClip key={`${sel}${cur}`} paras={[{ en: spoken }]} title={q?.q} label="🎬 คลิป" className="btn small ghost" />
-          <Link href={`/speaking/${sel}`} prefetch={false} className="btn small">ฝึกข้อนี้ →</Link>
+          <button className={`btn small ghost${showThai ? ' on' : ''}`} onClick={() => setShowThai((v) => !v)}>🇹🇭 แปลไทย</button>
+          <Link href={`/speaking/${sel}`} prefetch={false} className="btn small">⏱️ ฝึกข้อนี้ →</Link>
         </div>
+        {showThai && <p className="ans-th">{thai[spoken] ?? 'กำลังแปล…'}</p>}
+        {!!q?.vocab?.length && (
+          <details className="sheet-vocab">
+            <summary>📝 ศัพท์ B2–C1 ของข้อนี้ (จากชีทครู · {q.vocab.length} คำ)</summary>
+            <ul>{q.vocab.map((v) => <li key={v.en}><SpeakButton text={v.en} label="" /> <b>{v.en}</b> — {v.th}</li>)}</ul>
+          </details>
+        )}
         {Object.values(alt).some(Boolean) && (
           <button className="link-btn" onClick={() => setAlt({})}>↺ กลับเป็นคำเดิม</button>
         )}
@@ -201,6 +229,20 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
 
 export default function FamiliesView({ families, qs }: { families: Family[]; qs: Record<string, Q> }) {
   const [target, setTarget] = useState<{ fam?: string; q?: string }>({});
+  const [find, setFind] = useState('');
+  const hits = find.trim().length < 2 ? [] : families.flatMap((f) =>
+    f.items.filter((i) => {
+      const x = qs[i.id];
+      const t = find.toLowerCase();
+      return x && (x.q.toLowerCase().includes(t) || (x.th ?? '').includes(find.trim()));
+    }).map((i) => ({ f, id: i.id })),
+  ).slice(0, 8);
+  const jump = (fam: string, q: string) => {
+    setFind('');
+    history.replaceState(null, '', `#fam-${fam}:${q}`);
+    setTarget({ fam, q });
+    setTimeout(() => document.getElementById(`fam-${fam}`)?.scrollIntoView({ behavior: 'smooth' }), 50);
+  };
   useEffect(() => {
     // ลิงก์แบบ #fam-tech:sp-notes → เปิดชุดนั้นและเลือกข้อนั้นให้เลย
     const read = () => {
@@ -225,9 +267,25 @@ export default function FamiliesView({ families, qs }: { families: Family[]; qs:
         </div>
         <VocabQuiz fams={families} all={families} label="🎯 ฝึกรวมทุกชุด" />
       </div>
-      <nav className="chips">
+      <div className="q-search">
+        <input className="input" placeholder="🔍 ค้นหาคำถาม เช่น phone, holiday, ครอบครัว…" value={find} onChange={(e) => setFind(e.target.value)} />
+        {hits.length > 0 && (
+          <ul className="q-hits">
+            {hits.map((h) => (
+              <li key={h.id}>
+                <button onClick={() => jump(h.f.id, h.id)}>
+                  <span>{h.f.icon}</span>
+                  <span><b>{qs[h.id].q}</b><small>{qs[h.id].th}</small></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {find.trim().length >= 2 && !hits.length && <p className="muted" style={{ fontSize: 13 }}>ไม่พบคำถามนี้</p>}
+      </div>
+      <nav className="chips fam-nav">
         {families.map((f) => (
-          <a key={f.id} href={`#fam-${f.id}`}>{f.icon} {f.name.split(' / ')[0]}</a>
+          <a key={f.id} href={`#fam-${f.id}`}>{f.icon} {f.name.split(/ \/ | \(/)[0]} <small>{f.items.length}</small></a>
         ))}
       </nav>
       {families.map((f) => (

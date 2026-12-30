@@ -686,3 +686,29 @@ strong.sign.soft { font-weight: 700; color: #c2473f; }
 .side-now b { color: var(--accent); }
 .input { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font: inherit; font-size: 16px; }
 .input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ===== Speaking main page ===== */
+.howto { margin: 4px 0 14px; padding-left: 20px; font-size: 14px; line-height: 1.8; }
+.q-search { position: relative; margin-bottom: 10px; }
+.q-hits { list-style: none; margin: 6px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.q-hits button { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; padding: 8px 10px; border: 0; background: none; border-radius: 8px; cursor: pointer; }
+.q-hits button:hover { background: var(--accent-soft); }
+.q-hits b { display: block; font-size: 14px; }
+.q-hits small { display: block; font-size: 12px; color: var(--muted); }
+.fam-nav { position: sticky; top: 56px; z-index: 5; background: rgba(245,242,234,.95); padding: 6px 0; margin-bottom: 8px; }
+.fam-nav small { opacity: .6; margin-left: 2px; }
+.fam { scroll-margin-top: 110px; }
+.q-pick { display: flex; gap: 6px; align-items: center; }
+.q-pick .input { flex: 1; min-width: 0; padding: 9px 10px; font-size: 14px; }
+.q-pick .icon-btn { flex: 0 0 auto; }
+.q-meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.src-tag { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 8px; }
+.ans-th { margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; background: #f6f1e6; font-size: 14px; line-height: 1.7; }
+.btn.on { background: var(--accent-soft); }
+.sheet-vocab { margin-top: 10px; font-size: 14px; }
+.sheet-vocab summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.sheet-vocab ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.sheet-vocab li { padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.prep section.card, .prep .group { padding: 14px 16px; }
+.tpl-samples { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.tpl-samples a { margin-right: 0; }

@@ -309,7 +309,7 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
                     <li key={s.id}><a href={`/speaking/${s.id}`}>{s.q}</a></li>
                   ))}
                 </ul>
-                <a className="btn small" href={`/speaking/families#fam-${family.id}:${item.id}`}>ดูว่าเปลี่ยนคำตรงไหน →</a>
+                <a className="btn small" href={`/speaking#fam-${family.id}:${item.id}`}>ดูว่าเปลี่ยนคำตรงไหน →</a>
               </div>
             )}
             {item.answerTh && side === 0 && (

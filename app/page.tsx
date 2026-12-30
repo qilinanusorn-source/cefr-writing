@@ -39,8 +39,7 @@ export default function Menu() {
             </div>
           </div>
           <div className="menu-actions">
-            <Link className="btn" href="/speaking">📋 จากแนวข้อสอบ <small>({speaking.length} + ตัวอย่าง 29 ข้อ)</small></Link>
-            <Link className="btn ghost" href="/speaking/families">♻️ คำตอบชุดเดียวใช้ได้หลายข้อ</Link>
+            <Link className="btn" href="/speaking">🗣️ เริ่มฝึกพูด <small>({speaking.length + 29} ข้อ · 8 ชุดคำตอบ)</small></Link>
           </div>
         </section>
 
