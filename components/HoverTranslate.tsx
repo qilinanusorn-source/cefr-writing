@@ -157,6 +157,8 @@ export default function HoverTranslate() {
   const hide = useCallback(() => {
     if (sentenceTimer.current) clearTimeout(sentenceTimer.current);
     keyRef.current = '';
+    // ปิดหน้าต่างแปล → ล้างข้อความที่เลือกค้างไว้ด้วย ไม่งั้นคลิกครั้งถัดไปจะนับเป็น "ลากคลุม" ซ้ำแล้วเด้งขึ้นมาอีก
+    if (tipRef.current?.classList.contains('tr-modal')) window.getSelection()?.removeAllRanges();
     setTip(null);
   }, []);
 
@@ -177,6 +179,7 @@ export default function HoverTranslate() {
         return;
       }
       if (timer.current) clearTimeout(timer.current);
+      if (e.buttons) return; // กำลังลากคลุมข้อความ → ยังไม่ต้องแปลคำใต้เมาส์
       const { clientX: x, clientY: y } = e;
       timer.current = setTimeout(() => {
         if (isModal() || window.getSelection()?.toString().trim()) return;
@@ -202,9 +205,20 @@ export default function HoverTranslate() {
     };
     const onTouch = () => (lastTouch.current = Date.now());
 
+    // เริ่มกดเมาส์ (อาจกำลังจะลากคลุม) → ยกเลิกคำแปลรายคำที่รออยู่/เปิดอยู่ จะได้ไม่เด้งซ้อนกับคำแปลวลี
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || isModal() || overTip(e.target)) return;
+      if (timer.current) clearTimeout(timer.current);
+      if (keyRef.current) hide();
+    };
+
     // ลากคลุมหลายคำ → แปลทั้งวลี
-    const onSelectEnd = () => {
-      setTimeout(() => {
+    let selTimer: ReturnType<typeof setTimeout> | null = null;
+    const onSelectEnd = (e: MouseEvent | TouchEvent) => {
+      // คลิกในหน้าต่างคำแปลเอง (เช่นปุ่ม "ปิด") หรือคลิกขวา ไม่ใช่การลากคลุม
+      if (isModal() || overTip(e.target) || ('button' in e && e.button !== 0)) return;
+      if (selTimer) clearTimeout(selTimer); // มือถือยิงทั้ง touchend และ mouseup → นับครั้งเดียว
+      selTimer = setTimeout(() => {
         const sel = window.getSelection();
         const text = sel?.toString().replace(/\s+/g, ' ').trim() ?? '';
         if (!sel || !sel.rangeCount || text.split(' ').length < 2 || text.length > 500 || !/[A-Za-z]/.test(text)) return;
@@ -218,6 +232,7 @@ export default function HoverTranslate() {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && hide();
 
     document.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerdown', onDown, { passive: true });
     document.addEventListener('click', onClick, true);
     document.addEventListener('touchstart', onTouch, { passive: true });
     document.addEventListener('mouseup', onSelectEnd);
@@ -226,6 +241,7 @@ export default function HoverTranslate() {
     window.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerdown', onDown);
       document.removeEventListener('click', onClick, true);
       document.removeEventListener('touchstart', onTouch);
       document.removeEventListener('mouseup', onSelectEnd);
@@ -233,6 +249,7 @@ export default function HoverTranslate() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('keydown', onKey);
       if (timer.current) clearTimeout(timer.current);
+      if (selTimer) clearTimeout(selTimer);
     };
   }, [on, show, hide]);
 
