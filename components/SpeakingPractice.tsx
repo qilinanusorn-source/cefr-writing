@@ -24,18 +24,14 @@ export type SpeakItem = {
 
 const THINK = 15;
 const ANSWER = 45;
+// โครงเดียวใช้ทุกข้อ (ตรงกับการ์ด "จำน้อยสุด")
 const STEPS = [
-  { k: 'In my opinion,', th: 'ขึ้นต้นด้วย In my opinion, แล้วย้อนตอบสิ่งที่โจทย์ถาม' },
-  { k: 'The main reason is that…', th: 'ให้เหตุผล 1 เหตุผล' },
-  { k: 'For example,…', th: 'ยกตัวอย่าง 1 ตัวอย่าง' },
-  { k: 'I strongly believe that…', th: 'สรุป เน้นย้ำคำตอบแรก + ใจความสั้น ๆ' },
-];
-const PREP_STEPS = [
-  { k: 'Choice', th: 'เลือก / บอกจุดยืน ด้วยประโยคเปิดที่ตรงแบบคำถาม' },
-  { k: 'Reason', th: 'The main reason is that… / It helps… / It allows…' },
-  { k: 'Example', th: 'For example,… ยกตัวอย่างสั้น ๆ 1 อย่าง' },
-  { k: 'Extra benefit / contrast', th: 'It also… / However,… / Although… (ใส่ถ้ายังมีเวลา)' },
-  { k: 'Conclusion', th: 'Overall, I think/believe… สรุปย้ำคำตอบ' },
+  { k: 'ประโยคเปิด', th: 'In my opinion, … ตอบโจทย์ตรง ๆ โดยยืมคำจากคำถาม' },
+  { k: 'The main reason is that… because…', th: 'เหตุผลหลัก + เหตุผลของชุด' },
+  { k: 'For example,…', th: 'ตัวอย่างของชุด' },
+  { k: 'It also…', th: 'ข้อดีเพิ่มอีก 1 อย่าง' },
+  { k: 'However,…', th: 'ข้อควรระวังสั้น ๆ' },
+  { k: 'Overall, I believe…', th: 'สรุปย้ำคำตอบ' },
 ];
 
 type Phase = 'idle' | 'think' | 'answer' | 'done';
@@ -179,17 +175,13 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
   const myWords = countWords(transcript);
   const prep = item.style === 'prep';
   const answer = (side > 0 && item.sides?.[side]?.answer) || item.answer;
-  const checks = prep ? [
-    { ok: /\b(if i had to choose|personally|i prefer|i think|i believe|in my opinion|my favorite|if i could)\b/i.test(transcript), label: 'บอกจุดยืนชัดเจน (Choice)' },
-    { ok: /\b(because|the main reason|reason is|it helps|it allows)\b/i.test(transcript), label: 'มีเหตุผล (Reason)' },
-    { ok: /\b(for example|for instance|such as)\b/i.test(transcript), label: 'มีตัวอย่าง (Example)' },
-    { ok: /\b(it also|however|although|moreover|another)\b/i.test(transcript), label: 'มีประโยชน์เพิ่ม/มุมกลับ' },
-    { ok: /\b(overall|in conclusion|to sum up|for these reasons)\b/i.test(transcript), label: 'สรุปด้วย Overall / For these reasons' },
-  ] : [
-    { ok: /\bin my opinion\b/i.test(transcript), label: 'ขึ้นต้น In my opinion' },
-    { ok: /\b(because|the main reason|reason is)\b/i.test(transcript), label: 'มีเหตุผล' },
-    { ok: /\b(for example|for instance|such as)\b/i.test(transcript), label: 'มีตัวอย่าง' },
-    { ok: /\b(i strongly believe|for these reasons)\b/i.test(transcript), label: 'สรุปด้วย I strongly believe / For these reasons' },
+  const checks = [
+    { ok: /\bthe main reason\b/i.test(transcript), label: 'The main reason is that…' },
+    { ok: /\bbecause\b/i.test(transcript), label: 'because…' },
+    { ok: /\bfor example\b/i.test(transcript), label: 'For example,…' },
+    { ok: /\b(it|she|he) also\b/i.test(transcript), label: 'It also…' },
+    { ok: /\bhowever\b/i.test(transcript), label: 'However,…' },
+    { ok: /\boverall\b/i.test(transcript), label: 'Overall, I believe…' },
   ];
 
   return (
@@ -262,11 +254,8 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
 
       {/* สูตรครู */}
       <details className="card outline" open={phase === 'think' || phase === 'idle'}>
-        <summary>{prep ? '🧩 โครงตอบ 5 ขั้น (≈ 45 วินาที)' : '🧩 สูตรตอบของครู (4 ขั้น)'}</summary>
-        {prep && item.opener && (
-          <p style={{ margin: '6px 0 4px' }}>ประโยคเปิดที่ตรงแบบนี้: <b>{item.opener}</b></p>
-        )}
-        {(prep ? PREP_STEPS : STEPS).map((s, i) => (
+        <summary>🧩 โครงตอบ — เหมือนกันทุกข้อ</summary>
+        {STEPS.map((s, i) => (
           <div key={s.k} className="outline-step">
             <b>{i + 1}. {s.k}</b>
             <p>{s.th}</p>

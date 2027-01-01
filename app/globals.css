@@ -702,6 +702,7 @@ strong.sign.soft { font-weight: 700; color: #c2473f; }
 .mini-groups button { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; }
 .mini-groups button.on { border-color: var(--accent); background: var(--accent-soft); }
 .mini-groups .en { font-family: var(--serif); font-size: 16px; line-height: 1.4; }
+.mini-groups .en i { font-style: normal; font-weight: 700; color: #c8322b; }
 .mini-groups small { color: var(--muted); font-weight: 400; }
 .q-pick { display: flex; gap: 6px; align-items: center; }
 .q-pick .input { flex: 1; min-width: 0; padding: 9px 10px; font-size: 14px; }

@@ -7,6 +7,8 @@ import SpeakButton from './Speak';
 import Sign from './Sign';
 import MemoryClip from './MemoryClip';
 import VocabBank, { VocabQuiz } from './VocabBank';
+import { Answer, MiniFrame } from './MiniAnswer';
+import { miniOf } from '@/lib/mini';
 import { translate } from '@/lib/lookup';
 
 type Q = { id: string; q: string; th?: string; src?: string; vocab?: { en: string; th: string }[]; sides?: { label: string; th: string; answer: string }[] };
@@ -100,6 +102,10 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
   }, [initial, f.items]);
   const item = f.items.find((i) => i.id === sel)!;
   const [alt, setAlt] = useState<AltState>({});
+  // ปกติแสดงโครงเดียวที่ใช้ทุกชุด · full = คำตอบละเอียดเฉพาะชุด (แบบเดิม)
+  const [full, setFull] = useState(false);
+  const mini = miniOf(sel);
+  const short = !full && !!mini;
   const [view, setView] = useState<number | null>(null);
   useEffect(() => setView(null), [sel]);
   const q = qs[sel];
@@ -158,9 +164,13 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
       <p className="muted" style={{ marginTop: 2 }}>{f.th}</p>
 
       <div className="fam-core">
-        <div className="fam-label">♻️ โครงคำตอบ{!showFam && variant ? ' ฝั่งตรงข้าม' : ''} — จำอันนี้อันเดียว</div>
-        <p className="helper-en" style={{ margin: 0 }}><Skeleton f={f} core={!showFam && variant ? variant.core : f.core} /></p>
-        <p className="note" style={{ marginTop: 8 }}>💡 {f.tip}</p>
+        <div className="fam-label">♻️ {short ? 'โครงคำตอบ — เหมือนกันทุกชุด' : `โครงละเอียดเฉพาะชุดนี้${!showFam && variant ? ' ฝั่งตรงข้าม' : ''}`}</div>
+        {short ? <MiniFrame g={mini.g} /> : (
+          <>
+            <p className="helper-en" style={{ margin: 0 }}><Skeleton f={f} core={!showFam && variant ? variant.core : f.core} /></p>
+            <p className="note" style={{ marginTop: 8 }}>💡 {f.tip}</p>
+          </>
+        )}
       </div>
 
       <div className="fam-label" style={{ marginTop: 12 }}>เลือกคำถาม แล้วดูว่าเปลี่ยนคำตรงไหนบ้าง</div>
@@ -178,6 +188,17 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
         <div className="q-meta"><span>ข้อ {idx + 1}/{f.items.length}</span>{q?.src && <span className="src-tag">{q.src}</span>}</div>
         <b className="fam-q">{q?.q}</b>
         {q?.th && <div className="muted" style={{ fontSize: 13 }}>{q.th}</div>}
+        {short && (
+          <>
+            <Answer it={mini} />
+            <div className="speak-row">
+              <Link href={`/speaking/${sel}`} prefetch={false} className="btn small">⏱️ ฝึกข้อนี้ →</Link>
+              <button className="btn small ghost" onClick={() => setFull(true)}>📖 คำตอบละเอียด{sides ? ' / อีกฝั่ง' : ''}</button>
+            </div>
+          </>
+        )}
+        {!short && mini && <button className="link-btn" onClick={() => setFull(false)}>↺ กลับไปโครงเดียว</button>}
+        {!short && (<>
         {sides && (
           <div className="side-now">
             เลือกตอบฝั่ง <b>{cur === 0 ? 'A' : 'B'} · {sides[cur].label}</b> <span className="muted">({sides[cur].th})</span>
@@ -217,9 +238,10 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
         {Object.values(alt).some(Boolean) && (
           <button className="link-btn" onClick={() => setAlt({})}>↺ กลับเป็นคำเดิม</button>
         )}
+        </>)}
       </div>
 
-      <VocabBank f={f} alts={variant?.alts} onPick={(b, k) => setAlt((s) => ({ ...s, [b]: k }))} />
+      <VocabBank f={f} alts={variant?.alts} onPick={(b, k) => { setFull(true); setAlt((s) => ({ ...s, [b]: k })); }} />
       <div style={{ marginTop: 8 }}>
         <VocabQuiz fams={[f]} all={allFams} label={`🎯 ฝึกศัพท์ชุด ${f.icon}`} />
       </div>

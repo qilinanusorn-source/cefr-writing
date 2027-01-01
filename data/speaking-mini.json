@@ -4,37 +4,45 @@
    "g": 1,
    "icon": "🎓",
    "name": "เรียนรู้",
-   "ex": "{WHO} can learn new things more easily and use them in real life",
+   "why": "{WHO} can learn new things more easily",
+   "ex": "{THEY} can remember more and use the new knowledge in real life",
    "who": "students",
-   "th": "นักเรียนเรียนรู้สิ่งใหม่ได้ง่ายขึ้น และนำไปใช้ในชีวิตจริงได้",
-   "use": "เทคโนโลยี · การเรียน · วิชาที่ควรเรียน · ทักษะชีวิต"
+   "whyTh": "นักเรียนเรียนรู้สิ่งใหม่ได้ง่ายขึ้น",
+   "exTh": "จำได้มากขึ้น และนำความรู้ใหม่ไปใช้ในชีวิตจริงได้",
+   "use": "📱 เทคโนโลยี · 👥 ทำกับคนอื่น · 🔍 เรียนรู้ได้ดีกว่า · 🎓 วิชาที่ควรเรียน"
   },
   {
    "g": 2,
    "icon": "🌿",
    "name": "พักผ่อน",
-   "ex": "{WHO} can rest, have fun, and have more energy",
+   "why": "{WHO} can relax and have more energy",
+   "ex": "{THEY} feel less stressed and can focus better on {THEIR} work",
    "who": "I",
-   "th": "ฉันได้พัก สนุก และมีแรงมากขึ้น",
-   "use": "กีฬา · สุขภาพ · เวลาพัก · วันหยุด · เที่ยวกับเพื่อน"
+   "whyTh": "ฉันได้ผ่อนคลายและมีแรงมากขึ้น",
+   "exTh": "เครียดน้อยลง และมีสมาธิกับงานมากขึ้น",
+   "use": "🏃 สุขภาพ · ⏰ เวลา · ที่น่าอยู่ · เที่ยวหรือกินข้าวกับเพื่อน"
   },
   {
    "g": 3,
    "icon": "⏱️",
-   "name": "ประหยัดเวลา",
-   "ex": "{WHO} can save time and solve problems more easily",
+   "name": "ประหยัด",
+   "why": "{WHO} can save time and money",
+   "ex": "{THEY} can solve the problem faster and have more time for {THEIR} family",
    "who": "I",
-   "th": "ฉันประหยัดเวลาและแก้ปัญหาได้ง่ายขึ้น",
-   "use": "งานกลุ่ม · ซ่อม/ซื้อใหม่ · ซื้อของ · แก้ปัญหา · กฎ"
+   "whyTh": "ฉันประหยัดเวลาและเงิน",
+   "exTh": "แก้ปัญหาได้เร็วขึ้น และมีเวลาให้ครอบครัวมากขึ้น",
+   "use": "🛠️ ใช้ได้จริง · ซื้อของ · ของหาย"
   },
   {
    "g": 4,
    "icon": "⭐",
    "name": "ความสุข",
-   "ex": "it reminds me of happy times with my family and friends",
+   "why": "it reminds me of happy times",
+   "ex": "it always makes me smile when I have a bad day",
    "who": "",
-   "th": "มันทำให้ฉันนึกถึงช่วงเวลาดี ๆ กับครอบครัวและเพื่อน",
-   "use": "เรื่องส่วนตัว · ของที่ชอบ · คนที่ชื่นชม"
+   "whyTh": "มันทำให้นึกถึงช่วงเวลาดี ๆ",
+   "exTh": "มันทำให้ฉันยิ้มได้เสมอในวันแย่ ๆ",
+   "use": "⭐ เรื่องส่วนตัว"
   }
  ],
  "items": [
@@ -42,447 +50,402 @@
    "id": "sp-paper-digital",
    "g": 1,
    "open": "In my opinion, digital learning is better.",
-   "who": "students",
-   "extra": "I often watch English lessons on YouTube."
+   "who": "students"
   },
   {
    "id": "sp-notes",
    "g": 1,
    "open": "In my opinion, taking notes online is better.",
-   "who": "students",
-   "extra": "I can find any note on my phone in seconds."
+   "who": "students"
   },
   {
    "id": "sp-screen-book",
    "g": 1,
    "open": "In my opinion, reading on a screen is better.",
-   "who": "students",
-   "extra": "I can look up difficult words right away."
+   "who": "students"
   },
   {
    "id": "sp-online-classroom",
    "g": 1,
    "open": "In my opinion, studying online is better.",
-   "who": "students",
-   "extra": "I can watch the lesson again at home."
+   "who": "students"
   },
   {
    "id": "prep-online-traditional",
    "g": 1,
    "open": "In my opinion, online learning is better.",
-   "who": "students",
-   "extra": "They can join the class from anywhere."
+   "who": "students"
   },
   {
    "id": "prep-tech-class",
    "g": 1,
    "open": "In my opinion, a technology-based class is better.",
-   "who": "students",
-   "extra": "Teachers can use videos and online games."
+   "who": "students"
   },
   {
    "id": "prep-tech-benefits",
    "g": 1,
    "open": "In my opinion, technology is very useful in education.",
-   "who": "students",
-   "extra": "They can watch online lessons at any time."
+   "who": "students"
   },
   {
    "id": "prep-tech-education",
    "g": 1,
    "open": "In my opinion, technology should be used in education.",
-   "who": "students",
-   "extra": "They can search for information in class."
+   "who": "students"
   },
   {
    "id": "prep-smartphones",
    "g": 1,
    "open": "In my opinion, schools should allow students to bring smartphones.",
-   "who": "students",
-   "extra": "They can also call their parents in an emergency."
+   "who": "students"
   },
   {
    "id": "prep-own-devices",
    "g": 1,
    "open": "In my opinion, students should be allowed to bring their own devices.",
-   "who": "students",
-   "extra": "They can take notes and do research in class."
+   "who": "students"
+  },
+  {
+   "id": "sp-solo-group",
+   "g": 1,
+   "open": "In my opinion, doing activities in a group is better.",
+   "who": "I"
   },
   {
    "id": "prep-study-group",
    "g": 1,
    "open": "In my opinion, studying in a group is better.",
-   "who": "students",
-   "extra": "My friends help me when I do not understand a lesson."
+   "who": "students"
+  },
+  {
+   "id": "prep-work-group",
+   "g": 1,
+   "open": "In my opinion, group work is better.",
+   "who": "people"
+  },
+  {
+   "id": "prep-work-group-2",
+   "g": 1,
+   "open": "In my opinion, group work is better.",
+   "who": "people"
   },
   {
    "id": "prep-group-projects",
    "g": 1,
    "open": "In my opinion, schools should require students to do group projects.",
+   "who": "students"
+  },
+  {
+   "id": "sp-lost-item",
+   "g": 3,
+   "open": "In my opinion, asking someone to help me is better.",
+   "who": "I"
+  },
+  {
+   "id": "sp-crafts-sports",
+   "g": 2,
+   "open": "In my opinion, playing sports in the afternoon is better.",
+   "who": "I"
+  },
+  {
+   "id": "sp-book-sport",
+   "g": 2,
+   "open": "In my opinion, playing sports is better.",
+   "who": "I"
+  },
+  {
+   "id": "sp-pe",
+   "g": 2,
+   "open": "In my opinion, physical education should be part of the school curriculum.",
+   "who": "students"
+  },
+  {
+   "id": "prep-pe",
+   "g": 2,
+   "open": "In my opinion, physical education should be compulsory.",
+   "who": "students"
+  },
+  {
+   "id": "sp-budget-sports-arts",
+   "g": 2,
+   "open": "In my opinion, schools should spend the extra money on sports.",
+   "who": "students"
+  },
+  {
+   "id": "prep-draw-music",
+   "g": 2,
+   "open": "In my opinion, playing a musical instrument is better.",
+   "who": "I"
+  },
+  {
+   "id": "sp-trees-flowers",
+   "g": 2,
+   "open": "In my opinion, a place with trees is better.",
+   "who": "I"
+  },
+  {
+   "id": "sp-weekend-home-out",
+   "g": 2,
+   "open": "In my opinion, going out on weekends is better.",
+   "who": "I"
+  },
+  {
+   "id": "sp-extracurricular",
+   "g": 2,
+   "open": "In my opinion, joining a sports club is the best activity for students.",
+   "who": "students"
+  },
+  {
+   "id": "sp-free-time",
+   "g": 2,
+   "open": "In my free time, I usually play badminton.",
+   "who": "I"
+  },
+  {
+   "id": "sp-long-break",
+   "g": 2,
+   "open": "In my opinion, taking several short breaks is better.",
+   "who": "I"
+  },
+  {
+   "id": "prep-break",
+   "g": 2,
+   "open": "In my opinion, a short break between classes is better.",
+   "who": "students"
+  },
+  {
+   "id": "sp-school-early-late",
+   "g": 2,
+   "open": "In my opinion, starting and finishing school early is better.",
+   "who": "students"
+  },
+  {
+   "id": "sp-holidays",
+   "g": 2,
+   "open": "In my opinion, having long holidays is better.",
+   "who": "I"
+  },
+  {
+   "id": "sp-shopping-trips",
+   "g": 3,
+   "open": "In my opinion, doing all my shopping in one trip is better.",
+   "who": "I",
+   "ex": "I can finish everything in one day and have more time for my family"
+  },
+  {
+   "id": "prep-time-management",
+   "g": 2,
+   "open": "In my opinion, time management is very important for students.",
    "who": "students",
-   "extra": "They learn how to share ideas and listen to others."
+   "end": "it is very important"
+  },
+  {
+   "id": "prep-homework",
+   "g": 2,
+   "open": "In my opinion, having homework only on some days is better.",
+   "who": "students"
+  },
+  {
+   "id": "sp-afternoon",
+   "g": 2,
+   "open": "This afternoon, I'm going to play badminton with my friends.",
+   "who": "I"
   },
   {
    "id": "prep-class-size",
    "g": 1,
    "open": "In my opinion, a small class is better.",
-   "who": "students",
-   "extra": "They have more chances to ask the teacher questions."
+   "who": "students"
   },
   {
    "id": "prep-university",
    "g": 1,
    "open": "In my opinion, a small university is better.",
-   "who": "students",
-   "extra": "They have more chances to talk to their teachers."
+   "who": "students"
   },
   {
    "id": "prep-outdoor",
    "g": 1,
    "open": "In my opinion, schools should invest more in outdoor learning.",
-   "who": "students",
-   "extra": "They can see real plants and animals."
+   "who": "students"
   },
   {
    "id": "prep-hands-on",
    "g": 1,
    "open": "In my opinion, doing a hands-on project is better.",
-   "who": "students",
-   "extra": "I remember more when I make something by myself."
+   "who": "students"
   },
   {
    "id": "sp-history-class",
    "g": 1,
    "open": "In my opinion, history classes should include trips to museums and old temples.",
-   "who": "students",
-   "extra": "They remember more when they see real objects."
+   "who": "students"
   },
   {
    "id": "sp-museum",
    "g": 1,
    "open": "Yes, I really like visiting museums.",
-   "who": "I",
-   "extra": "I remember more when I see real objects."
+   "who": "I"
   },
   {
    "id": "sp-money-school",
    "g": 1,
    "open": "In my opinion, schools should teach students how to manage money.",
-   "who": "students",
-   "extra": "They learn how to save money and avoid debt."
+   "who": "students"
   },
   {
    "id": "prep-cooking-class",
    "g": 1,
    "open": "In my opinion, students should take cooking classes at school.",
-   "who": "students",
-   "extra": "They can cook healthy meals for their families."
+   "who": "students"
   },
   {
    "id": "prep-elective",
    "g": 1,
    "open": "If I could teach an elective, I would teach digital skills.",
-   "who": "students",
-   "extra": "Many jobs today need good computer skills."
+   "who": "students"
   },
   {
    "id": "prep-languages",
    "g": 1,
    "open": "In my opinion, children should learn two or more languages from an early age.",
-   "who": "children",
-   "extra": "They can talk to people from other countries."
+   "who": "children"
   },
   {
    "id": "sp-older-adults",
    "g": 1,
    "open": "In my opinion, older adults should continue learning new things.",
-   "ex": "they can use new skills in real life and stay active",
-   "extra": "My grandmother learned to make video calls last year."
+   "who": "older people"
   },
   {
    "id": "sp-education-success",
    "g": 1,
    "open": "In my opinion, education is important for success.",
    "who": "students",
-   "extra": "A good education helps people find better jobs."
+   "end": "it is very important"
   },
   {
    "id": "prep-choose-courses",
    "g": 1,
    "open": "In my opinion, students should be allowed to choose their own courses.",
-   "who": "students",
-   "extra": "They work harder when they enjoy the subject."
+   "who": "students"
   },
   {
    "id": "prep-subjects",
    "g": 1,
    "open": "In my opinion, studying a wide variety of subjects is better.",
-   "who": "students",
-   "extra": "They can find out what they are good at."
-  },
-  {
-   "id": "prep-guide-children",
-   "g": 1,
-   "open": "In my opinion, parents should guide their children.",
-   "who": "children",
-   "extra": "They feel safer when their parents give them advice."
-  },
-  {
-   "id": "sp-crafts-sports",
-   "g": 2,
-   "open": "In my opinion, playing sports in the afternoon is better.",
-   "who": "I",
-   "extra": "I usually play badminton with my friends after work."
-  },
-  {
-   "id": "sp-book-sport",
-   "g": 2,
-   "open": "In my opinion, playing sports is better.",
-   "who": "I",
-   "extra": "I always sleep better after I play badminton."
-  },
-  {
-   "id": "sp-pe",
-   "g": 2,
-   "open": "In my opinion, physical education should be part of the school curriculum.",
-   "who": "students",
-   "extra": "They sit in class all day, so they need to move."
-  },
-  {
-   "id": "prep-pe",
-   "g": 2,
-   "open": "In my opinion, physical education should be compulsory.",
-   "who": "students",
-   "extra": "They sit in class all day, so they need to move."
-  },
-  {
-   "id": "sp-budget-sports-arts",
-   "g": 2,
-   "open": "In my opinion, schools should spend the extra money on sports.",
-   "who": "students",
-   "extra": "Schools could buy new balls and improve the playground."
-  },
-  {
-   "id": "prep-draw-music",
-   "g": 2,
-   "open": "In my opinion, playing a musical instrument is better.",
-   "who": "I",
-   "extra": "I feel calm when I play the guitar."
-  },
-  {
-   "id": "sp-trees-flowers",
-   "g": 2,
-   "open": "In my opinion, a place with trees is better.",
-   "who": "I",
-   "extra": "I like walking in the shade and breathing fresh air."
-  },
-  {
-   "id": "sp-weekend-home-out",
-   "g": 2,
-   "open": "In my opinion, going out on weekends is better.",
-   "who": "I",
-   "extra": "I often go to a park or a café with my friends."
-  },
-  {
-   "id": "sp-extracurricular",
-   "g": 2,
-   "open": "In my opinion, joining a sports club is the best activity for students.",
-   "who": "students",
-   "extra": "They can also make new friends from other classes."
-  },
-  {
-   "id": "sp-free-time",
-   "g": 2,
-   "open": "In my free time, I usually play badminton.",
-   "who": "I",
-   "extra": "I play with my friends every weekend."
-  },
-  {
-   "id": "sp-solo-group",
-   "g": 2,
-   "open": "In my opinion, doing activities in a group is better.",
-   "who": "I",
-   "extra": "I enjoy playing badminton with my friends."
-  },
-  {
-   "id": "sp-long-break",
-   "g": 2,
-   "open": "In my opinion, taking several short breaks is better.",
-   "who": "I",
-   "extra": "I feel fresh again after a ten-minute break."
-  },
-  {
-   "id": "prep-break",
-   "g": 2,
-   "open": "In my opinion, a short break between classes is better.",
-   "who": "students",
-   "extra": "Ten minutes is enough to drink some water and relax."
-  },
-  {
-   "id": "sp-school-early-late",
-   "g": 2,
-   "open": "In my opinion, starting and finishing school early is better.",
-   "who": "students",
-   "extra": "They have more time for sports and family in the evening."
-  },
-  {
-   "id": "sp-holidays",
-   "g": 2,
-   "open": "In my opinion, having long holidays is better.",
-   "who": "I",
-   "extra": "I can visit my family in another province."
-  },
-  {
-   "id": "prep-homework",
-   "g": 2,
-   "open": "In my opinion, having homework only on some days is better.",
-   "who": "students",
-   "extra": "They can play outside and talk with their parents."
-  },
-  {
-   "id": "sp-afternoon",
-   "g": 2,
-   "open": "This afternoon, I'm going to play badminton with my friends.",
-   "who": "I",
-   "extra": "After that, we will have dinner together."
-  },
-  {
-   "id": "sp-share-meal",
-   "g": 2,
-   "open": "In my opinion, choosing a dish my friend has never tried is better.",
-   "ex": "we can have fun and try something new together",
-   "extra": "My friend loved som tam the first time she tried it."
-  },
-  {
-   "id": "sp-outing-friends",
-   "g": 2,
-   "open": "When I go out with my friends, I like to eat at a café.",
-   "who": "I",
-   "extra": "We talk, laugh, and take photos together."
-  },
-  {
-   "id": "sp-place-to-live",
-   "g": 2,
-   "open": "I would recommend living in Chiang Mai.",
-   "who": "people",
-   "extra": "The city has fresh air, good food, and friendly people."
-  },
-  {
-   "id": "prep-work-group",
-   "g": 3,
-   "open": "In my opinion, group work is better.",
-   "who": "I",
-   "extra": "Everyone can share ideas and do a different task."
-  },
-  {
-   "id": "prep-work-group-2",
-   "g": 3,
-   "open": "In my opinion, group work is better.",
-   "who": "I",
-   "extra": "Everyone can share ideas and do a different task."
-  },
-  {
-   "id": "sp-lost-item",
-   "g": 3,
-   "open": "In my opinion, asking someone to help me is better.",
-   "who": "I",
-   "extra": "My brother once found my keys in five minutes."
-  },
-  {
-   "id": "sp-shopping-trips",
-   "g": 3,
-   "open": "In my opinion, doing all my shopping in one trip is better.",
-   "ex": "I can save time and money",
-   "extra": "I write a list and buy everything on Saturday."
-  },
-  {
-   "id": "prep-time-management",
-   "g": 3,
-   "open": "In my opinion, time management is very important for students.",
-   "who": "students",
-   "extra": "They can finish their homework and still have time to relax."
-  },
-  {
-   "id": "prep-fix-replace",
-   "g": 3,
-   "open": "In my opinion, fixing a broken item is better.",
-   "who": "I",
-   "extra": "Last month, I repaired my fan and did not have to buy a new one."
-  },
-  {
-   "id": "sp-place-closed",
-   "g": 3,
-   "open": "If the place was closed, I would find another place nearby.",
-   "who": "I",
-   "extra": "I would use my phone to look for a good café or park."
-  },
-  {
-   "id": "prep-strict-flexible",
-   "g": 3,
-   "open": "In my opinion, having flexible rules is better.",
-   "who": "people",
-   "extra": "They can change their plans when something unexpected happens."
+   "who": "students"
   },
   {
    "id": "sp-favorite-game",
    "g": 4,
-   "open": "My favorite game is chess.",
-   "extra": "I often played it with my father when I was young."
-  },
-  {
-   "id": "prep-song",
-   "g": 4,
-   "open": "My favorite song is \"Perfect\" by Ed Sheeran.",
-   "extra": "We listened to it on a family trip."
-  },
-  {
-   "id": "prep-movie",
-   "g": 4,
-   "open": "My favorite movie is Harry Potter.",
-   "extra": "I watched it with my best friend many years ago."
-  },
-  {
-   "id": "sp-picture-wall",
-   "g": 4,
-   "open": "If I could hang one picture on my wall, it would be a family photo.",
-   "extra": "We took it at the beach last year."
-  },
-  {
-   "id": "sp-gift-meaningful",
-   "g": 4,
-   "open": "I would rather give someone a meaningful gift.",
-   "extra": "I once gave my mother a photo album, and she loved it."
+   "open": "My favorite game is chess."
   },
   {
    "id": "sp-role-model",
    "g": 4,
    "open": "My role model is my mother.",
-   "ex": "she always helps me when I have a problem",
-   "extra": "She works hard and always stays positive.",
+   "why": "she always helps me",
+   "ex": "she gives me good advice when I have a problem",
+   "also": "She also has a positive effect on my daily life.",
+   "but": "she is sometimes very busy",
+   "end": "she is a great person",
    "person": true
   },
   {
    "id": "sp-inspirational",
    "g": 4,
    "open": "The person who inspires me is my mother.",
-   "ex": "she always helps me when I have a problem",
-   "extra": "She works hard and always stays positive.",
+   "why": "she always helps me",
+   "ex": "she gives me good advice when I have a problem",
+   "also": "She also has a positive effect on my daily life.",
+   "but": "she is sometimes very busy",
+   "end": "she is a great person",
    "person": true
+  },
+  {
+   "id": "prep-song",
+   "g": 4,
+   "open": "My favorite song is \"Perfect\" by Ed Sheeran."
+  },
+  {
+   "id": "prep-movie",
+   "g": 4,
+   "open": "My favorite movie is Harry Potter."
+  },
+  {
+   "id": "sp-picture-wall",
+   "g": 4,
+   "open": "If I could hang one picture on my wall, it would be a family photo."
   },
   {
    "id": "sp-take-out",
    "g": 4,
    "open": "One thing I always take with me is my phone.",
-   "ex": "it helps me find things easily",
-   "extra": "I use it for maps, messages, and photos."
+   "why": "I can find things easily",
+   "ex": "I use it for maps, messages, and photos"
   },
   {
    "id": "sp-bag-feature",
    "g": 4,
    "open": "If I bought a new bag, I would want it to have many pockets.",
-   "ex": "it would help me find things easily",
-   "extra": "I could keep my keys and my phone in different pockets.",
-   "would": true
+   "why": "I can find things easily",
+   "ex": "I can keep my keys and my phone in different pockets"
+  },
+  {
+   "id": "sp-gift-meaningful",
+   "g": 4,
+   "open": "I would rather give someone a meaningful gift.",
+   "why": "it reminds people of happy times",
+   "ex": "my mother always smiles when she looks at the photo album from me"
+  },
+  {
+   "id": "sp-place-to-live",
+   "g": 2,
+   "open": "I would recommend living in Chiang Mai.",
+   "who": "people"
+  },
+  {
+   "id": "sp-outing-friends",
+   "g": 2,
+   "open": "When I go out with my friends, I like to eat at a café.",
+   "who": "I"
+  },
+  {
+   "id": "prep-fix-replace",
+   "g": 3,
+   "open": "In my opinion, fixing a broken item is better.",
+   "who": "I"
+  },
+  {
+   "id": "sp-place-closed",
+   "g": 3,
+   "open": "If the place was closed, I would find another place nearby.",
+   "who": "I",
+   "end": "it would be a great choice"
+  },
+  {
+   "id": "prep-strict-flexible",
+   "g": 3,
+   "open": "In my opinion, having flexible rules is better.",
+   "who": "people",
+   "why": "people can solve problems more easily",
+   "ex": "they can change their plans when something unexpected happens"
+  },
+  {
+   "id": "prep-guide-children",
+   "g": 1,
+   "open": "In my opinion, parents should guide their children.",
+   "who": "children"
+  },
+  {
+   "id": "sp-share-meal",
+   "g": 2,
+   "open": "In my opinion, choosing a dish my friend has never tried is better.",
+   "who": "I",
+   "why": "we can have fun together",
+   "ex": "we can taste new food and talk about it"
   }
  ]
 }
