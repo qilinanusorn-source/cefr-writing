@@ -1,11 +1,11 @@
 // โหมดขับรถ: ต่อเสียงทุกข้อเป็น "ไฟล์เสียงเดียว" ในเครื่อง → เล่นเบื้องหลังได้เหมือนแอปเพลง (เปิดแผนที่/ล็อกจอ)
-// เสียงอัดไว้ล่วงหน้าใน public/audio (MP3 CBR 24 kHz 32 kbps: 1 เฟรม = 96 ไบต์ = 24 ms จึงต่อไบต์กันได้ตรง ๆ)
+// เสียงอัดไว้ล่วงหน้าใน public/audio (MP3 CBR 24 kHz 40 kbps: 1 เฟรม = 120 ไบต์ = 24 ms จึงต่อไบต์กันได้ตรง ๆ)
 import { miniLines, miniOf } from './mini';
 import { keyPics } from './keys';
 
-const SRC = '/audio/speaking-v1.mp3';
-const SRC_TH = '/audio/speaking-th-v2.mp3'; // คำแปลไทยของคำถาม คำหลัก และทุกประโยค
-const FRAME = 96;
+const SRC = '/audio/speaking-v2.mp3';
+const SRC_TH = '/audio/speaking-th-v3.mp3'; // คำแปลไทยของคำถาม คำหลัก และทุกประโยค
+const FRAME = 120;
 const SEC = 0.024;
 
 export type DriveTrack = { id: string; q: string; th?: string };
@@ -31,40 +31,43 @@ export function loadPack(lang: Lang = 'en'): Promise<Pack> {
     }));
 }
 
-// เล่นคำแปลไทยทีละคำจากไฟล์ของแอป (เครื่องที่ไม่มีเสียงไทย)
+// เล่นทีละท่อนจากไฟล์เสียงของแอป (ไทยและอังกฤษดังเท่ากัน)
 let clip: HTMLAudioElement | null = null;
 let clipUrl = '';
-/** คืนฟังก์ชันหยุด · done ถูกเรียกครั้งเดียวเมื่อจบหรือเล่นไม่ได้ */
-export function playThaiClip(text: string, done: () => void): () => void {
+/** คืนฟังก์ชันหยุด · done ถูกเรียกครั้งเดียว (ok = false ถ้าไม่มีไฟล์หรือเล่นไม่ได้) */
+export function playClip(text: string, lang: Lang, rate: number, done: (ok: boolean) => void): () => void {
   let live = true;
-  const end = () => {
+  const end = (ok: boolean) => {
     if (!live) return;
     live = false;
-    done();
+    done(ok);
   };
-  loadPack('th')
+  loadPack(lang)
     .then(({ bytes, at }) => {
       const a = at[text];
       if (!live) return;
-      if (!a) return end();
+      if (!a) return end(false);
       clip ??= new Audio();
       if (clipUrl) URL.revokeObjectURL(clipUrl);
       clipUrl = URL.createObjectURL(new Blob([bytes.slice(a[0] * FRAME, (a[0] + a[1]) * FRAME)], { type: 'audio/mpeg' }));
       clip.src = clipUrl;
-      clip.onended = clip.onerror = end;
-      clip.play().catch(end);
+      clip.defaultPlaybackRate = clip.playbackRate = rate;
+      clip.onended = () => end(true);
+      clip.onerror = () => end(false);
+      clip.play().catch(() => end(false));
     })
-    .catch(end);
+    .catch(() => end(false));
   return () => {
     if (!live) return;
     live = false;
     clip?.pause();
   };
 }
-/** เรียกตอนผู้ใช้กดเล่น: ปลดล็อกเสียงบน iPhone และโหลดไฟล์เสียงไทยไว้ก่อน */
-export function warmThai() {
+/** โหลดไฟล์เสียงไว้ก่อน จะได้ไม่สะดุด */
+export function warmClips(thai: boolean) {
   clip ??= new Audio();
-  loadPack('th').catch(() => {});
+  loadPack('en').catch(() => {});
+  if (thai) loadPack('th').catch(() => {});
 }
 
 export async function makeTape(tracks: DriveTrack[], o: DriveOpts): Promise<DriveTape> {

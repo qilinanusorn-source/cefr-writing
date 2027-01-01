@@ -9,7 +9,7 @@ import { cartoonOf, type Bg } from '@/lib/cartoon';
 import { speakText, speakThai, stopAll, thaiVoice } from '@/lib/voice';
 import CartoonScene from './CartoonScene';
 import DriveMode from './DriveMode';
-import { playThaiClip, warmThai } from '@/lib/drive-audio';
+import { playClip, warmClips } from '@/lib/drive-audio';
 import { KeyCards, KeyText } from './KeyCards';
 
 export type PlaySet = { id: string; icon: string; name: string; items: { id: string; q: string; th: string }[] };
@@ -19,7 +19,7 @@ type Opts = { ver: 'mix' | '0' | '1' | '2'; rate: number; keysFirst: boolean; th
 const DEF: Opts = { ver: 'mix', rate: 0.9, keysFirst: true, thai: true, repeat: true, loop: true };
 const KEY = 'krunu-play';
 /** โชว์ในตั้งค่า ใช้เช็คว่าเว็บเป็นตัวล่าสุดหรือยัง */
-const VERSION = '2 (เสียงไทยก่อน)';
+const VERSION = '3 (เสียงดังขึ้น)';
 /** ภาพหน้าปกคลิป = คำหลักของประโยคเปิด */
 const cover = (t: Track) => keyPics(miniOf(t.id)?.open ?? '', 1, false)[0]?.e ?? t.icon;
 const words = (t: string) => t.split(/\s+/).length;
@@ -127,15 +127,18 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
         if (start(r)) timers.push(setTimeout(r, est * 2.5 + 4000)); // กันค้างถ้าเบราว์เซอร์ไม่แจ้งจบ
         else timers.push(setTimeout(r, est));
       });
-    const en = (t: string) => say((end) => speakText(t, { rate: o.rate, onEnd: end }), (words(t) * 420) / o.rate + 500);
-    // ไทย: ใช้เสียงในเครื่องถ้ามี ไม่มีก็ใช้ไฟล์เสียงของแอป
     let stopClip = () => {};
-    const sayThai = (t: string) =>
-      hasThai
-        ? say((end) => speakThai(t, end), 900)
-        : new Promise<void>((r) => {
-            stopClip = playThaiClip(t, r);
-          });
+    const fromApp = (t: string, lang: 'en' | 'th', rate: number) =>
+      new Promise<boolean>((r) => {
+        stopClip = playClip(t, lang, rate, r);
+      });
+    // อังกฤษ: ใช้ไฟล์เสียงของแอป (ดังกว่า) · ท่อนที่แก้ข้อความแล้วไม่มีไฟล์ → ใช้เสียงในเครื่อง
+    const en = async (t: string) => {
+      if (await fromApp(t, 'en', o.rate / 0.9)) return;
+      if (live) await say((end) => speakText(t, { rate: o.rate, onEnd: end }), (words(t) * 420) / o.rate + 500);
+    };
+    // ไทย: ใช้เสียงในเครื่องถ้ามี ไม่มีก็ใช้ไฟล์เสียงของแอป
+    const sayThai = (t: string): Promise<unknown> => (hasThai ? say((end) => speakThai(t, end), 900) : fromApp(t, 'th', 1));
     const line = lines[Math.min(k, lines.length - 1)];
     // ลำดับ: แปลไทยทั้งประโยค → คำหลัก (ไทย → อังกฤษ) → อังกฤษทั้งประโยค
     (async () => {
@@ -190,7 +193,7 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
 
   // กันจอดับระหว่างเล่น (จอดับแล้วเสียงของเบราว์เซอร์มักหยุด)
   useEffect(() => {
-    if (o.thai && !hasThai) warmThai(); // โหลดเสียงไทยของแอปไว้ก่อน จะได้ไม่สะดุด
+    warmClips(o.thai && !hasThai);
   }, [o.thai, hasThai]);
   useEffect(() => {
     if (!playing || !('wakeLock' in navigator)) return;
