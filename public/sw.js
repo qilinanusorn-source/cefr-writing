@@ -1,5 +1,5 @@
 // Service Worker — ทำให้ติดตั้งเป็นแอปได้ + เปิดเร็วขึ้นมาก (เก็บไฟล์ไว้ในเครื่อง)
-const V = 'v3';
+const V = 'v4';
 const STATIC = `static-${V}`; // ไฟล์ JS/CSS ของ Next (ชื่อไฟล์มี hash ไม่เปลี่ยน) + ไอคอน
 const DICT = `dict-${V}`; // พจนานุกรม LEXiTRON
 const PAGES = `pages-${V}`; // หน้าเว็บที่เคยเปิด (ใช้ตอนเน็ตช้า/ออฟไลน์)

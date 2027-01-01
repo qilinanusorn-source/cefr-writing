@@ -161,7 +161,7 @@ export default function DriveMode({ list, start, ver, rate, loop, keysFirst, rep
             <button onClick={() => go(-1)} aria-label="ข้อก่อนหน้า">⏮</button>
             <button onClick={() => go(1)} aria-label="ข้อถัดไป">⏭</button>
           </div>
-          <button className={`drive-rep${thai ? ' on' : ''}`} aria-pressed={thai} onClick={onThai}>🇹🇭 คำแปลไทย: {thai ? 'เปิด' : 'ปิด'}</button>
+          <button className={`drive-rep${thai ? ' on' : ''}`} aria-pressed={thai} onClick={onThai}>🇹🇭 พูดไทยก่อน: {thai ? 'เปิด' : 'ปิด'}</button>
           <button className={`drive-rep${repeat ? ' on' : ''}`} aria-pressed={repeat} onClick={onRepeat}>🎙️ เว้นช่วงพูดตาม: {repeat ? 'เปิด' : 'ปิด'}</button>
         </>
       )}

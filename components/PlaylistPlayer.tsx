@@ -18,6 +18,8 @@ type Line = { en: string; cue: string; cueTh: string; keys: KeyPic[]; th?: strin
 type Opts = { ver: 'mix' | '0' | '1' | '2'; rate: number; keysFirst: boolean; thai: boolean; repeat: boolean; loop: boolean };
 const DEF: Opts = { ver: 'mix', rate: 0.9, keysFirst: true, thai: true, repeat: true, loop: true };
 const KEY = 'krunu-play';
+/** โชว์ในตั้งค่า ใช้เช็คว่าเว็บเป็นตัวล่าสุดหรือยัง */
+const VERSION = '2 (เสียงไทยก่อน)';
 /** ภาพหน้าปกคลิป = คำหลักของประโยคเปิด */
 const cover = (t: Track) => keyPics(miniOf(t.id)?.open ?? '', 1, false)[0]?.e ?? t.icon;
 const words = (t: string) => t.split(/\s+/).length;
@@ -135,13 +137,21 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
             stopClip = playThaiClip(t, r);
           });
     const line = lines[Math.min(k, lines.length - 1)];
+    // ลำดับ: แปลไทยทั้งประโยค → คำหลัก (ไทย → อังกฤษ) → อังกฤษทั้งประโยค
     (async () => {
+      if (o.thai && line.th) {
+        setHot(-1);
+        await sayThai(line.th);
+        if (!live) return;
+        await wait(300);
+        if (!live) return;
+      }
       if (o.keysFirst && k > 0) {
         for (let i = 0; i < line.keys.length; i++) {
           setHot(i);
-          await en(line.keys[i].w);
-          if (!live) return;
           if (o.thai) await sayThai(line.keys[i].th);
+          if (!live) return;
+          await en(line.keys[i].w);
           if (!live) return;
           await wait(150);
           if (!live) return;
@@ -151,12 +161,6 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
       const t0 = Date.now();
       await en(line.en);
       if (!live) return;
-      if (o.thai && k === 0 && line.th) {
-        await wait(300);
-        if (!live) return;
-        await sayThai(line.th);
-        if (!live) return;
-      }
       if (o.repeat && k > 0) {
         setTurn(true);
         await wait(Math.min(9000, Math.max(1800, (Date.now() - t0) * 1.15)));
@@ -248,6 +252,7 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
                   <div className="yt-toon"><CartoonScene c={toon.c} pics={toon.pics} /></div>
                   <KeyCards keys={line.keys} hot={hot} />
                   <p className="clip-text"><KeyText text={line.en} keys={line.keys} /></p>
+                  {line.th && <p className="clip-th">{line.th}</p>}
                 </>
               )}
             </div>
@@ -278,8 +283,9 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
               </select>
             </label>
             <label><input type="checkbox" checked={o.keysFirst} onChange={() => set('keysFirst', !o.keysFirst)} /> อ่านคำหลักก่อนทั้งประโยค</label>
-            <label><input type="checkbox" checked={o.thai} onChange={() => set('thai', !o.thai)} /> บอกความหมายไทยด้วยเสียง</label>
+            <label><input type="checkbox" checked={o.thai} onChange={() => set('thai', !o.thai)} /> พูดไทยก่อน แล้วตามด้วยอังกฤษ (แปลทุกประโยค)</label>
             <label><input type="checkbox" checked={o.repeat} onChange={() => set('repeat', !o.repeat)} /> เว้นช่วงให้พูดตาม</label>
+            <small className="muted" style={{ display: 'block', marginTop: 10 }}>เวอร์ชัน {VERSION}</small>
           </details>
         </div>
 

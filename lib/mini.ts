@@ -1,4 +1,5 @@
 import data from '@/data/speaking-mini.json';
+import thai from '@/data/speaking-th.json';
 
 /**
  * โครงเดียวใช้ทุกข้อ: คำเชื่อม (สีแดง) คงที่เสมอ
@@ -44,11 +45,13 @@ export function miniParts(it: MiniItem, v: number): MiniPart[] {
 export const miniText = (it: MiniItem, v: number) => miniParts(it, v).map((p) => p.text).join('');
 
 /** แยกคำตอบเป็นท่อนสั้น ๆ ตามคำสีแดง (ใช้กับคลิปเล่นต่อเนื่อง) */
-export type MiniLine = { en: string; cue: string; cueTh: string };
+export type MiniLine = { en: string; th: string; cue: string; cueTh: string };
+/** คำแปลไทยทั้งประโยค (แก้ได้ที่ data/speaking-th.json) */
+const TH = thai as Record<string, string>;
 export function miniLines(it: MiniItem, v: number): MiniLine[] {
   const g = miniGroup(it.g);
   const t = MINI_VERSIONS[v];
-  return [
+  const lines = [
     { cue: '💭', cueTh: 'ตอบคำถาม', en: it.open },
     { cue: '1️⃣', cueTh: 'เหตุผลหลัก', en: `The main reason is that ${it.person ? 'she' : 'it'} ${it.reason?.[v] ?? t.reason},` },
     { cue: '➡️', cueTh: 'เพราะว่า', en: `because ${miniWhy(g, v, it)}.` },
@@ -57,4 +60,5 @@ export function miniLines(it: MiniItem, v: number): MiniLine[] {
     { cue: '🔄', cueTh: 'ข้อควรระวัง', en: `However, ${it.but?.[v] ?? t.but}.` },
     { cue: '🏁', cueTh: 'สรุป', en: `Overall, I believe ${it.end?.[v] ?? t.end}.` },
   ];
+  return lines.map((l) => ({ ...l, th: TH[l.en] ?? '' }));
 }

@@ -4,7 +4,7 @@ import { miniLines, miniOf } from './mini';
 import { keyPics } from './keys';
 
 const SRC = '/audio/speaking-v1.mp3';
-const SRC_TH = '/audio/speaking-th-v1.mp3'; // คำแปลไทยของคำหลักและคำถาม
+const SRC_TH = '/audio/speaking-th-v2.mp3'; // คำแปลไทยของคำถาม คำหลัก และทุกประโยค
 const FRAME = 96;
 const SEC = 0.024;
 
@@ -96,22 +96,27 @@ export async function makeTape(tracks: DriveTrack[], o: DriveOpts): Promise<Driv
   tracks.forEach((t, i) => {
     starts.push(f * SEC);
     gap(0.4);
-    say(t.q);
+    // ไทยก่อน แล้วตามด้วยอังกฤษ
     if (th && t.th) {
-      gap(0.4);
       say(t.th, th);
+      gap(0.4);
     }
+    say(t.q);
     gap(1.5);
     const it = miniOf(t.id);
     if (!it) return;
     for (const l of miniLines(it, o.ver(i))) {
+      if (th && l.th) {
+        say(l.th, th);
+        gap(0.4);
+      }
       if (o.keysFirst)
         for (const k of keyPics(l.en, 3, false)) {
-          if (!say(k.w)) continue;
           if (th) {
-            gap(0.15);
             say(k.th, th);
+            gap(0.15);
           }
+          say(k.w);
           gap(0.45);
         }
       const d = say(l.en);
