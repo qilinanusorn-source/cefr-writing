@@ -171,3 +171,21 @@ export function stopAll() {
   flushEnd();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) speechSynthesis.cancel();
 }
+
+/** เสียงไทยในเครื่อง (ถ้ามี) — ใช้บอกความหมายคำหลัก */
+export function thaiVoice(): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  const all = speechSynthesis.getVoices().filter((v) => /^th([-_]|$)/i.test(v.lang));
+  return all.sort((a, b) => quality(b) - quality(a))[0] ?? null;
+}
+export function speakThai(text: string, onEnd: () => void) {
+  const v = thaiVoice();
+  if (!v || !text) return false;
+  stopAll();
+  const u = new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g, ' หรือ '));
+  u.voice = v;
+  u.lang = v.lang;
+  u.onend = u.onerror = onEnd;
+  speechSynthesis.speak(u);
+  return true;
+}

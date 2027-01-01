@@ -42,3 +42,19 @@ export function miniParts(it: MiniItem, v: number): MiniPart[] {
 }
 
 export const miniText = (it: MiniItem, v: number) => miniParts(it, v).map((p) => p.text).join('');
+
+/** แยกคำตอบเป็นท่อนสั้น ๆ ตามคำสีแดง (ใช้กับคลิปเล่นต่อเนื่อง) */
+export type MiniLine = { en: string; cue: string; cueTh: string };
+export function miniLines(it: MiniItem, v: number): MiniLine[] {
+  const g = miniGroup(it.g);
+  const t = MINI_VERSIONS[v];
+  return [
+    { cue: '💭', cueTh: 'ตอบคำถาม', en: it.open },
+    { cue: '1️⃣', cueTh: 'เหตุผลหลัก', en: `The main reason is that ${it.person ? 'she' : 'it'} ${it.reason?.[v] ?? t.reason},` },
+    { cue: '➡️', cueTh: 'เพราะว่า', en: `because ${miniWhy(g, v, it)}.` },
+    { cue: '🔍', cueTh: 'ตัวอย่าง', en: `For example, ${miniEx(g, v, it)}.` },
+    { cue: '➕', cueTh: 'ข้อดีเพิ่ม', en: `${it.person ? 'She' : 'It'} also ${it.also?.[v] ?? t.also}.` },
+    { cue: '🔄', cueTh: 'ข้อควรระวัง', en: `However, ${it.but?.[v] ?? t.but}.` },
+    { cue: '🏁', cueTh: 'สรุป', en: `Overall, I believe ${it.end?.[v] ?? t.end}.` },
+  ];
+}

@@ -195,6 +195,7 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
             <Answer it={mini} v={ver} />
             <div className="speak-row">
               <Link href={`/speaking/${sel}`} prefetch={false} className="btn small">⏱️ ฝึกข้อนี้ →</Link>
+              <a href={`/speaking/play?set=${f.id}`} className="btn small ghost">▶ เล่นทั้งชุด</a>
               <button className="btn small ghost" onClick={() => setFull(true)}>📖 คำตอบละเอียด{sides ? ' / อีกฝั่ง' : ''}</button>
             </div>
           </>

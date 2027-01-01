@@ -29,6 +29,10 @@ export default function SpeakingHome() {
         <p className="muted" style={{ marginTop: 0 }}>
           {total} คำถาม จัดเป็น {FAMILIES.length} ชุด · คิด 15 วินาที พูด 45 วินาที
         </p>
+        <p className="play-cta">
+          <Link href="/speaking/play" prefetch={false} className="btn">▶ เล่นคลิปต่อเนื่อง</Link>
+          <Link href="/speaking/play?drive=1" prefetch={false} className="btn ghost">🚗 โหมดขับรถ</Link>
+        </p>
         <MiniCard qs={Object.fromEntries(ALL.map((s) => [s.id, { q: s.q, th: s.th }]))} />
         <h2 style={{ margin: '22px 0 0' }}>📖 ดูแยกตามชุด</h2>
         <ol className="howto">
