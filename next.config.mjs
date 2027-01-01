@@ -16,6 +16,8 @@ const nextConfig = {
       // พจนานุกรม/ไอคอน: ให้เบราว์เซอร์และ CDN เก็บไว้นาน → โหลดซ้ำแทบไม่เสียเวลา ไม่เปลือง Vercel
       { source: '/dict/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
       { source: '/icons/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, immutable' }] },
+      // ชื่อไฟล์เสียงมีเลขเวอร์ชัน (speaking-v1) → เก็บได้ยาว
+      { source: '/audio/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Service-Worker-Allowed', value: '/' }] },
     ];
   },

@@ -780,6 +780,10 @@ strong.sign.soft { font-weight: 700; color: #c2473f; }
 @media (min-width: 960px) { .yt { grid-template-columns: minmax(0, 1fr) 370px; align-items: start; } .yt-stage { min-height: 540px; } .yt-toon { max-width: 400px; } .yt-list ol { max-height: 640px; } }
 
 /* ===== โหมดขับรถ ===== */
+.drive-map { width: 100%; max-width: 560px; text-align: center; padding: 16px; border-radius: 18px; background: #1d4ed8; color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+.drive-start ol { text-align: left; margin: 0 0 12px; padding-left: 24px; font-size: 17px; }
+.drive-start li { margin: 6px 0; }
+.drive-start .go:disabled { opacity: .5; }
 .drive-ui { position: fixed; inset: 0; z-index: 2500; background: #000; color: #e8e8e8; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: calc(16px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom)); overflow-y: auto; }
 .drive-start { margin: auto; max-width: 420px; text-align: center; }
 .drive-start h2 { margin: 6px 0 12px; font-size: 24px; }

@@ -8,6 +8,7 @@ import { buildScenes } from '@/lib/pictures';
 import { cartoonOf, type Bg } from '@/lib/cartoon';
 import { speakText, speakThai, stopAll, thaiVoice } from '@/lib/voice';
 import CartoonScene from './CartoonScene';
+import DriveMode from './DriveMode';
 import { KeyCards, KeyText } from './KeyCards';
 
 export type PlaySet = { id: string; icon: string; name: string; items: { id: string; q: string; th: string }[] };
@@ -48,7 +49,8 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
   const [hasThai, setHasThai] = useState(false);
   const rowRef = useRef<HTMLButtonElement>(null);
   const track = list[Math.min(n, list.length - 1)];
-  const v = o.ver === 'mix' ? n % 3 : Number(o.ver);
+  const verOf = useCallback((i: number) => (o.ver === 'mix' ? i % 3 : Number(o.ver)), [o.ver]);
+  const v = verOf(n);
 
   const lines = useMemo<Line[]>(() => {
     const it = miniOf(track.id);
@@ -281,47 +283,12 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
         </aside>
       </div>
 
-      {drive && createPortal(
-        <Drive track={track} n={n} total={list.length} playing={playing} turn={turn} repeat={o.repeat}
-          onPlay={() => setPlaying((p) => !p)} onStep={step} onRepeat={() => set('repeat', !o.repeat)}
-          onClose={() => { setPlaying(false); setDrive(false); }} />,
+      {drive && ready && createPortal(
+        <DriveMode list={list} start={n} ver={verOf} rate={o.rate / 0.9} loop={o.loop} keysFirst={o.keysFirst} repeat={o.repeat}
+          onRepeat={() => set('repeat', !o.repeat)}
+          onClose={(i) => { setDrive(false); jump(i, false); }} />,
         document.body,
       )}
-    </div>
-  );
-}
-
-/** โหมดขับรถ: เสียงเป็นหลัก จอมืด ไม่มีภาพเคลื่อนไหวหรือประโยคให้อ่าน ปุ่มใหญ่ */
-function Drive({ track, n, total, playing, turn, repeat, onPlay, onStep, onRepeat, onClose }: {
-  track: Track; n: number; total: number; playing: boolean; turn: boolean; repeat: boolean;
-  onPlay: () => void; onStep: (d: number) => void; onRepeat: () => void; onClose: () => void;
-}) {
-  const [ok, setOk] = useState(false);
-  if (!ok) {
-    return (
-      <div className="drive-ui no-tr" role="dialog" aria-label="โหมดขับรถ">
-        <div className="drive-start">
-          <div style={{ fontSize: 64 }}>🚗</div>
-          <h2>โหมดขับรถ — ฟังอย่างเดียว</h2>
-          <p>กดเริ่มก่อนออกรถ แล้ววางมือถือไว้ ระบบเล่นต่อกันเองทุกข้อ</p>
-          <p><b>อย่ามองหรือแตะจอขณะรถเคลื่อนที่</b> โหมดนี้จึงไม่แสดงวิดีโอ</p>
-          <p className="sm">เปิดจอค้างไว้ ถ้าล็อกจอหรือสลับแอป เสียงอาจหยุด</p>
-          <button className="go" onClick={() => { setOk(true); if (!playing) onPlay(); }}>▶ เริ่มฟัง</button>
-          <button className="exit" onClick={onClose}>กลับไปดูคลิป</button>
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className="drive-ui no-tr" role="dialog" aria-label="โหมดขับรถ">
-      <div className="drive-top"><span>{track.icon} {track.set} · {n + 1}/{total}</span><button className="exit" onClick={onClose}>ออก</button></div>
-      <div className="drive-state">{!playing ? 'หยุดอยู่' : turn ? '🎙️ พูดตาม' : '🔊 กำลังฟัง'}</div>
-      <button className="drive-play" onClick={onPlay} aria-label={playing ? 'หยุด' : 'เล่น'}>{playing ? '⏸' : '▶'}</button>
-      <div className="drive-row">
-        <button onClick={() => onStep(-1)} aria-label="ข้อก่อนหน้า">⏮</button>
-        <button onClick={() => onStep(1)} aria-label="ข้อถัดไป">⏭</button>
-      </div>
-      <button className={`drive-rep${repeat ? ' on' : ''}`} aria-pressed={repeat} onClick={onRepeat}>🎙️ เว้นช่วงพูดตาม: {repeat ? 'เปิด' : 'ปิด'}</button>
     </div>
   );
 }

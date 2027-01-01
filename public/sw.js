@@ -4,7 +4,8 @@ const STATIC = `static-${V}`; // ไฟล์ JS/CSS ของ Next (ชื่�
 const DICT = `dict-${V}`; // พจนานุกรม LEXiTRON
 const PAGES = `pages-${V}`; // หน้าเว็บที่เคยเปิด (ใช้ตอนเน็ตช้า/ออฟไลน์)
 const FONTS = 'fonts-v1';
-const KEEP = [STATIC, DICT, PAGES, FONTS];
+const AUDIO = 'audio-v1'; // เสียงโหมดขับรถ (โหลดครั้งเดียว ใช้ออฟไลน์ได้)
+const KEEP = [STATIC, DICT, PAGES, FONTS, AUDIO];
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
@@ -85,6 +86,7 @@ self.addEventListener('fetch', (event) => {
     if (url.pathname.startsWith('/api/')) return; // API ไม่ยุ่ง
     if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/'))
       return event.respondWith(cacheFirst(req, STATIC));
+    if (url.pathname.startsWith('/audio/') && !req.headers.has('range')) return event.respondWith(cacheFirst(req, AUDIO));
     if (url.pathname.startsWith('/dict/')) return event.respondWith(staleWhileRevalidate(req, DICT, event));
     if (req.mode === 'navigate' && !url.pathname.startsWith('/login')) return event.respondWith(page(event));
     return;
