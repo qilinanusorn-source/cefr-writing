@@ -3,17 +3,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { makeTape, type DriveTape } from '@/lib/drive-audio';
 
-type T = { id: string; q: string; icon: string; set: string };
+type T = { id: string; q: string; th: string; icon: string; set: string };
 type Props = {
   list: T[]; start: number; ver: (i: number) => number; rate: number; loop: boolean;
-  keysFirst: boolean; repeat: boolean; onRepeat: () => void; onClose: (n: number) => void;
+  keysFirst: boolean; repeat: boolean; thai: boolean; onThai: () => void; onRepeat: () => void; onClose: (n: number) => void;
 };
 
 /**
  * โหมดขับรถ: เล่นเป็นไฟล์เสียงจริง (<audio> + Media Session) → เสียงเล่นต่อเมื่อสลับไปแอปแผนที่หรือล็อกจอ
  * สั่งหยุด/ข้ามได้จากแถบเพลงของมือถือ หูฟัง หรือปุ่มพวงมาลัย · จอไม่มีภาพเคลื่อนไหวหรือประโยคให้อ่าน
  */
-export default function DriveMode({ list, start, ver, rate, loop, keysFirst, repeat, onRepeat, onClose }: Props) {
+export default function DriveMode({ list, start, ver, rate, loop, keysFirst, repeat, thai, onThai, onRepeat, onClose }: Props) {
   const ref = useRef<HTMLAudioElement>(null);
   const [tape, setTape] = useState<DriveTape | null>(null);
   const [fail, setFail] = useState(false);
@@ -31,7 +31,7 @@ export default function DriveMode({ list, start, ver, rate, loop, keysFirst, rep
     let url = '';
     setTape(null);
     setFail(false);
-    makeTape(list, { ver, keysFirst, repeat })
+    makeTape(list, { ver, keysFirst, repeat, thai })
       .then((t) => {
         if (!live) return URL.revokeObjectURL(t.url);
         url = t.url;
@@ -42,7 +42,7 @@ export default function DriveMode({ list, start, ver, rate, loop, keysFirst, rep
       live = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [list, ver, keysFirst, repeat, retry]);
+  }, [list, ver, keysFirst, repeat, thai, retry]);
 
   // ใส่เสียงชุดใหม่ → ไปที่ข้อเดิม (และเล่นต่อถ้ากำลังเล่นอยู่)
   useEffect(() => {
@@ -161,6 +161,7 @@ export default function DriveMode({ list, start, ver, rate, loop, keysFirst, rep
             <button onClick={() => go(-1)} aria-label="ข้อก่อนหน้า">⏮</button>
             <button onClick={() => go(1)} aria-label="ข้อถัดไป">⏭</button>
           </div>
+          <button className={`drive-rep${thai ? ' on' : ''}`} aria-pressed={thai} onClick={onThai}>🇹🇭 คำแปลไทย: {thai ? 'เปิด' : 'ปิด'}</button>
           <button className={`drive-rep${repeat ? ' on' : ''}`} aria-pressed={repeat} onClick={onRepeat}>🎙️ เว้นช่วงพูดตาม: {repeat ? 'เปิด' : 'ปิด'}</button>
         </>
       )}

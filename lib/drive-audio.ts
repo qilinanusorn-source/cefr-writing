@@ -4,34 +4,72 @@ import { miniLines, miniOf } from './mini';
 import { keyPics } from './keys';
 
 const SRC = '/audio/speaking-v1.mp3';
+const SRC_TH = '/audio/speaking-th-v1.mp3'; // คำแปลไทยของคำหลักและคำถาม
 const FRAME = 96;
 const SEC = 0.024;
 
-export type DriveTrack = { id: string; q: string };
-export type DriveOpts = { ver: (i: number) => number; keysFirst: boolean; repeat: boolean };
+export type DriveTrack = { id: string; q: string; th?: string };
+export type DriveOpts = { ver: (i: number) => number; keysFirst: boolean; repeat: boolean; thai: boolean };
 export type DriveTape = { url: string; starts: number[]; turns: [number, number][]; total: number; missing: number };
 
 type Pack = { bytes: Uint8Array; at: Record<string, number[]> };
-let pack: Promise<Pack> | null = null;
+type Lang = 'en' | 'th';
+const packs: Partial<Record<Lang, Promise<Pack>>> = {};
 
-export function loadPack(): Promise<Pack> {
-  pack ??= Promise.all([
-    fetch(SRC).then((r) => {
+export function loadPack(lang: Lang = 'en'): Promise<Pack> {
+  return (packs[lang] ??= Promise.all([
+    fetch(lang === 'th' ? SRC_TH : SRC).then((r) => {
       if (!r.ok) throw new Error(`audio ${r.status}`);
       return r.arrayBuffer();
     }),
-    import('@/data/speaking-audio.json'),
+    lang === 'th' ? import('@/data/speaking-audio-th.json') : import('@/data/speaking-audio.json'),
   ])
     .then(([buf, idx]) => ({ bytes: new Uint8Array(buf), at: idx.default as Record<string, number[]> }))
     .catch((e) => {
-      pack = null; // ให้กดลองใหม่ได้
+      delete packs[lang]; // ให้กดลองใหม่ได้
       throw e;
-    });
-  return pack;
+    }));
+}
+
+// เล่นคำแปลไทยทีละคำจากไฟล์ของแอป (เครื่องที่ไม่มีเสียงไทย)
+let clip: HTMLAudioElement | null = null;
+let clipUrl = '';
+/** คืนฟังก์ชันหยุด · done ถูกเรียกครั้งเดียวเมื่อจบหรือเล่นไม่ได้ */
+export function playThaiClip(text: string, done: () => void): () => void {
+  let live = true;
+  const end = () => {
+    if (!live) return;
+    live = false;
+    done();
+  };
+  loadPack('th')
+    .then(({ bytes, at }) => {
+      const a = at[text];
+      if (!live) return;
+      if (!a) return end();
+      clip ??= new Audio();
+      if (clipUrl) URL.revokeObjectURL(clipUrl);
+      clipUrl = URL.createObjectURL(new Blob([bytes.slice(a[0] * FRAME, (a[0] + a[1]) * FRAME)], { type: 'audio/mpeg' }));
+      clip.src = clipUrl;
+      clip.onended = clip.onerror = end;
+      clip.play().catch(end);
+    })
+    .catch(end);
+  return () => {
+    if (!live) return;
+    live = false;
+    clip?.pause();
+  };
+}
+/** เรียกตอนผู้ใช้กดเล่น: ปลดล็อกเสียงบน iPhone และโหลดไฟล์เสียงไทยไว้ก่อน */
+export function warmThai() {
+  clip ??= new Audio();
+  loadPack('th').catch(() => {});
 }
 
 export async function makeTape(tracks: DriveTrack[], o: DriveOpts): Promise<DriveTape> {
   const { bytes, at } = await loadPack();
+  const th = o.thai ? await loadPack('th') : null;
   const quiet = bytes.slice(at[''][0] * FRAME, (at[''][0] + 1) * FRAME);
   const parts: BlobPart[] = [];
   const starts: number[] = [];
@@ -45,13 +83,13 @@ export async function makeTape(tracks: DriveTrack[], o: DriveOpts): Promise<Driv
     parts.push(b);
     f += n;
   };
-  const say = (t: string) => {
-    const a = at[t];
+  const say = (t: string, p: Pack = { bytes, at }) => {
+    const a = p.at[t];
     if (!a) {
       missing++;
       return 0;
     }
-    parts.push(bytes.slice(a[0] * FRAME, (a[0] + a[1]) * FRAME));
+    parts.push(p.bytes.slice(a[0] * FRAME, (a[0] + a[1]) * FRAME));
     f += a[1];
     return a[1] * SEC;
   };
@@ -59,11 +97,23 @@ export async function makeTape(tracks: DriveTrack[], o: DriveOpts): Promise<Driv
     starts.push(f * SEC);
     gap(0.4);
     say(t.q);
+    if (th && t.th) {
+      gap(0.4);
+      say(t.th, th);
+    }
     gap(1.5);
     const it = miniOf(t.id);
     if (!it) return;
     for (const l of miniLines(it, o.ver(i))) {
-      if (o.keysFirst) for (const k of keyPics(l.en, 3, false)) if (say(k.w)) gap(0.45);
+      if (o.keysFirst)
+        for (const k of keyPics(l.en, 3, false)) {
+          if (!say(k.w)) continue;
+          if (th) {
+            gap(0.15);
+            say(k.th, th);
+          }
+          gap(0.45);
+        }
       const d = say(l.en);
       if (d && o.repeat) {
         const a = f * SEC;

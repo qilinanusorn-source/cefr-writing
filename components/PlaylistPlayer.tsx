@@ -9,6 +9,7 @@ import { cartoonOf, type Bg } from '@/lib/cartoon';
 import { speakText, speakThai, stopAll, thaiVoice } from '@/lib/voice';
 import CartoonScene from './CartoonScene';
 import DriveMode from './DriveMode';
+import { playThaiClip, warmThai } from '@/lib/drive-audio';
 import { KeyCards, KeyText } from './KeyCards';
 
 export type PlaySet = { id: string; icon: string; name: string; items: { id: string; q: string; th: string }[] };
@@ -125,6 +126,14 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
         else timers.push(setTimeout(r, est));
       });
     const en = (t: string) => say((end) => speakText(t, { rate: o.rate, onEnd: end }), (words(t) * 420) / o.rate + 500);
+    // ไทย: ใช้เสียงในเครื่องถ้ามี ไม่มีก็ใช้ไฟล์เสียงของแอป
+    let stopClip = () => {};
+    const sayThai = (t: string) =>
+      hasThai
+        ? say((end) => speakThai(t, end), 900)
+        : new Promise<void>((r) => {
+            stopClip = playThaiClip(t, r);
+          });
     const line = lines[Math.min(k, lines.length - 1)];
     (async () => {
       if (o.keysFirst && k > 0) {
@@ -132,7 +141,7 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
           setHot(i);
           await en(line.keys[i].w);
           if (!live) return;
-          if (o.thai && hasThai) await say((end) => speakThai(line.keys[i].th, end), 900);
+          if (o.thai) await sayThai(line.keys[i].th);
           if (!live) return;
           await wait(150);
           if (!live) return;
@@ -142,6 +151,12 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
       const t0 = Date.now();
       await en(line.en);
       if (!live) return;
+      if (o.thai && k === 0 && line.th) {
+        await wait(300);
+        if (!live) return;
+        await sayThai(line.th);
+        if (!live) return;
+      }
       if (o.repeat && k > 0) {
         setTurn(true);
         await wait(Math.min(9000, Math.max(1800, (Date.now() - t0) * 1.15)));
@@ -164,11 +179,15 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
       timers.forEach(clearTimeout);
       setHot(-1);
       setTurn(false);
+      stopClip();
       stopAll();
     };
   }, [playing, k, n, lines, list.length, o.rate, o.keysFirst, o.thai, o.repeat, o.loop, hasThai, jump]);
 
   // กันจอดับระหว่างเล่น (จอดับแล้วเสียงของเบราว์เซอร์มักหยุด)
+  useEffect(() => {
+    if (o.thai && !hasThai) warmThai(); // โหลดเสียงไทยของแอปไว้ก่อน จะได้ไม่สะดุด
+  }, [o.thai, hasThai]);
   useEffect(() => {
     if (!playing || !('wakeLock' in navigator)) return;
     let lock: WakeLockSentinel | null = null;
@@ -259,7 +278,7 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
               </select>
             </label>
             <label><input type="checkbox" checked={o.keysFirst} onChange={() => set('keysFirst', !o.keysFirst)} /> อ่านคำหลักก่อนทั้งประโยค</label>
-            <label><input type="checkbox" checked={o.thai && hasThai} disabled={!hasThai} onChange={() => set('thai', !o.thai)} /> บอกความหมายไทยด้วยเสียง{!hasThai && ' (เครื่องนี้ไม่มีเสียงไทย)'}</label>
+            <label><input type="checkbox" checked={o.thai} onChange={() => set('thai', !o.thai)} /> บอกความหมายไทยด้วยเสียง</label>
             <label><input type="checkbox" checked={o.repeat} onChange={() => set('repeat', !o.repeat)} /> เว้นช่วงให้พูดตาม</label>
           </details>
         </div>
@@ -284,7 +303,8 @@ export default function PlaylistPlayer({ sets }: { sets: PlaySet[] }) {
       </div>
 
       {drive && ready && createPortal(
-        <DriveMode list={list} start={n} ver={verOf} rate={o.rate / 0.9} loop={o.loop} keysFirst={o.keysFirst} repeat={o.repeat}
+        <DriveMode list={list} start={n} ver={verOf} rate={o.rate / 0.9} loop={o.loop} keysFirst={o.keysFirst} repeat={o.repeat} thai={o.thai}
+          onThai={() => set('thai', !o.thai)}
           onRepeat={() => set('repeat', !o.repeat)}
           onClose={(i) => { setDrive(false); jump(i, false); }} />,
         document.body,
