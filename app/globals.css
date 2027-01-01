@@ -698,6 +698,11 @@ strong.sign.soft { font-weight: 700; color: #c2473f; }
 .fam-nav { position: sticky; top: 56px; z-index: 5; background: rgba(245,242,234,.95); padding: 6px 0; margin-bottom: 8px; }
 .fam-nav small { opacity: .6; margin-left: 2px; }
 .fam { scroll-margin-top: 110px; }
+.mini-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.mini-groups button { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; }
+.mini-groups button.on { border-color: var(--accent); background: var(--accent-soft); }
+.mini-groups .en { font-family: var(--serif); font-size: 16px; line-height: 1.4; }
+.mini-groups small { color: var(--muted); font-weight: 400; }
 .q-pick { display: flex; gap: 6px; align-items: center; }
 .q-pick .input { flex: 1; min-width: 0; padding: 9px 10px; font-size: 14px; }
 .q-pick .icon-btn { flex: 0 0 auto; }

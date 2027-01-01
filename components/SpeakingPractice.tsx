@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Sign from './Sign';
 import MemoryClip from './MemoryClip';
+import { MiniOne } from './MiniAnswer';
 import SpeakButton, { stopSpeaking } from './Speak';
 
 export type SpeakItem = {
@@ -183,12 +184,12 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
     { ok: /\b(because|the main reason|reason is|it helps|it allows)\b/i.test(transcript), label: 'มีเหตุผล (Reason)' },
     { ok: /\b(for example|for instance|such as)\b/i.test(transcript), label: 'มีตัวอย่าง (Example)' },
     { ok: /\b(it also|however|although|moreover|another)\b/i.test(transcript), label: 'มีประโยชน์เพิ่ม/มุมกลับ' },
-    { ok: /\b(overall|in conclusion|to sum up)\b/i.test(transcript), label: 'สรุปด้วย Overall' },
+    { ok: /\b(overall|in conclusion|to sum up|for these reasons)\b/i.test(transcript), label: 'สรุปด้วย Overall / For these reasons' },
   ] : [
     { ok: /\bin my opinion\b/i.test(transcript), label: 'ขึ้นต้น In my opinion' },
     { ok: /\b(because|the main reason|reason is)\b/i.test(transcript), label: 'มีเหตุผล' },
     { ok: /\b(for example|for instance|such as)\b/i.test(transcript), label: 'มีตัวอย่าง' },
-    { ok: /\bi strongly believe\b/i.test(transcript), label: 'สรุปด้วย I strongly believe' },
+    { ok: /\b(i strongly believe|for these reasons)\b/i.test(transcript), label: 'สรุปด้วย I strongly believe / For these reasons' },
   ];
 
   return (
@@ -279,6 +280,7 @@ export default function SpeakingPractice({ item, family = null }: { item: SpeakI
           <b style={{ flex: 1 }}>💬 คำตอบตัวอย่าง ({prep ? '≈ 45 วินาที' : 'American English'} · {countWords(answer)} คำ)</b>
           <button className="btn ghost small" onClick={() => setShowAnswer((s) => !s)}>{showAnswer ? 'ซ่อน' : 'ดูคำตอบ'}</button>
         </div>
+        {showAnswer && <MiniOne id={item.id} />}
         {showAnswer && item.sides && (
           <div className="side-pick">
             <span className="muted">เลือกตอบฝั่ง:</span>

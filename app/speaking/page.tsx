@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import TopBar from '@/components/TopBar';
 import FamiliesView from '@/components/FamiliesView';
+import MiniCard from '@/components/MiniAnswer';
 import { FAMILIES } from '@/lib/families';
 import { ALL, ROUND } from '@/lib/speaking';
 
@@ -28,6 +29,8 @@ export default function SpeakingHome() {
         <p className="muted" style={{ marginTop: 0 }}>
           {total} คำถาม จัดเป็น {FAMILIES.length} ชุด · คิด 15 วินาที พูด 45 วินาที
         </p>
+        <MiniCard qs={Object.fromEntries(ALL.map((s) => [s.id, { q: s.q, th: s.th }]))} />
+        <h2 style={{ margin: '22px 0 0' }}>📖 คำตอบละเอียดแยกตามชุด</h2>
         <ol className="howto">
           <li><b>จำโครงคำตอบ</b> ของชุด (มีชุดละอันเดียว)</li>
           <li><b>เปลี่ยนแค่ <span className="swap">ส่วนสีเขียว</span></b> ให้ตรงคำถาม · แตะ 🔁 เพื่อสลับคำ</li>
