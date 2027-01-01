@@ -7,7 +7,7 @@ import SpeakButton from './Speak';
 import Sign from './Sign';
 import MemoryClip from './MemoryClip';
 import VocabBank, { VocabQuiz } from './VocabBank';
-import { Answer, MiniFrame } from './MiniAnswer';
+import { Answer, MiniFrame, VersionTabs } from './MiniAnswer';
 import { miniOf } from '@/lib/mini';
 import { translate } from '@/lib/lookup';
 
@@ -106,6 +106,7 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
   const [full, setFull] = useState(false);
   const mini = miniOf(sel);
   const short = !full && !!mini;
+  const [ver, setVer] = useState(0);
   const [view, setView] = useState<number | null>(null);
   useEffect(() => setView(null), [sel]);
   const q = qs[sel];
@@ -165,7 +166,7 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
 
       <div className="fam-core">
         <div className="fam-label">♻️ {short ? 'โครงคำตอบ — เหมือนกันทุกชุด' : `โครงละเอียดเฉพาะชุดนี้${!showFam && variant ? ' ฝั่งตรงข้าม' : ''}`}</div>
-        {short ? <MiniFrame g={mini.g} /> : (
+        {short ? <><VersionTabs v={ver} onPick={setVer} /><MiniFrame g={mini.g} v={ver} /></> : (
           <>
             <p className="helper-en" style={{ margin: 0 }}><Skeleton f={f} core={!showFam && variant ? variant.core : f.core} /></p>
             <p className="note" style={{ marginTop: 8 }}>💡 {f.tip}</p>
@@ -190,7 +191,8 @@ function FamilyCard({ f, qs, initial, allFams }: { f: Family; qs: Record<string,
         {q?.th && <div className="muted" style={{ fontSize: 13 }}>{q.th}</div>}
         {short && (
           <>
-            <Answer it={mini} />
+            <VersionTabs v={ver} onPick={setVer} />
+            <Answer it={mini} v={ver} />
             <div className="speak-row">
               <Link href={`/speaking/${sel}`} prefetch={false} className="btn small">⏱️ ฝึกข้อนี้ →</Link>
               <button className="btn small ghost" onClick={() => setFull(true)}>📖 คำตอบละเอียด{sides ? ' / อีกฝั่ง' : ''}</button>

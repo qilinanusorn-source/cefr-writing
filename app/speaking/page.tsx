@@ -32,7 +32,7 @@ export default function SpeakingHome() {
         <MiniCard qs={Object.fromEntries(ALL.map((s) => [s.id, { q: s.q, th: s.th }]))} />
         <h2 style={{ margin: '22px 0 0' }}>📖 ดูแยกตามชุด</h2>
         <ol className="howto">
-          <li><b>คำสีแดง</b> เหมือนกันทุกข้อ — จำครั้งเดียว</li>
+          <li><b>คำสีแดง</b> เหมือนกันทุกข้อ · ท่อนหลังมี <b>3 แบบ</b> ใช้ข้อละแบบ</li>
           <li><b>เปลี่ยนแค่ <span className="swap">ส่วนสีเขียว</span></b> ให้ตรงคำถาม · กด 📖 ถ้าอยากดูคำตอบละเอียด</li>
           <li>กด <b>ฝึกข้อนี้</b> เพื่อจับเวลาพูดจริง</li>
         </ol>

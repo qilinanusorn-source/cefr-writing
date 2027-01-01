@@ -4,44 +4,108 @@
    "g": 1,
    "icon": "🎓",
    "name": "เรียนรู้",
-   "why": "{WHO} can learn new things more easily",
-   "ex": "{THEY} can remember more and use the new knowledge in real life",
+   "why": [
+    "{WHO} can learn new things more easily",
+    "{WHO} can stay interested and focused",
+    "{WHO} can develop useful skills for daily life"
+   ],
+   "ex": [
+    "{THEY} can remember more and use the new knowledge in real life",
+    "{THEY} can share ideas and learn from other people",
+    "{THEY} can become more confident and solve problems more easily"
+   ],
    "who": "students",
-   "whyTh": "นักเรียนเรียนรู้สิ่งใหม่ได้ง่ายขึ้น",
-   "exTh": "จำได้มากขึ้น และนำความรู้ใหม่ไปใช้ในชีวิตจริงได้",
+   "whyTh": [
+    "นักเรียนเรียนรู้สิ่งใหม่ได้ง่ายขึ้น",
+    "นักเรียนสนใจและมีสมาธิ",
+    "นักเรียนได้พัฒนาทักษะที่ใช้ในชีวิตประจำวัน"
+   ],
+   "exTh": [
+    "จำได้มากขึ้น และนำความรู้ใหม่ไปใช้ในชีวิตจริงได้",
+    "ได้แลกเปลี่ยนความคิดและเรียนรู้จากคนอื่น",
+    "มั่นใจขึ้น และแก้ปัญหาได้ง่ายขึ้น"
+   ],
    "use": "📱 เทคโนโลยี · 👥 ทำกับคนอื่น · 🔍 เรียนรู้ได้ดีกว่า · 🎓 วิชาที่ควรเรียน"
   },
   {
    "g": 2,
    "icon": "🌿",
    "name": "พักผ่อน",
-   "why": "{WHO} can relax and have more energy",
-   "ex": "{THEY} feel less stressed and can focus better on {THEIR} work",
+   "why": [
+    "{WHO} can relax and have more energy",
+    "{WHO} can look after {THEIR} mind and body",
+    "{WHO} can have fun with {THEIR} friends"
+   ],
+   "ex": [
+    "{THEY} feel less stressed and can focus better on {THEIR} work",
+    "{THEY} feel fresh and stay in a good mood",
+    "{THEY} can talk, laugh, and forget about {THEIR} worries"
+   ],
    "who": "I",
-   "whyTh": "ฉันได้ผ่อนคลายและมีแรงมากขึ้น",
-   "exTh": "เครียดน้อยลง และมีสมาธิกับงานมากขึ้น",
+   "whyTh": [
+    "ฉันได้ผ่อนคลายและมีแรงมากขึ้น",
+    "ฉันได้ดูแลทั้งใจและกาย",
+    "ฉันได้สนุกกับเพื่อน"
+   ],
+   "exTh": [
+    "เครียดน้อยลง และมีสมาธิกับงานมากขึ้น",
+    "รู้สึกสดชื่นและอารมณ์ดี",
+    "ได้คุย หัวเราะ และลืมเรื่องกังวล"
+   ],
    "use": "🏃 สุขภาพ · ⏰ เวลา · ที่น่าอยู่ · เที่ยวหรือกินข้าวกับเพื่อน"
   },
   {
    "g": 3,
    "icon": "⏱️",
    "name": "ประหยัด",
-   "why": "{WHO} can save time and money",
-   "ex": "{THEY} can solve the problem faster and have more time for {THEIR} family",
+   "why": [
+    "{WHO} can save time and money",
+    "{WHO} do not have to worry too much",
+    "{WHO} can use {THEIR} time wisely"
+   ],
+   "ex": [
+    "{THEY} can solve the problem faster and have more time for {THEIR} family",
+    "{THEY} can finish everything quickly and relax at home",
+    "{THEY} can spend {THEIR} energy on more important things"
+   ],
    "who": "I",
-   "whyTh": "ฉันประหยัดเวลาและเงิน",
-   "exTh": "แก้ปัญหาได้เร็วขึ้น และมีเวลาให้ครอบครัวมากขึ้น",
+   "whyTh": [
+    "ฉันประหยัดเวลาและเงิน",
+    "ฉันไม่ต้องกังวลมาก",
+    "ฉันใช้เวลาได้คุ้มค่า"
+   ],
+   "exTh": [
+    "แก้ปัญหาได้เร็วขึ้น และมีเวลาให้ครอบครัวมากขึ้น",
+    "ทำทุกอย่างเสร็จเร็ว แล้วได้พักที่บ้าน",
+    "เอาแรงไปใช้กับเรื่องที่สำคัญกว่า"
+   ],
    "use": "🛠️ ใช้ได้จริง · ซื้อของ · ของหาย"
   },
   {
    "g": 4,
    "icon": "⭐",
    "name": "ความสุข",
-   "why": "it reminds me of happy times",
-   "ex": "it always makes me smile when I have a bad day",
+   "why": [
+    "it reminds me of happy times",
+    "it helps me relax after a busy day",
+    "it means a lot to my family and me"
+   ],
+   "ex": [
+    "it always makes me smile when I have a bad day",
+    "I feel calm and sleep better at night",
+    "we often talk about it when we are together"
+   ],
    "who": "",
-   "whyTh": "มันทำให้นึกถึงช่วงเวลาดี ๆ",
-   "exTh": "มันทำให้ฉันยิ้มได้เสมอในวันแย่ ๆ",
+   "whyTh": [
+    "มันทำให้นึกถึงช่วงเวลาดี ๆ",
+    "มันช่วยให้ฉันผ่อนคลายหลังวันที่ยุ่ง",
+    "มันมีความหมายกับครอบครัวและฉันมาก"
+   ],
+   "exTh": [
+    "มันทำให้ฉันยิ้มได้เสมอในวันแย่ ๆ",
+    "ฉันรู้สึกสงบและหลับสบายขึ้น",
+    "เรามักคุยถึงมันเวลาอยู่ด้วยกัน"
+   ],
    "use": "⭐ เรื่องส่วนตัว"
   }
  ],
@@ -62,7 +126,12 @@
    "id": "sp-screen-book",
    "g": 1,
    "open": "In my opinion, reading on a screen is better.",
-   "who": "students"
+   "who": "I",
+   "ex": [
+    null,
+    "I can look up difficult words and share good stories with my friends",
+    null
+   ]
   },
   {
    "id": "sp-online-classroom",
@@ -231,14 +300,32 @@
    "g": 3,
    "open": "In my opinion, doing all my shopping in one trip is better.",
    "who": "I",
-   "ex": "I can finish everything in one day and have more time for my family"
+   "ex": [
+    "I can finish everything in one day and have more time for my family",
+    null,
+    null
+   ]
   },
   {
    "id": "prep-time-management",
    "g": 2,
    "open": "In my opinion, time management is very important for students.",
    "who": "students",
-   "end": "it is very important"
+   "end": [
+    "it is very important",
+    null,
+    "it is really necessary"
+   ],
+   "why": [
+    null,
+    null,
+    "students can enjoy their free time"
+   ],
+   "ex": [
+    null,
+    null,
+    "they can finish their homework early and play with their friends"
+   ]
   },
   {
    "id": "prep-homework",
@@ -310,7 +397,12 @@
    "id": "prep-languages",
    "g": 1,
    "open": "In my opinion, children should learn two or more languages from an early age.",
-   "who": "children"
+   "who": "children",
+   "also": [
+    null,
+    null,
+    "works well for children of all ages"
+   ]
   },
   {
    "id": "sp-older-adults",
@@ -323,7 +415,11 @@
    "g": 1,
    "open": "In my opinion, education is important for success.",
    "who": "students",
-   "end": "it is very important"
+   "end": [
+    "it is very important",
+    null,
+    "it is really necessary"
+   ]
   },
   {
    "id": "prep-choose-courses",
@@ -346,23 +442,73 @@
    "id": "sp-role-model",
    "g": 4,
    "open": "My role model is my mother.",
-   "why": "she always helps me",
-   "ex": "she gives me good advice when I have a problem",
-   "also": "She also has a positive effect on my daily life.",
-   "but": "she is sometimes very busy",
-   "end": "she is a great person",
-   "person": true
+   "person": true,
+   "reason": [
+    null,
+    "is kind and hard-working",
+    "never gives up"
+   ],
+   "why": [
+    "she always helps me",
+    "she always takes care of our family",
+    "she always stays positive"
+   ],
+   "ex": [
+    "she gives me good advice when I have a problem",
+    "she cooks for us even when she is tired",
+    "she stays calm when we have a problem"
+   ],
+   "also": [
+    "has a positive effect on my daily life",
+    "helps me feel more positive",
+    "gets along well with people of all ages"
+   ],
+   "but": [
+    "she is sometimes very busy",
+    "she is not always perfect",
+    "she can be a little strict"
+   ],
+   "end": [
+    "she is a great person",
+    "she is a good example for me",
+    "she is the person I admire most"
+   ]
   },
   {
    "id": "sp-inspirational",
    "g": 4,
    "open": "The person who inspires me is my mother.",
-   "why": "she always helps me",
-   "ex": "she gives me good advice when I have a problem",
-   "also": "She also has a positive effect on my daily life.",
-   "but": "she is sometimes very busy",
-   "end": "she is a great person",
-   "person": true
+   "person": true,
+   "reason": [
+    null,
+    "is kind and hard-working",
+    "never gives up"
+   ],
+   "why": [
+    "she always helps me",
+    "she always takes care of our family",
+    "she always stays positive"
+   ],
+   "ex": [
+    "she gives me good advice when I have a problem",
+    "she cooks for us even when she is tired",
+    "she stays calm when we have a problem"
+   ],
+   "also": [
+    "has a positive effect on my daily life",
+    "helps me feel more positive",
+    "gets along well with people of all ages"
+   ],
+   "but": [
+    "she is sometimes very busy",
+    "she is not always perfect",
+    "she can be a little strict"
+   ],
+   "end": [
+    "she is a great person",
+    "she is a good example for me",
+    "she is the person I admire most"
+   ]
   },
   {
    "id": "prep-song",
@@ -383,22 +529,46 @@
    "id": "sp-take-out",
    "g": 4,
    "open": "One thing I always take with me is my phone.",
-   "why": "I can find things easily",
-   "ex": "I use it for maps, messages, and photos"
+   "why": [
+    "I can find things easily",
+    "I can contact people quickly",
+    "I can learn new things anywhere"
+   ],
+   "ex": [
+    "I use it for maps, messages, and photos",
+    "I can call my family in an emergency",
+    "I can listen to English lessons on the bus"
+   ]
   },
   {
    "id": "sp-bag-feature",
    "g": 4,
    "open": "If I bought a new bag, I would want it to have many pockets.",
-   "why": "I can find things easily",
-   "ex": "I can keep my keys and my phone in different pockets"
+   "why": [
+    "I can find things easily",
+    "I can keep my things safe",
+    "I can stay organized"
+   ],
+   "ex": [
+    "I can keep my keys and my phone in different pockets",
+    "I can put my wallet in a small pocket inside",
+    "I can separate my books from my lunch box"
+   ]
   },
   {
    "id": "sp-gift-meaningful",
    "g": 4,
    "open": "I would rather give someone a meaningful gift.",
-   "why": "it reminds people of happy times",
-   "ex": "my mother always smiles when she looks at the photo album from me"
+   "why": [
+    "it reminds people of happy times",
+    "it shows that I really care",
+    "people remember it for a long time"
+   ],
+   "ex": [
+    "my mother always smiles when she looks at the photo album from me",
+    "I can choose something that my friend really needs",
+    "my friend still keeps the card that I made for her"
+   ]
   },
   {
    "id": "sp-place-to-live",
@@ -423,29 +593,87 @@
    "g": 3,
    "open": "If the place was closed, I would find another place nearby.",
    "who": "I",
-   "end": "it would be a great choice"
+   "reason": [
+    null,
+    null,
+    "is the most practical solution"
+   ],
+   "ex": [
+    null,
+    "I can find a nice café and still enjoy my day",
+    null
+   ],
+   "end": [
+    "it would be a great choice",
+    null,
+    null
+   ]
   },
   {
    "id": "prep-strict-flexible",
    "g": 3,
    "open": "In my opinion, having flexible rules is better.",
    "who": "people",
-   "why": "people can solve problems more easily",
-   "ex": "they can change their plans when something unexpected happens"
+   "why": [
+    "people can solve problems more easily",
+    "people can make their own decisions",
+    "people can feel more relaxed"
+   ],
+   "ex": [
+    "they can change their plans when something unexpected happens",
+    "they can choose the best time to do their work",
+    "they can talk about a problem and find a new solution"
+   ]
   },
   {
    "id": "prep-guide-children",
    "g": 1,
    "open": "In my opinion, parents should guide their children.",
-   "who": "children"
+   "who": "children",
+   "also": [
+    null,
+    null,
+    "works well for children of all ages"
+   ]
   },
   {
    "id": "sp-share-meal",
    "g": 2,
    "open": "In my opinion, choosing a dish my friend has never tried is better.",
    "who": "I",
-   "why": "we can have fun together",
-   "ex": "we can taste new food and talk about it"
+   "why": [
+    "we can have fun together",
+    "my friend can discover new food",
+    "we can make good memories"
+   ],
+   "ex": [
+    "we can taste new food and talk about it",
+    "my friend can learn about the food from my hometown",
+    "we can take photos and remember the meal for a long time"
+   ]
+  }
+ ],
+ "versions": [
+  {
+   "reason": "makes life easier and more enjoyable",
+   "also": "has a positive effect on daily life",
+   "but": "it may not suit everyone",
+   "end": "it is a great choice",
+   "th": "ชีวิตง่ายและสนุกขึ้น"
+  },
+  {
+   "reason": "is a simple way to improve our lives",
+   "also": "helps people feel more positive",
+   "but": "it is not always perfect",
+   "end": "the benefits are greater than the drawbacks",
+   "th": "วิธีง่าย ๆ ที่ทำให้ชีวิตดีขึ้น"
+  },
+  {
+   "reason": "has many benefits in the long run",
+   "also": "works well for people of all ages",
+   "but": "some people may have a different opinion",
+   "end": "it is the best option",
+   "th": "มีประโยชน์มากในระยะยาว"
   }
  ]
 }
